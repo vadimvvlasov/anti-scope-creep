@@ -56,7 +56,7 @@ The Upload / Analyze and Contract Details screens and the footer of every export
 
 ### User
 
-The MVP has exactly one application role: `user`.
+The MVP has exactly one application role: `user`. A **guest account** is a `user` without email and password, created for one analysis before registering and deleted after 24 hours unless claimed (see [Try before registering](#try-before-registering)).
 
 A user can:
 - register with email and password;
@@ -450,8 +450,9 @@ The initial implementation may use an in-memory repository, but the model must m
 | Field | Type | Validation / limit | Notes |
 |---|---|---|---|
 | `id` | UUID | required, unique | Primary key. |
-| `email` | string / `EmailStr` | required, normalized, max 254 characters, unique | Login identifier. |
-| `password_hash` | string | required, max 255 characters | Bcrypt/Argon2 hash only; never exposed via API. |
+| `email` | string / `EmailStr` | required except for a guest account, normalized, max 254 characters, unique | Login identifier. `null` for a guest account. |
+| `password_hash` | string | required except for a guest account, max 255 characters | Bcrypt/Argon2 hash only; never exposed via API. `null` for a guest account. |
+| `is_guest` | boolean | required, default `false` | `true` until the guest account is claimed by registering ([Try before registering](#try-before-registering)). |
 | `role` | enum | exactly `user` | Single role in MVP. |
 | `created_at` | datetime (UTC) | required | Creation timestamp. |
 
@@ -1163,6 +1164,8 @@ Codes are stable upper-snake-case strings; the frontend branches on `code`, neve
 | Retry while analyzing | 409 | `ANALYSIS_IN_PROGRESS` | `An analysis is already running for this contract.` |
 | Upload or retry while another analysis of the user runs | 429 | `ANALYSIS_ALREADY_RUNNING` | `Another analysis is still running. Try again when it finishes.` |
 | Upload or retry over the per-user daily limit | 429 | `DAILY_ANALYSIS_LIMIT_REACHED` | `You have reached the limit of 5 analyses in 24 hours. Please try again later.` |
+| Guest already started its one analysis | 429 | `GUEST_LIMIT_REACHED` | `Create a free account to analyze another contract.` with a button to Register. See [Try before registering](#try-before-registering). |
+| Daily cap of guest analyses reached for the service | 429 | `GUEST_CAPACITY_REACHED` | `Analyses without an account are used up for today. Create a free account to analyze your contract now.` with a button to Register. |
 | Contract not owned by user / not found | 404 | `CONTRACT_NOT_FOUND` | `Contract not found.` Never reveals whether another user's contract exists. |
 | Unknown path (not an API operation) | 404 | `NOT_FOUND` | `The requested resource does not exist.` |
 | HTTP method not supported for the path | 405 | `METHOD_NOT_ALLOWED` | `This method is not allowed for this resource.` |
@@ -1329,8 +1332,42 @@ A public, read-only sample analysis lets a visitor see the output before creatin
 - Rename, Delete, Retry Analysis, the status badge and the Pro button are not shown.
 - Call to action, under the results: heading `Check your own contract`, text `Create a free account to get the same review of your contract: risky clauses, suggested wording and an email to your client.`, button `Create a free account`, which opens Login on the Register tab (`/login?tab=register`). A `Log in` link sits in the header.
 - Links to the sample: `See a sample analysis` under the Login card, and `or see a sample analysis` in the empty Contract History state.
-- **A guest cannot paste text or upload a file.** Analysing a contract always requires an account.
+- **The sample page itself takes no input.** A visitor without an account can analyze one contract of their own as described in [Try before registering](#try-before-registering).
 - The sample does not mention the per-user limits.
+
+### Try before registering
+
+A visitor can run **one** analysis without an account and see its result before giving an email (issue #167). Outreach (`exp-asc-004`) sends people to the product, and registering before seeing any result is the main reason to leave.
+
+- **Guest session:** `Analyze my contract` on the landing page, and Upload / Analyze opened without a session, start a guest session with `POST /auth/guest`. It creates a **guest account** (no email, no password) and returns an access token like registration, valid 24 hours. The browser keeps it like any token; a browser that already holds a guest token reuses it.
+- **What a guest may do:** start one analysis (text or file, same validation and limits as everyone), see its Contract Details (findings, risk summary, email draft with Copy), rename it and delete it. Contract History shows only that contract.
+- **What asks for an account:** a second analysis, a retry, `Download PDF` / `Download DOCX`, and the Pro button. Each opens Register with the line `Create a free account to keep this analysis and continue.` The Pro button is not shown to guests.
+- **Claim:** registering while holding a guest token turns the guest account into a normal account (`POST /auth/register` with the guest token in `Authorization`): the email and password are set, the contract and its analysis stay, and the new token replaces the guest token. Login into an existing account does not merge a guest account; the guest contract is deleted with the guest account.
+- **Limits:**
+  - one analysis start per guest account, ever (upload or retry). Over it: `429 GUEST_LIMIT_REACHED`;
+  - at most **3** guest accounts per client IP in a rolling 24 hours (`GUEST_SESSIONS_PER_IP`), over it `429 TOO_MANY_ATTEMPTS`; the client IP is found as for the [authentication rate limits](#authentication-rate-limits);
+  - at most **10** guest analyses started in a rolling 24 hours for the whole service (`GUEST_DAILY_CAP`), so guests cannot use up the analyzer for registered users. Over it: `429 GUEST_CAPACITY_REACHED`, and the visitor is offered Register;
+  - `0` turns a limit off. Guest starts count toward the per-user running limit like any start.
+- **Retention:** a guest account that is not claimed is deleted with its contracts, findings and email drafts **24 hours** after it was created. `docs/ai-data-policy.md` states this. The same privacy rules apply to guests: placeholders before the text leaves the backend, no contract text in telemetry.
+- **Ownership:** a guest account is a user for every ownership rule; another visitor's guest contract returns `404`.
+- **Copy:** the landing page's `Analyze my contract` buttons open Upload / Analyze (`/new-analysis`) instead of Register, and the note under them changes from `Free account` to `No account needed`; the [Guest sample](#guest-sample) stays. Upload / Analyze for a guest shows, under the limits line: `You can analyze one contract without an account. It is deleted after 24 hours unless you create a free account.`
+- **Analytics:** no new events. The guest's events carry the browser's anonymous ID; `signup_completed` and `identify` after the claim link them to the account (`docs/analytics.md`).
+
+### Feedback after an analysis
+
+The Contract Details screen asks the owner of a successful analysis for short feedback (issue #179). Outreach asks people to say what the review missed, and the product needs a place for that answer.
+
+- **Where:** a card under the Client Email, only when the contract's status is `done`, heading `How was this review?`. It can be ignored; it never blocks the result, the copy buttons or the export.
+- **Questions:**
+  1. `Was this review useful?`: `Yes`, `Partly`, `No` (required to send).
+  2. `What did it miss or get wrong?`: optional free text, at most **1,000** characters, with the hint `Please don't paste contract text, names or contact details.`
+  3. `What would help you most next?`: `The list of risks`, `Replacement wording for the clauses`, `An email to send the client`, `Something else` (optional).
+- **Send:** button `Send feedback`. After sending, the card shows `Thank you. This helps us improve the review.` and the answers; `Edit` lets the user change them. One feedback per contract; sending again replaces it.
+- **Stored:** table `analysis_feedback`: `contract_id` (primary key, references `contracts`, deleted with the contract), `useful` (`yes` / `partly` / `no`), `wanted_next` (`risks` / `wording` / `email` / `other`, nullable), `comment` (text up to 1,000 characters, nullable), `created_at`, `updated_at`. A successful re-analysis deletes the feedback in the same transaction that replaces the findings, because it described the old result.
+- **API:** `PUT /contracts/{id}/feedback` (owner only, `204`; another user's contract `404 CONTRACT_NOT_FOUND`; a contract that is not `done` `409 NO_ANALYSIS_RESULTS`), and `feedback` (the object or `null`) in `ContractDetail`.
+- **Who reads it:** only the owner of the product, from the database, with a read-only query; it is never shown to other users and never sent in analytics events. `docs/ai-data-policy.md` lists it.
+- **Analytics:** `analysis_completed` when the user first sees a contract in `done` in this browser (once per contract), and `finding_feedback_submitted` on send with `useful` and `wanted_next` only, never the comment (`docs/analytics.md`).
+- Guests (see [Try before registering](#try-before-registering)) can send feedback too.
 
 ### Landing page
 
