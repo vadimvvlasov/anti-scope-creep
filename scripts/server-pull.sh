@@ -70,7 +70,7 @@ update_environment() {
   fi
 }
 
-# The internal networks between each backend and llama-server (compose.llm.yaml), one per environment so
+# The internal networks between each backend and the model server (docs/self-host.md, section 8), one per environment so
 # prod and dev cannot reach each other. compose.server.yaml needs its own to exist, also when ANALYZER is not
 # local, so missing ones are created before any environment starts.
 llm_networks=(llm-asc-prod llm-asc-dev)

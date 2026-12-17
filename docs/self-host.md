@@ -493,26 +493,38 @@ previous version, so the older image runs on the newer schema
 
 ## 8. A local LLM on the GPU
 
-An optional third compose project, `llm` ([`compose.llm.yaml`](../compose.llm.yaml)): `llama-server` with
-Bonsai 2 27B (`prism-ml/Ternary-Bonsai-2-27B-gguf`, file `Q2_0`, 7.63 GB) on an NVIDIA GPU, with an
-OpenAI-compatible API on `127.0.0.1:8080` and, for the backends, on the internal Docker networks `llm-asc-prod` and `llm-asc-dev` (one per environment).
-It passed the held-out eval gate on 2026-11-17 (`docs/eval.md`, Local model gate); the backend uses it with
-`ANALYZER=local` (see [Use it from the backend](#use-it-from-the-backend)). Written for an RTX 3090 (24 GB).
+The model server is not part of this repository. It is an OpenAI-compatible server run by its own project on
+the same host: today PolyStrata's `strata-qwen4` container (Qwen4, `IQ4_XS`), started from
+`/home/ubuntu/PolyStrata`. The backend uses it with `ANALYZER=local` (see
+[Use it from the backend](#use-it-from-the-backend)). Until 2026-12-17 this repository shipped its own
+`compose.llm.yaml` with `llama-server` and Bonsai 2 27B; it passed the eval gate on 2026-11-17
+(`docs/eval.md`, Local model gate) and was removed once PolyStrata served the model.
 
-Why these choices (from the model card and its `KNOWN_ISSUES.md`):
+### What the model server must provide
 
-- `Q2_0` runs on the official llama.cpp image; the smaller `PQ2_0` and `PTQ1_0` need PrismML's fork.
-- The image is pinned to a build at or after b11556 (older builds load `Q2_0` silently and produce garbage),
-  and to CUDA 12: CUDA 13.3 builds segfault on Linux.
-- 64K context, one slot, q8_0 KV cache: room for a whole contract and the model's thinking, about 16 GB of VRAM
-  in all. Check the real number with `nvidia-smi` after the first request.
-- Reasoning effort `medium` from the client: `low` is not supported and `high` returns HTTP 500.
+- **One network per environment.** It is attached to the internal networks `llm-asc-prod` and `llm-asc-dev`
+  with the alias `strata`. Each network holds one backend and the model server, so prod and dev cannot reach
+  each other's port 8000, and a backend sees only the model. `scripts/server-pull.sh` creates both networks
+  before it starts any environment, because `compose.server.yaml` attaches the backend to its own whatever
+  the analyzer is. Do not attach it to the old shared network `llm-api`.
+- **An API key.** `/v1/*` requires it (PolyStrata: `"api_key"` in its config; `Bearer` or `x-api-key`).
+  Every backend that uses the model sets `LOCAL_API_KEY` to the same value. The network split keeps the
+  backends apart; the key keeps out anything else that reaches the server's port on the host.
+- **Its host port on loopback or behind the key.** The port is for checks and an SSH tunnel only.
+
+`docker network connect` lasts until the container is recreated. Put the networks in the model server's own
+start command (or compose file), for example:
+
+```bash
+sudo -u asc docker network connect --alias strata llm-asc-prod strata-qwen4
+sudo -u asc docker network connect --alias strata llm-asc-dev strata-qwen4
+```
 
 ### Sharing the GPU with other projects
 
-The GPU is shared by turns, not split: whoever runs gets nearly all 24 GB. `--sleep-idle-seconds 300` makes
-`llama-server` unload the model after 5 idle minutes; the next request loads it again from the volume (seconds,
-plus the prompt). Another project on the GPU (for example a PyTorch inference service) must do the same: free
+The GPU is shared by turns, not split: whoever runs gets nearly all 24 GB. The model server should unload the
+model after a few idle minutes (`llama-server` did it with `--sleep-idle-seconds 300`); the next request loads it
+again (seconds, plus the prompt). Another project on the GPU (for example a PyTorch inference service) must do the same: free
 its memory when it is done (`del model; torch.cuda.empty_cache()`, or exit), and not hold it while idle.
 
 Nothing arbitrates between them. If both need the GPU at the same moment, the one that loads second gets an
@@ -544,52 +556,22 @@ sudo systemctl restart docker                        # restarts asc-prod and asc
 Check that a container sees the GPU:
 
 ```bash
-sudo -u asc docker run --rm --gpus all ghcr.io/ggml-org/llama.cpp:server-cuda12-b12429 --list-devices
+sudo -u asc docker run --rm --gpus all ubuntu nvidia-smi -L
 ```
 
-Expected: `CUDA0: NVIDIA GeForce RTX 3090 (24... MiB, ... free)`. `(none)` means the toolkit is not in use.
-
-### Start
-
-```bash
-for n in llm-asc-prod llm-asc-dev; do
-  sudo -u asc docker network inspect $n >/dev/null 2>&1 || sudo -u asc docker network create --internal $n
-done
-# One random key for llama-server and both backends: LLAMA_API_KEY here, LOCAL_API_KEY in prod.env and dev.env.
-export LLAMA_API_KEY="$(openssl rand -hex 32)"     # keep it in a file only the asc user reads; do not print it
-cd / && sudo -u asc --preserve-env=LLAMA_API_KEY docker compose -f /home/asc/anti-scope-creep/compose.llm.yaml up -d
-sudo -u asc docker logs -f llm-llama-1     # the download, then "server is listening on http://0.0.0.0:8080"
-```
-
-`llm-asc-prod` and `llm-asc-dev` are internal networks: no route out, no port on the host. Each holds one
-backend and `llama-server`, so prod and dev cannot reach each other's port 8000 through them, and a backend
-sees only the model. `scripts/server-pull.sh` creates both too, before it starts any environment, because
-`compose.server.yaml` attaches the backend to its own whatever the analyzer is.
-
-`llama-server` also requires an API key (`LLAMA_API_KEY`; `/health` stays open). The network split keeps
-the backends apart; the key keeps out anything else that reaches port 8080, such as another local user on
-the server through `127.0.0.1:8080`. Every backend that uses the model sets `LOCAL_API_KEY` to the same value.
-`compose.llm.yaml` will not start without `LLAMA_API_KEY`. Existing setups: create the networks, set the key,
-recreate `llm`, then put `LOCAL_API_KEY` in the env files.
-
-The first start downloads the model into the `llm_models` volume (7.63 GB, from Hugging Face; the LAN block
-does not affect it). Later starts load it from there in seconds. The pull timer does not touch this project:
-the image is pinned, and a new build is a deliberate change in `compose.llm.yaml`.
+Expected: `GPU 0: NVIDIA GeForce RTX 3090 (UUID: ...)`. An error means the toolkit is not in use.
 
 ### Checks
 
+From inside each backend container: the server answers, and refuses a request without the key (`401`).
+
 ```bash
-curl -s http://127.0.0.1:8080/health; echo                 # {"status":"ok"}
-curl -s http://127.0.0.1:8080/v1/chat/completions -H 'Content-Type: application/json' -d '{
-  "model": "bonsai-2-27b", "reasoning_effort": "medium", "max_tokens": 4000,
-  "messages": [{"role": "user", "content": "Name one risk of unlimited revisions in a freelance contract."}]
-}' | python3 -c 'import json,sys; r=json.load(sys.stdin); print(r["choices"][0]["message"]["content"]); print(r["usage"], r.get("timings", {}).get("predicted_per_second"))'
-nvidia-smi --query-gpu=memory.used,memory.total,utilization.gpu --format=csv
+asc dev exec backend python -c "import urllib.request,urllib.error
+try: urllib.request.urlopen('http://strata:8080/v1/models', timeout=5)
+except urllib.error.HTTPError as e: print(e.code)"
 ```
 
-Expected: a sensible answer, the token usage, the generation speed in tokens per second, and the memory in use
-well under 24 GB. Six minutes later, with no requests, `nvidia-smi` should show the memory freed again (the
-server is asleep); `docker logs llm-llama-1` says when it went to sleep and woke up.
+Then the smoke test with a real analysis: `python3 scripts/smoke.py https://asc-dev.<tailnet>.ts.net --timeout 1200`.
 
 ### The eval from a laptop
 
@@ -599,12 +581,12 @@ The API listens on the server's loopback only. From the laptop, an SSH tunnel ma
 ssh -N -L 8080:127.0.0.1:8080 <you>@<server>     # keep it open in its own terminal
 ```
 
-Then, in `backend/` on the laptop (the `local` provider needs no key):
+Then, in `backend/` on the laptop (set `LOCAL_API_KEY` for the run, as in the Security boundaries of `AGENTS.md`):
 
 ```bash
-uv run python -m evaluation run --set freelance --run bonsai-q2-medium --provider local \
+uv run python -m evaluation run --set freelance --run <name> --provider local \
   --reasoning-effort medium --max-output-tokens 16000
-uv run python -m evaluation score --run bonsai-q2-medium --set freelance
+uv run python -m evaluation score --run <name> --set freelance
 ```
 
 Results are cached per contract in `eval/runs/<run>/`, so an interrupted run continues where it stopped.
@@ -616,26 +598,22 @@ Dev first; prod after a day on dev without failed analyses. In the environment's
 
 ```bash
 ANALYZER=local
-LOCAL_API_URL=http://llama:8080/v1/chat/completions
+LOCAL_API_URL=http://strata:8080/v1/chat/completions
 # One slot, minutes per contract, and the model may be asleep: a queued analysis must not be marked stale.
 # It must exceed LOCAL_TIMEOUT + 60 s (default 900 + 60): the backend refuses to start otherwise, because
 # no LLM call may outlive the stale limit (it stops starting new attempts LOCAL_TIMEOUT + 60 s before it).
 ANALYSIS_STALE_AFTER_SECONDS=1800
-# Optional: LOCAL_MODEL (default bonsai-2-27b), LOCAL_TIMEOUT (seconds per request, default 900),
+# Optional: LOCAL_MODEL (the server's model name; the default bonsai-2-27b is historical), LOCAL_TIMEOUT (seconds per request, default 900),
 # LOCAL_MAX_OUTPUT_TOKENS (default 16000).
-LOCAL_API_KEY=<the value of LLAMA_API_KEY>
+LOCAL_API_KEY=<the model server's api_key>
 ```
 
 The pull timer applies it within 5 minutes, or at once:
 `sudo -u asc /home/asc/anti-scope-creep/scripts/server-pull.sh /home/asc/env/dev.env`. Check from inside the
-backend container that the model answers over its network (`/health` needs no key):
-
-```bash
-asc dev exec backend python -c "import urllib.request; print(urllib.request.urlopen('http://llama:8080/health', timeout=5).read())"
-```
+backend container that the model answers over its network: see [Checks](#checks).
 
 What to expect: about 7 seconds per 1,000 characters (2-4 minutes for a typical contract, up to 8 for a long
-one), one analysis at a time; the next ones wait in `llama-server`'s queue. The frontend stops polling after
+one), one analysis at a time; the next ones wait in the model server's queue. The frontend stops polling after
 5 minutes and offers `Check again` (`docs/spec.md`); the longer wait and its wording are #119.
 
 The frontend shows the privacy text of the active analyzer (`docs/spec.md`, "Local model analyzer"). It is
@@ -654,7 +632,7 @@ After dev is switched, from a laptop, against dev's public URL (it registers 4 t
 registration limit of 5 per IP per hour, and deletes their contracts):
 
 ```bash
-# Wait until the model is asleep: no analysis for 6 minutes, `docker logs llm-llama-1` says it went to sleep.
+# Wait until the model is idle (for a cold start: until the model server has unloaded it).
 python3 scripts/measure_analysis.py https://asc-dev.<tailnet>.ts.net --contract data/4.txt
 ```
 
@@ -662,7 +640,7 @@ It runs one analysis on the sleeping model (cold start), then three at the same 
 the other two), and prints a table to copy here. `nvidia-smi` on the server during the run gives the VRAM.
 
 Measured on 2026-11-21 against dev, `data/4.txt` (16,235 characters), the model idle for 17 minutes before the
-run (so asleep), on an RTX 3090 (24 GB) with `llama-server` holding 10 GB:
+run (so asleep), on an RTX 3090 (24 GB) with `llama-server` and Bonsai 2 27B holding 10 GB (history):
 
 | Phase | Analysis | Status | Seconds | Findings |
 |---|---|---|---|---|
@@ -678,5 +656,5 @@ generation time) is not separated: the script reports whole analyses only.
 
 ### Stop
 
-`cd / && sudo -u asc docker compose -f /home/asc/anti-scope-creep/compose.llm.yaml down` frees the GPU; the
-model stays in the volume (`down -v` deletes it).
+Stop the model server in its own project. Backends with `ANALYZER=local` then fail analyses until it is back;
+switch them to Groq first (above) for a longer stop.
