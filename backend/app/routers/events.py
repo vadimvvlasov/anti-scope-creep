@@ -17,7 +17,7 @@ def record_event(
     body: AnalyticsEvent, request: Request, context: Annotated[AppContext, Depends(get_context)]
 ) -> Response:
     """Store one product event. No login; spam over the limits is dropped quietly."""
-    if context.event_limiter.allow(client_ip(request), context.clock()):
+    if context.event_limiter.allow(client_ip(request, context.settings.trusted_proxies), context.clock()):
         properties = body.properties.model_dump(exclude_none=True)
         context.store.add_event(body.event.value, body.distinct_id, properties, context.clock())
     else:

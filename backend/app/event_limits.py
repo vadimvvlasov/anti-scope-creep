@@ -9,6 +9,8 @@ The IP is used only for counting and is never stored.
 
 import threading
 from datetime import datetime
+from functools import lru_cache
+from ipaddress import IPv4Network, IPv6Network, ip_address, ip_network
 
 from fastapi import Request
 
@@ -40,14 +42,30 @@ class EventLimiter:
             return True
 
 
-def client_ip(request: Request) -> str:
-    """The visitor's IP behind the reverse proxy in front of the backend.
+@lru_cache(maxsize=8)
+def _networks(trusted: tuple[str, ...]) -> tuple[IPv4Network | IPv6Network, ...]:
+    return tuple(ip_network(entry, strict=False) for entry in trusted)
+
+
+def _is_trusted(peer: str, trusted: tuple[str, ...]) -> bool:
+    try:
+        address = ip_address(peer)
+    except ValueError:
+        return False
+    return any(address in network for network in _networks(trusted))
+
+
+def client_ip(request: Request, trusted_proxies: tuple[str, ...] = ()) -> str:
+    """The visitor's IP: behind a trusted proxy the last X-Forwarded-For entry, otherwise the socket address.
 
     The proxy (Tailscale Funnel and serve in prod, docs/self-host.md) puts the address it saw
     last in X-Forwarded-For, so the last entry is the one a client cannot forge; earlier
-    entries, if any, are whatever the client sent.
+    entries, if any, are whatever the client sent. The header is believed only when the peer is
+    in `trusted_proxies` (TRUSTED_PROXIES, CIDRs); from any other peer a caller could write it
+    freely and dodge every per-IP limit. Empty list: the header is ignored.
     """
+    peer = request.client.host if request.client else ""
     forwarded = request.headers.get("x-forwarded-for", "")
-    if forwarded.strip():
+    if forwarded.strip() and _is_trusted(peer, trusted_proxies):
         return forwarded.split(",")[-1].strip()
-    return request.client.host if request.client else ""
+    return peer

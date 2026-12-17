@@ -495,7 +495,7 @@ previous version, so the older image runs on the newer schema
 
 An optional third compose project, `llm` ([`compose.llm.yaml`](../compose.llm.yaml)): `llama-server` with
 Bonsai 2 27B (`prism-ml/Ternary-Bonsai-2-27B-gguf`, file `Q2_0`, 7.63 GB) on an NVIDIA GPU, with an
-OpenAI-compatible API on `127.0.0.1:8080` and, for the backends, on the internal Docker network `llm-api`.
+OpenAI-compatible API on `127.0.0.1:8080` and, for the backends, on the internal Docker networks `llm-asc-prod` and `llm-asc-dev` (one per environment).
 It passed the held-out eval gate on 2026-11-17 (`docs/eval.md`, Local model gate); the backend uses it with
 `ANALYZER=local` (see [Use it from the backend](#use-it-from-the-backend)). Written for an RTX 3090 (24 GB).
 
@@ -552,15 +552,25 @@ Expected: `CUDA0: NVIDIA GeForce RTX 3090 (24... MiB, ... free)`. `(none)` means
 ### Start
 
 ```bash
-sudo -u asc docker network inspect llm-api >/dev/null 2>&1 || sudo -u asc docker network create --internal llm-api
-cd / && sudo -u asc docker compose -f /home/asc/anti-scope-creep/compose.llm.yaml up -d
+for n in llm-asc-prod llm-asc-dev; do
+  sudo -u asc docker network inspect $n >/dev/null 2>&1 || sudo -u asc docker network create --internal $n
+done
+# One random key for llama-server and both backends: LLAMA_API_KEY here, LOCAL_API_KEY in prod.env and dev.env.
+export LLAMA_API_KEY="$(openssl rand -hex 32)"     # keep it in a file only the asc user reads; do not print it
+cd / && sudo -u asc --preserve-env=LLAMA_API_KEY docker compose -f /home/asc/anti-scope-creep/compose.llm.yaml up -d
 sudo -u asc docker logs -f llm-llama-1     # the download, then "server is listening on http://0.0.0.0:8080"
 ```
 
-`llm-api` is an internal network: the containers on it (the backends of every environment and `llama-server`)
-reach each other, and nothing on it has a route out or a port on the host. `scripts/server-pull.sh` creates it
-too, before it starts any environment, because `compose.server.yaml` attaches the backend to it whatever the
-analyzer is.
+`llm-asc-prod` and `llm-asc-dev` are internal networks: no route out, no port on the host. Each holds one
+backend and `llama-server`, so prod and dev cannot reach each other's port 8000 through them, and a backend
+sees only the model. `scripts/server-pull.sh` creates both too, before it starts any environment, because
+`compose.server.yaml` attaches the backend to its own whatever the analyzer is.
+
+`llama-server` also requires an API key (`LLAMA_API_KEY`; `/health` stays open). The network split keeps
+the backends apart; the key keeps out anything else that reaches port 8080, such as another local user on
+the server through `127.0.0.1:8080`. Every backend that uses the model sets `LOCAL_API_KEY` to the same value.
+`compose.llm.yaml` will not start without `LLAMA_API_KEY`. Existing setups: create the networks, set the key,
+recreate `llm`, then put `LOCAL_API_KEY` in the env files.
 
 The first start downloads the model into the `llm_models` volume (7.63 GB, from Hugging Face; the LAN block
 does not affect it). Later starts load it from there in seconds. The pull timer does not touch this project:
@@ -612,12 +622,13 @@ LOCAL_API_URL=http://llama:8080/v1/chat/completions
 # no LLM call may outlive the stale limit (it stops starting new attempts LOCAL_TIMEOUT + 60 s before it).
 ANALYSIS_STALE_AFTER_SECONDS=1800
 # Optional: LOCAL_MODEL (default bonsai-2-27b), LOCAL_TIMEOUT (seconds per request, default 900),
-# LOCAL_MAX_OUTPUT_TOKENS (default 16000), LOCAL_API_KEY (only with llama-server --api-key).
+# LOCAL_MAX_OUTPUT_TOKENS (default 16000).
+LOCAL_API_KEY=<the value of LLAMA_API_KEY>
 ```
 
 The pull timer applies it within 5 minutes, or at once:
 `sudo -u asc /home/asc/anti-scope-creep/scripts/server-pull.sh /home/asc/env/dev.env`. Check from inside the
-backend container that the model answers over `llm-api`:
+backend container that the model answers over its network (`/health` needs no key):
 
 ```bash
 asc dev exec backend python -c "import urllib.request; print(urllib.request.urlopen('http://llama:8080/health', timeout=5).read())"

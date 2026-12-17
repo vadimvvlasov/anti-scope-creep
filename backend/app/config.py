@@ -5,6 +5,7 @@ import os
 import secrets
 from collections.abc import Mapping
 from dataclasses import dataclass, field
+from ipaddress import ip_network
 
 logger = logging.getLogger(__name__)
 
@@ -31,6 +32,8 @@ class Settings:
     auth_login_per_ip: int = 20
     auth_login_failures_per_email: int = 5
     auth_register_per_ip: int = 5
+    # Peers (CIDRs) whose X-Forwarded-For is believed, i.e. the reverse proxy; empty: the header is ignored.
+    trusted_proxies: tuple[str, ...] = ()
     analyzer: str = "stub"
     cors_origins: tuple[str, ...] = DEFAULT_CORS_ORIGINS
     seed_demo_data: bool = False
@@ -77,6 +80,7 @@ class Settings:
             auth_login_per_ip=int(env.get("AUTH_LOGIN_PER_IP", "20")),
             auth_login_failures_per_email=int(env.get("AUTH_LOGIN_FAILURES_PER_EMAIL", "5")),
             auth_register_per_ip=int(env.get("AUTH_REGISTER_PER_IP", "5")),
+            trusted_proxies=_trusted_proxies(env.get("TRUSTED_PROXIES", "")),
             analyzer=analyzer,
             cors_origins=_split_origins(env.get("CORS_ORIGINS")),
             seed_demo_data=_parse_bool(env.get("SEED_DEMO_DATA", "false")),
@@ -89,6 +93,17 @@ class Settings:
             otel_endpoint=env.get("OTEL_EXPORTER_OTLP_ENDPOINT", "").strip(),
             **_local_settings(env),
         )
+
+
+def _trusted_proxies(raw: str) -> tuple[str, ...]:
+    """TRUSTED_PROXIES: comma-separated IPs or CIDRs; a malformed entry stops the start."""
+    entries = tuple(part.strip() for part in raw.split(",") if part.strip())
+    for entry in entries:
+        try:
+            ip_network(entry, strict=False)
+        except ValueError:
+            raise ValueError(f"Invalid TRUSTED_PROXIES entry {entry!r}; expected an IP address or a CIDR") from None
+    return entries
 
 
 def _local_settings(env: Mapping[str, str]) -> dict:

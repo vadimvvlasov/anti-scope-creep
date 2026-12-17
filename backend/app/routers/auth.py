@@ -24,7 +24,7 @@ def _auth_response(context: AppContext, user: UserRecord) -> AuthResponse:
 
 @router.post("/register", status_code=status.HTTP_201_CREATED, response_model=AuthResponse)
 def register(body: RegisterRequest, request: Request, context: Context) -> AuthResponse:
-    ip, now, limiter = client_ip(request), context.clock(), context.auth_limiter
+    ip, now, limiter = client_ip(request, context.settings.trusted_proxies), context.clock(), context.auth_limiter
     if not limiter.register_allowed(ip, now):
         raise AppError(ErrorCode.TOO_MANY_ATTEMPTS)
     limiter.register_ip.add(ip, now)
@@ -34,7 +34,7 @@ def register(body: RegisterRequest, request: Request, context: Context) -> AuthR
 
 @router.post("/login", response_model=AuthResponse)
 def login(body: LoginRequest, request: Request, context: Context) -> AuthResponse:
-    ip, now, limiter = client_ip(request), context.clock(), context.auth_limiter
+    ip, now, limiter = client_ip(request, context.settings.trusted_proxies), context.clock(), context.auth_limiter
     if not limiter.login_allowed(ip, body.email, now):
         raise AppError(ErrorCode.TOO_MANY_ATTEMPTS)
     limiter.login_ip.add(ip, now)
