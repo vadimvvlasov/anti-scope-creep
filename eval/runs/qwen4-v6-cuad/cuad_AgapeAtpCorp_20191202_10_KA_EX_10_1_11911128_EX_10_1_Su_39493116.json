@@ -1,0 +1,77 @@
+{
+ "id": "cuad:AgapeAtpCorp_20191202_10-KA_EX-10.1_11911128_EX-10.1_Supply Agreement",
+ "chars": 20693,
+ "findings": [
+  {
+   "category": "scope_creep",
+   "risk_level": "medium",
+   "quoted_text": "The Manufacturer agrees to maintain its focus on the design and formulation of new products and agrees to provide the Customer with one new product each quarter for a minimum of four (4) new products per year.",
+   "start": 16593,
+   "end": 16802
+  },
+  {
+   "category": "ip_transfer_before_payment",
+   "risk_level": "high",
+   "quoted_text": "The Manufacturer has appointed the Customer the copyright holder of both the English and the Chinese version of the book How to achieve Super Health beyond 2000 - Advanced Edition, authored by Frank D.P. Ellis and Dr. Michael Tait M.D. This appointment shall be deemed valid provided the Customer fulfils and maintains the criteria of this agreement.",
+   "start": 17635,
+   "end": 17985
+  }
+ ],
+ "email": true,
+ "seconds": 90.5,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 5727,
+   "prompt_tokens": 4591,
+   "output_tokens": 1136,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 14.17,
+   "content": {
+    "findings": []
+   }
+  },
+  {
+   "schema": "contract_findings",
+   "tokens": 10221,
+   "prompt_tokens": 3965,
+   "output_tokens": 6256,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 66.88,
+   "content": {
+    "findings": [
+     {
+      "category": "scope_creep",
+      "risk_level": "medium",
+      "quoted_text": "The Manufacturer agrees to maintain its focus on the design and formulation of new products and agrees to provide the Customer with one new product each quarter for a minimum of four (4) new products per year.",
+      "explanation": "You must keep designing and delivering new products for the Client, at least four a year, with no development fee and no purchase commitment attached to those new products. The Client simply decides whether to take each one, so you can carry the cost of work that is never paid for.",
+      "suggested_change": "The Contractor may present new product proposals to the Client, and shall design, formulate, develop or supply any new product only where the parties have signed a written change order or purchase order for that product stating the development fee, unit price, minimum quantities and payment terms, and any exclusivity shall apply only while those minimum quantities are met."
+     },
+     {
+      "category": "ip_transfer_before_payment",
+      "risk_level": "high",
+      "quoted_text": "The Manufacturer has appointed the Customer the copyright holder of both the English and the Chinese version of the book How to achieve Super Health beyond 2000 - Advanced Edition, authored by Frank D.P. Ellis and Dr. Michael Tait M.D. This appointment shall be deemed valid provided the Customer fulfils and maintains the criteria of this agreement.",
+      "explanation": "Copyright in the book is treated as belonging to the Client now, and the only condition is that the Client keeps meeting the agreement's criteria, not that you are paid. Your only payment is a small amount per book actually printed, so the Client can hold the rights even if it never pays you for them.",
+      "suggested_change": "Ownership of the copyright in the English and Chinese versions of the book shall transfer to the Client only upon the Client's payment in full of all amounts due to the Contractor, and until that payment is received in full the Contractor retains ownership of the copyright."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "client_email",
+   "tokens": 1674,
+   "prompt_tokens": 754,
+   "output_tokens": 920,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 9.43,
+   "content": {
+    "subject": "Proposed changes to the agreement",
+    "body": "Hello,\n\nThank you for sending the agreement over. I've read through it and it looks close to what we discussed, with two points I'd like to raise before signing:\n\n- The relevant clause currently requires me to keep designing and delivering new products on an ongoing basis, at least four per year, with no development fee and no commitment from the client to order them. Since the client would simply decide whether to take each product, I would be carrying the cost of work that may never be paid for. I'd suggest amending it so that I may present new product proposals freely, but would design, formulate, develop or supply any new product only under a signed written change order or purchase order for that product, stating the development fee, unit price, minimum quantities and payment terms, and so that any exclusivity applies only while those minimum quantities are met.\n\n- The relevant clause treats the copyright in the book as already belonging to the client, conditional only on the client continuing to meet the criteria of the agreement rather than on payment. As my compensation is a small amount per book actually printed, this would allow the client to hold the rights without ever paying for them. I'd suggest that ownership of the copyright in both the English and Chinese versions transfers to the client only once all amounts due to me have been paid in full, and that I retain ownership until that payment is received.\n\nNeither change alters the commercial intent of the agreement; they simply link the obligations to agreed terms. I'm happy to talk either point through if that's easier than going back and forth over email.\n\nThanks again, and I look forward to your thoughts.\n\nBest regards,"
+   }
+  }
+ ],
+ "dropped": []
+}

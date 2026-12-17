@@ -1,0 +1,65 @@
+{
+ "id": "cuad:MEDIWOUNDLTD_01_15_2014-EX-10.6-SUPPLY AGREEMENT",
+ "chars": 49915,
+ "findings": [
+  {
+   "category": "scope_creep",
+   "risk_level": "medium",
+   "quoted_text": "If any regulatory agency requests any changes to the Specifications or the manufacturing process, (including but not limited to any changes as a result of an audit performed) CBC shall (i) inform MediWound in advance and in writing of the changes needed to be made, and (ii) promptly advise MediWound as to any lead-time changes or other terms which may result therefrom, and (iii) make such changes, in coordination with MediWound as soon as possible.",
+   "start": 19099,
+   "end": 19551
+  },
+  {
+   "category": "unfavorable_payment_terms",
+   "risk_level": "high",
+   "quoted_text": "For avoidance of doubt, payments will be made only after receiving exemption from tax deduction approval from the tax authority in Israel. Delay in payment as a result of not receiving such exemption will not constitute late payment or breach hereunder.",
+   "start": 13986,
+   "end": 14239
+  }
+ ],
+ "email": true,
+ "seconds": 90.9,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 20497,
+   "prompt_tokens": 12447,
+   "output_tokens": 8050,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 79.66,
+   "content": {
+    "findings": [
+     {
+      "category": "scope_creep",
+      "risk_level": "medium",
+      "quoted_text": "If any regulatory agency requests any changes to the Specifications or the manufacturing process, (including but not limited to any changes as a result of an audit performed) CBC shall (i) inform MediWound in advance and in writing of the changes needed to be made, and (ii) promptly advise MediWound as to any lead-time changes or other terms which may result therefrom, and (iii) make such changes, in coordination with MediWound as soon as possible.",
+      "explanation": "You must rework the specifications and the manufacturing process (and keep helping with all regulatory submissions) whenever a regulator or an audit calls for it, and the agreement gives you no additional fee and no way to price or approve that extra work. That leaves you doing open-ended unbudgeted work that benefits the Client.",
+      "suggested_change": "If any regulatory agency requests any changes to the Specifications or the manufacturing process, (including but not limited to any changes as a result of an audit performed) the Contractor shall (i) inform the Client in advance and in writing of the changes needed to be made, and (ii) promptly advise the Client as to any lead-time changes or other terms which may result therefrom, and (iii) implement such changes, in coordination with the Client, as soon as reasonably practicable; each such change shall be documented in a written change order signed by both parties setting out the additional costs and any resulting adjustment to price, delivery schedule or lead times, and no change order shall be required for work already covered by the Specifications."
+     },
+     {
+      "category": "unfavorable_payment_terms",
+      "risk_level": "high",
+      "quoted_text": "For avoidance of doubt, payments will be made only after receiving exemption from tax deduction approval from the tax authority in Israel. Delay in payment as a result of not receiving such exemption will not constitute late payment or breach hereunder.",
+      "explanation": "Your payment is held until the Client obtains a withholding-tax exemption, and any delay while waiting for that approval is expressly not late payment or a breach. You can therefore be left waiting indefinitely with no remedy.",
+      "suggested_change": "The Client shall pay each invoice when due under this Agreement and shall apply for any available withholding-tax exemption within 30 days of the Effective Date; if an exemption is not granted, the Client shall deduct only the taxes legally required to be withheld, remit the balance to the Contractor by the original due date and provide the Contractor with official documentation of the amounts withheld and remitted."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "client_email",
+   "tokens": 1993,
+   "prompt_tokens": 874,
+   "output_tokens": 1119,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 11.22,
+   "content": {
+    "subject": "Proposed changes to the agreement",
+    "body": "Hello,\n\nThank you for sending the agreement over — I'm looking forward to getting started. Before I sign, I'd like to suggest two adjustments. They both relate to scope and timing, and I hope you'll find them reasonable:\n\n- The relevant clause on regulatory changes: as written, I would have to rework the specifications and the manufacturing process, and keep supporting regulatory submissions, whenever a regulator or an audit requires it, without any additional fee and without a way to price or approve that extra work first. That leaves open-ended, unbudgeted effort on my side. I'd propose that the clause be amended so that, following notice and advice on any lead-time impact, changes are implemented in coordination with the Client as soon as reasonably practicable, that each change is documented in a written change order signed by both parties setting out the additional costs and any resulting adjustment to price, delivery schedule or lead times, and that no change order is required for work already covered by the Specifications.\n\n- The relevant clause on payment timing: as written, payment is held until an exemption from withholding tax is approved, and any delay while waiting for that approval is expressly not treated as late payment or a breach. That could leave an invoice outstanding indefinitely, with no remedy available. I'd propose that each invoice is paid when due under the agreement, that the exemption is applied for within 30 days of the Effective Date, that if no exemption is granted only the taxes legally required to be withheld are deducted, that the balance is remitted by the original due date, and that official documentation of the amounts withheld and remitted is provided.\n\nNeither point is meant to change the substance of the work — I just want scope and payment timing to be clear for both sides. Happy to jump on a call if that's easier, and thank you for considering these.\n\nBest,"
+   }
+  }
+ ],
+ "dropped": []
+}

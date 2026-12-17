@@ -1,0 +1,62 @@
+{
+ "id": "cuad:PhoenixNewMediaLtd_20110421_F-1_EX-10.17_6958322_EX-10.17_Content License Agreement",
+ "chars": 25060,
+ "findings": [
+  {
+   "category": "scope_creep",
+   "risk_level": "low",
+   "quoted_text": "If the Program  Content required by Party B is beyond that listed on Exhibit 1, as updated from time to time, Party B shall send its written request to  Party A promptly and the latter shall license the Program Content described in the preceding phrase to Party B to the extent it has power  to do so in accordance with this Agreement.",
+   "start": 7861,
+   "end": 8196
+  }
+ ],
+ "email": false,
+ "seconds": 75.8,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 8767,
+   "prompt_tokens": 4614,
+   "output_tokens": 4153,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 43.98,
+   "content": {
+    "findings": [
+     {
+      "category": "scope_creep",
+      "risk_level": "low",
+      "quoted_text": "If the Program  Content required by Party B is beyond that listed on Exhibit 1, as updated from time to time, Party B shall send its written request to Party A promptly and the latter shall license the Program Content described in the preceding phrase to Party B to the extent it has power  to do so in accordance with this Agreement.",
+      "explanation": "You must supply content that falls outside the Exhibit 1 list whenever the client asks, but this clause does not say the client has to pay anything extra for it (Article 4.2 only says the parties may later agree rates). That leaves room for extra work to be demanded without extra payment.",
+      "suggested_change": "If the Client requires Program Content that is not listed in Exhibit 1, the Client shall submit a written request and the Contractor shall provide such additional Program Content only under a written change order signed by both Parties that states the additional fees payable for it."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "contract_findings",
+   "tokens": 7430,
+   "prompt_tokens": 4653,
+   "output_tokens": 2777,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 30.18,
+   "content": {
+    "findings": []
+   }
+  },
+  {
+   "schema": "contract_findings",
+   "tokens": 2253,
+   "prompt_tokens": 2204,
+   "output_tokens": 49,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 1.62,
+   "content": {
+    "findings": []
+   }
+  }
+ ],
+ "dropped": []
+}

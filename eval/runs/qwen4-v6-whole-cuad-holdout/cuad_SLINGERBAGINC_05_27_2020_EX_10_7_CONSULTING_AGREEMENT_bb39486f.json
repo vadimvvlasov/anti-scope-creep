@@ -1,0 +1,65 @@
+{
+ "id": "cuad:SLINGERBAGINC_05_27_2020-EX-10.7-CONSULTING AGREEMENT",
+ "chars": 33425,
+ "findings": [
+  {
+   "category": "scope_creep",
+   "risk_level": "high",
+   "quoted_text": "The Consultant will faithfully, honestly and diligently serve the Company and cooperate with the Company and utilize maximum professional skill and care to ensure that all services rendered hereunder are to the satisfaction of the Company, acting reasonably, and the Consultant will provide any other services not specifically mentioned herein, but which by reason of the Consultant's capability, the Consultant knows or ought to know to be necessary to ensure that the best interests of the Company are maintained.",
+   "start": 2088,
+   "end": 2603
+  },
+  {
+   "category": "scope_creep",
+   "risk_level": "high",
+   "quoted_text": "The Consultant will assume, obey, implement and execute such duties, directions, responsibilities, procedures, policies and lawful orders as may be determined or given from time to time by the Company.",
+   "start": 2608,
+   "end": 2809
+  }
+ ],
+ "email": true,
+ "seconds": 50.6,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 12476,
+   "prompt_tokens": 8874,
+   "output_tokens": 3602,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 42.16,
+   "content": {
+    "findings": [
+     {
+      "category": "scope_creep",
+      "risk_level": "high",
+      "quoted_text": "The Consultant will faithfully, honestly and diligently serve the Company and cooperate with the Company and utilize maximum professional skill and care to ensure that all services rendered hereunder are to the satisfaction of the Company, acting reasonably, and the Consultant will provide any other services not specifically mentioned herein, but which by reason of the Consultant's capability, the Consultant knows or ought to know to be necessary to ensure that the best interests of the Company are maintained.",
+      "explanation": "You have to do any other services the Company has not listed, judged by what you \"ought to know\" is needed, and the only payment you get is your fixed monthly fee. The agreement has no change-order or extra-pay mechanism, so the Company can keep adding work at no extra cost.",
+      "suggested_change": "The Consultant will faithfully, honestly and diligently serve the Company and cooperate with the Company and utilize maximum professional skill and care in providing the services described in this Agreement. Any services in addition to those described in this Agreement shall be performed only upon a written change order signed by both parties, which shall describe the additional work and the additional fee payable for it."
+     },
+     {
+      "category": "scope_creep",
+      "risk_level": "high",
+      "quoted_text": "The Consultant will assume, obey, implement and execute such duties, directions, responsibilities, procedures, policies and lawful orders as may be determined or given from time to time by the Company.",
+      "explanation": "The Company can assign new duties and responsibilities at any time by simply telling you, and nothing in the agreement requires extra pay or a written change order for that extra work.",
+      "suggested_change": "The Consultant will implement such duties, directions, procedures, policies and lawful orders as may be given from time to time by the Company that fall within the services described in this Agreement, provided that any additional or different duties shall be performed only under a written change order signed by both parties setting out the additional services and the additional compensation payable for them."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "client_email",
+   "tokens": 1611,
+   "prompt_tokens": 765,
+   "output_tokens": 846,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 8.43,
+   "content": {
+    "subject": "Proposed changes to the agreement",
+    "body": "Hello,\n\nThank you for sending the agreement over — I've read through it and I'm happy to move forward. Before signing, there are two points on which I'd like to suggest a small change.\n\n- The relevant clause on the scope of services asks me to provide any other services that are not listed in the agreement whenever I know or \"ought to know\" they are needed, while the only compensation is the fixed monthly fee. In everyday terms, that means extra work could be added without any extra payment. I'd suggest rewording the relevant clause so that it covers the services described in the agreement, and so that any additional services are carried out only under a written change order signed by both parties, describing the extra work and the additional fee for it.\n\n- The relevant clause on duties also asks me to assume and carry out any duties, directions, responsibilities, procedures or orders that may be given from time to time. As written, new duties could be assigned at any time and by word alone, with nothing requiring a written record or additional payment. I'd suggest rewording the relevant clause so that it applies to duties falling within the services described in the agreement, and so that any additional or different duties are handled through a written change order signed by both parties, setting out the extra services and the compensation payable for them.\n\nNeither point changes the substance of the work we agreed on — they simply put any extra scope and its fee in writing. I'm happy to go through either point on a quick call if that's easier.\n\nThanks very much for understanding, and I look forward to getting started.\n\nBest regards,"
+   }
+  }
+ ],
+ "dropped": []
+}

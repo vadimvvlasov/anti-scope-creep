@@ -1,0 +1,118 @@
+{
+ "id": "cuad:MEDALISTDIVERSIFIEDREIT,INC_05_18_2020-EX-10.1-CONSULTING AGREEMENT",
+ "chars": 24315,
+ "findings": [
+  {
+   "category": "scope_creep",
+   "risk_level": "high",
+   "quoted_text": "Completeness of work product shall be determined by REIT in its sole discretion, and CONSULTANT agrees to make all revisions, additions, deletions or alterations as requested by the Company. No other fees and/or expenses will be paid to CONSULTANT, unless such fees and/or expenses have been approved in advance by the appropriate Company executive.",
+   "start": 2448,
+   "end": 2797
+  },
+  {
+   "category": "unlimited_revisions",
+   "risk_level": "high",
+   "quoted_text": "Completeness of work product shall be determined by REIT in its sole discretion, and CONSULTANT agrees to make all revisions, additions, deletions or alterations as requested by the Company.",
+   "start": 2448,
+   "end": 2638
+  },
+  {
+   "category": "ip_transfer_before_payment",
+   "risk_level": "high",
+   "quoted_text": "CONSULTANT acknowledges that all copyrightable Work Product which is capable of being classified as \"works made for hire\" under the U.S. Copyright Act of 1976, as amended, shall be deemed \"works made for hire\" and that the Company shall be the author of, and own all rights therein.",
+   "start": 7053,
+   "end": 7335
+  },
+  {
+   "category": "scope_creep",
+   "risk_level": "medium",
+   "quoted_text": "such other duties, authorities and responsibilities as may reasonably be assigned to CONSULTANT as the Chief Executive Officer or the Board of Directors of the REIT (the \"Board of Directors\" or the \"Board\") shall designate from time to time that are not inconsistent with CONSULTANT's position and that are consistent with the bylaws of the REIT and/or the limited partnership agreement of the REIT's operating partnership, Medalist Diversified Holdings, L.P., each as may be amended from time to time, including, but not limited to, managing the affairs of the Company.",
+   "start": 22690,
+   "end": 23260
+  }
+ ],
+ "email": true,
+ "seconds": 86.4,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 7005,
+   "prompt_tokens": 4003,
+   "output_tokens": 3002,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 30.99,
+   "content": {
+    "findings": [
+     {
+      "category": "scope_creep",
+      "risk_level": "high",
+      "quoted_text": "Completeness of work product shall be determined by REIT in its sole discretion, and CONSULTANT agrees to make all revisions, additions, deletions or alterations as requested by the Company. No other fees and/or expenses will be paid to CONSULTANT, unless such fees and/or expenses have been approved in advance by the appropriate Company executive.",
+      "explanation": "The client alone decides when your work is \"complete\" and you must make every change it asks for, with no extra fee unless the client's own executive chooses to approve one in advance. That means the client can keep adding work or altering deliverables at no additional cost, and there is no signed change order that guarantees you get paid for extra effort.",
+      "suggested_change": "The Contractor shall perform the services described in the Statement of Work. Any additional or changed work requested by the Client shall be performed only upon a written change order signed by both parties that describes the additional work and the additional fees, and such additional work shall be compensated at the rates set out in the Statement of Work."
+     },
+     {
+      "category": "unlimited_revisions",
+      "risk_level": "high",
+      "quoted_text": "Completeness of work product shall be determined by REIT in its sole discretion, and CONSULTANT agrees to make all revisions, additions, deletions or alterations as requested by the Company.",
+      "explanation": "There is no limit on revision rounds; you must keep revising until the client, acting in its sole discretion, says the work is complete. This leaves you exposed to an indefinite number of revision requests at no extra charge.",
+      "suggested_change": "The Client may request up to three (3) rounds of revisions to each deliverable. Additional revision rounds shall be performed only under a written change order signed by both parties and compensated at the rates set out in the Statement of Work."
+     },
+     {
+      "category": "ip_transfer_before_payment",
+      "risk_level": "high",
+      "quoted_text": "CONSULTANT acknowledges that all copyrightable Work Product which is capable of being classified as \"works made for hire\" under the U.S. Copyright Act of 1976, as amended, shall be deemed \"works made for hire\" and that the Company shall be the author of, and own all rights therein.",
+      "explanation": "Your work product becomes the client's property the moment it is created, as work made for hire, with no link to your being paid. Section 6 also states the Work Product \"belong[s] to the Company\" and includes a present assignment, so you lose ownership of what you create even if invoices go unpaid.",
+      "suggested_change": "All right, title and interest in the Work Product shall transfer to the Client upon the Client's payment in full of the fees for the services that produced that Work Product, and the Contractor retains ownership of its pre-existing materials, tools, methods and know-how."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "contract_findings",
+   "tokens": 4898,
+   "prompt_tokens": 3985,
+   "output_tokens": 913,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 11.83,
+   "content": {
+    "findings": []
+   }
+  },
+  {
+   "schema": "contract_findings",
+   "tokens": 6136,
+   "prompt_tokens": 2924,
+   "output_tokens": 3212,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 34.06,
+   "content": {
+    "findings": [
+     {
+      "category": "scope_creep",
+      "risk_level": "medium",
+      "quoted_text": "such other duties, authorities and responsibilities as may reasonably be assigned to CONSULTANT as the Chief Executive Officer or the Board of Directors of the REIT (the \"Board of Directors\" or the \"Board\") shall designate from time to time that are not inconsistent with CONSULTANT's position and that are consistent with the bylaws of the REIT and/or the limited partnership agreement of the REIT's operating partnership, Medalist Diversified Holdings, L.P., each as may be amended from time to time, including, but not limited to, managing the affairs of the Company.",
+      "explanation": "The client can add new duties and responsibilities to your role at any time, but your fee is a single fixed annual amount, so extra work comes with no extra pay. There is no change-order or additional-fee process, so scope can grow within the outer limit of your position without any increase in compensation.",
+      "suggested_change": "The Contractor shall perform the duties described in this Statement of Work, and any additional or different duties requested by the Client shall be undertaken only pursuant to a written change order signed by both parties setting out the additional compensation payable to the Contractor for those duties."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "client_email",
+   "tokens": 2104,
+   "prompt_tokens": 1201,
+   "output_tokens": 903,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 9.51,
+   "content": {
+    "subject": "Proposed changes to the agreement",
+    "body": "Hi,\n\nThank you for sending the agreement over. I've gone through it and have a few points I'd like to raise before signing:\n\n- The relevant clause leaves the decision on whether work is complete with the client, and asks for all revisions, additions or alterations at no extra cost unless an executive approves payment in advance. As written, additional work could be requested without any guaranteed compensation. I'd suggest that the Contractor perform the services described in the Statement of Work, and that any additional or changed work be carried out only under a written change order signed by both parties setting out the scope and the fees, compensated at the rates in the Statement of Work.\n\n- There is currently no limit on revision rounds, so revisions could continue indefinitely until the client considers the work finished. I'd suggest allowing up to three rounds of revisions for each deliverable, with any further rounds performed only under a written change order signed by both parties and compensated at the rates set out in the Statement of Work.\n\n- The relevant clause treats all work product as work made for hire owned by the client from the moment it is created, with no link to payment being received. I'd suggest that title and interest in each deliverable pass to the client once the fees for the services that produced it have been paid in full, and that I retain ownership of my pre-existing materials, tools, methods and know-how.\n\n- The relevant clause also allows further duties to be assigned over time, while the fee stays at a single fixed amount, so added responsibilities would come without additional pay. I'd suggest limiting the engagement to the duties described in the Statement of Work, with any additional or different duties taken on only through a written change order signed by both parties that sets out the additional compensation.\n\nI'm happy to talk any of this through by call if that's easier. Thank you for considering these changes.\n\nBest regards,"
+   }
+  }
+ ],
+ "dropped": []
+}

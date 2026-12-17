@@ -1,0 +1,63 @@
+{
+ "id": "cuad:PFSFUNDS_06_26_2020-EX-99.H OTH MAT CONT-SERVICES AGREEMENT",
+ "chars": 15052,
+ "findings": [
+  {
+   "category": "uncapped_liability",
+   "risk_level": "medium",
+   "quoted_text": "The Adviser agrees to defend and indemnify the Trust, and its trustees, officers and agent from and against any and all liability, losses, claims and damages arising from any inaccurate or incomplete statement provided by the Adviser (or its officers, employees, directors and agents) for inclusion in the Fund's prospectus or statement of additional information.",
+   "start": 10829,
+   "end": 11192
+  }
+ ],
+ "email": true,
+ "seconds": 83.6,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 10815,
+   "prompt_tokens": 4418,
+   "output_tokens": 6397,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 67.64,
+   "content": {
+    "findings": [
+     {
+      "category": "uncapped_liability",
+      "risk_level": "medium",
+      "quoted_text": "The Adviser agrees to defend and indemnify the Trust, and its trustees, officers and agent from and against any and all liability, losses, claims and damages arising from any inaccurate or incomplete statement provided by the Adviser (or its officers, employees, directors and agents) for inclusion in the Fund's prospectus or statement of additional information.",
+      "explanation": "You must pay for and defend the Trust against claims from any inaccurate or incomplete statement you supply for the prospectus, even where your conduct does not rise to willful misfeasance, bad faith, gross negligence or reckless disregard. The agreement's liability protection in the same section does not cover this, and there is no upper limit on what you could owe.",
+      "suggested_change": "The Contractor agrees to defend and indemnify the Client, its trustees, officers and agents against liability, losses, claims and damages to the extent arising from any inaccurate or incomplete statement provided by the Contractor for inclusion in the Fund's prospectus or statement of additional information, and the Contractor's aggregate liability under this Agreement, including under this indemnity, shall not exceed the fees paid or payable to the Contractor under this Agreement during the twelve months preceding the event giving rise to the claim."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "contract_findings",
+   "tokens": 3579,
+   "prompt_tokens": 2697,
+   "output_tokens": 882,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 10.67,
+   "content": {
+    "findings": []
+   }
+  },
+  {
+   "schema": "client_email",
+   "tokens": 1098,
+   "prompt_tokens": 618,
+   "output_tokens": 480,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 5.32,
+   "content": {
+    "subject": "Proposed changes to the agreement",
+    "body": "Hi,\n\nThank you for sending over the agreement — it reads well overall, and I'm keen to move ahead. Before signing, I'd like to ask for one adjustment:\n\n- The relevant clause asks the contractor to defend and indemnify the client for any inaccurate or incomplete statement supplied for the prospectus or statement of additional information. As written, this would apply even where nothing wrongful was intended, it sits outside the liability protection set out elsewhere in the same section, and there is no upper limit on the amount that could be owed. I'd suggest adding the words \"to the extent arising from\" so the indemnity covers only losses actually caused by such statements, and confirming that total liability under the agreement, including under this clause, is capped at the fees paid or payable under it in the twelve months before the event giving rise to the claim.\n\nI hope that's workable, and I'm happy to discuss if it would be easier by phone. Thanks very much for your understanding.\n\nBest regards"
+   }
+  }
+ ],
+ "dropped": []
+}

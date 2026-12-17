@@ -1,0 +1,51 @@
+{
+ "id": "cuad:Apollo Endosurgery - Manufacturing and Supply Agreement",
+ "chars": 48253,
+ "findings": [
+  {
+   "category": "scope_creep",
+   "risk_level": "medium",
+   "quoted_text": "ESTABLISHMENT shall manufacture the Product in accordance with the Specifications of this Agreement, and shall comply with all quality system requirement communicated by Apollo from time to time, ISO 13485:2012 and any applicable cGMPs and all other applicable local, United States or European regulations or laws in connection with the manufacture, testing, packaging, labeling, shipping, and handling of the Product.",
+   "start": 7361,
+   "end": 7779
+  }
+ ],
+ "email": true,
+ "seconds": 81.1,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 19367,
+   "prompt_tokens": 12511,
+   "output_tokens": 6856,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 72.89,
+   "content": {
+    "findings": [
+     {
+      "category": "scope_creep",
+      "risk_level": "medium",
+      "quoted_text": "[PARTY_B] shall manufacture the Product in accordance with the Specifications of this Agreement, and shall comply with all quality system requirement communicated by Apollo from time to time, ISO 13485:2012 and any applicable cGMPs and all other applicable local, United States or European regulations or laws in connection with the manufacture, testing, packaging, labeling, shipping, and handling of the Product.",
+      "explanation": "You must follow any quality system requirements Apollo sends you at any time during the five-year term, even if they arrive later and force new procedures, testing, validation or documentation. Nothing here entitles you to extra payment for that additional work, since your prices on Exhibit A were fixed based on the information available at signing.",
+      "suggested_change": "[PARTY_B] shall manufacture the Product in accordance with the Specifications of this Agreement, ISO 13485:2012, applicable cGMPs, and all other applicable local, United States or European regulations or laws in connection with the manufacture, testing, packaging, labeling, shipping, and handling of the Product, provided that any additional or changed quality system requirement communicated by the Client shall be implemented only pursuant to a written change order signed by both Parties setting out any resulting adjustment to price, fees or delivery schedule."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "client_email",
+   "tokens": 1421,
+   "prompt_tokens": 639,
+   "output_tokens": 782,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 8.19,
+   "content": {
+    "subject": "Proposed changes to the agreement",
+    "body": "Hello,\n\nThank you for sending the agreement over — it is in good shape overall. Before signing, there is one point in the relevant clause I would like to raise:\n\n- The relevant clause on manufacturing requires compliance with any quality system requirements communicated by the client from time to time, on top of the specifications and the standards already named. As written, new procedures, testing, validation or documentation could be introduced at any point during the term, while the prices in the exhibit were fixed on the basis of the information available at signing, so that additional work would not be covered. I would suggest keeping the existing obligations but adding that any additional or changed quality system requirement is implemented only under a written change order signed by both parties, setting out the resulting adjustment to price, fees or delivery schedule.\n\nI hope that works for you, and I am happy to talk it through if that is easier. Thank you again — I look forward to your thoughts."
+   }
+  }
+ ],
+ "dropped": []
+}

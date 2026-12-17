@@ -1,0 +1,174 @@
+{
+ "set": "cuad",
+ "contracts": 28,
+ "missing": [],
+ "metrics": {
+  "ip_transfer_before_payment": {
+   "tp": 5,
+   "fp": 8,
+   "fn": 0,
+   "precision": 0.385,
+   "recall": 1.0,
+   "severity_accuracy": 1.0
+  },
+  "one_sided_termination": {
+   "tp": 3,
+   "fp": 3,
+   "fn": 0,
+   "precision": 0.5,
+   "recall": 1.0,
+   "severity_accuracy": 0.667
+  },
+  "uncapped_liability": {
+   "tp": 5,
+   "fp": 2,
+   "fn": 1,
+   "precision": 0.714,
+   "recall": 0.833,
+   "severity_accuracy": 1.0
+  },
+  "all": {
+   "tp": 13,
+   "fp": 13,
+   "fn": 1,
+   "precision": 0.5,
+   "recall": 0.929,
+   "severity_accuracy": 0.923
+  }
+ },
+ "run": {
+  "failed": 0,
+  "invalid_output": 0,
+  "findings_returned": 59,
+  "findings_kept": 58,
+  "dropped": {
+   "quote_not_found": 1
+  },
+  "quote_not_found_rate": 0.017,
+  "tokens_mean": 21081,
+  "tokens_max": 40505,
+  "seconds_mean": 84.2,
+  "seconds_max": 190.9
+ },
+ "false_positives": [
+  {
+   "category": "one_sided_termination",
+   "risk_level": "low",
+   "quote": "Customer may terminate this Agreement (including all Service Option Attachments) or any Service Option Attachment (with the exception of any Service Option Attachment that is a prerequisite for the provision of Services under a non-terminated Service Option Attachment) for convenience at the end of any calendar month by:",
+   "on_no_finding": true,
+   "gold_category_here": null,
+   "id": "cuad:BLUEFLYINC_03_27_2002-EX-10.27-e-business Hosting Agreement"
+  },
+  {
+   "category": "ip_transfer_before_payment",
+   "risk_level": "high",
+   "quote": "b.    Type I Materials are those, created during the Service performance period,       in which Customer will have all right, title, and interest (including       ownership of copyright).",
+   "on_no_finding": false,
+   "gold_category_here": null,
+   "id": "cuad:BLUEFLYINC_03_27_2002-EX-10.27-e-business Hosting Agreement"
+  },
+  {
+   "category": "one_sided_termination",
+   "risk_level": "medium",
+   "quote": "If Customer disagrees with any such changes, Customer may in its sole discretion terminate this Agreement (or some or all of the affected Service Option Attachments) without the payment of termination charges upon notice to IBM at least thirty (30) days prior to the effective date of the applicable change.",
+   "on_no_finding": true,
+   "gold_category_here": null,
+   "id": "cuad:BLUEFLYINC_03_27_2002-EX-10.27-e-business Hosting Agreement"
+  },
+  {
+   "category": "ip_transfer_before_payment",
+   "risk_level": "high",
+   "quote": "Customer Data is and shall remain the property of TAG and/or the applicable New Customers.",
+   "on_no_finding": false,
+   "gold_category_here": null,
+   "id": "cuad:REGANHOLDINGCORP_03_31_2008-EX-10-LICENSE AND HOSTING AGREEMENT"
+  },
+  {
+   "category": "ip_transfer_before_payment",
+   "risk_level": "high",
+   "quote": "EHS and EHN shall have the exclusive rights in and to all ingredients, product specifications, goodwill, and all other intellectual property rights associated with any Product(s)",
+   "on_no_finding": false,
+   "gold_category_here": null,
+   "id": "cuad:EmeraldHealthBioceuticalsInc_20200218_1-A_EX1A-6 MAT CTRCT_11987205_EX1A-6 MAT CTRCT_Development Agreement"
+  },
+  {
+   "category": "one_sided_termination",
+   "risk_level": "medium",
+   "quote": "11.5  The Licensee may terminate this Agreement at any time by giving             written notice to the Owner and NCC.",
+   "on_no_finding": true,
+   "gold_category_here": null,
+   "id": "cuad:HEALTHGATEDATACORP_11_24_1999-EX-10.1-HOSTING AND MANAGEMENT AGREEMENT - Escrow Agreement"
+  },
+  {
+   "category": "ip_transfer_before_payment",
+   "risk_level": "high",
+   "quote": "It is hereby stated, the Application developed under this agreement is the exclusive worldwide sole property of Client.",
+   "on_no_finding": false,
+   "gold_category_here": null,
+   "id": "cuad:ClickstreamCorp_20200330_1-A_EX1A-6 MAT CTRCT_12089935_EX1A-6 MAT CTRCT_Development Agreement"
+  },
+  {
+   "category": "ip_transfer_before_payment",
+   "risk_level": "high",
+   "quote": "The source code belongs to the client and will be delivered as soon as the project is fully finished.",
+   "on_no_finding": false,
+   "gold_category_here": null,
+   "id": "cuad:ClickstreamCorp_20200330_1-A_EX1A-6 MAT CTRCT_12089935_EX1A-6 MAT CTRCT_Development Agreement"
+  },
+  {
+   "category": "uncapped_liability",
+   "risk_level": "medium",
+   "quote": "The Adviser agrees to defend and indemnify the Trust, and its trustees, officers and agent from and against any and all liability, losses, claims and damages arising from any inaccurate or incomplete statement provided by the Adviser (or its officers, employees, directors and agents) for inclusion in the Fund's prospectus or statement of additional information.",
+   "on_no_finding": false,
+   "gold_category_here": null,
+   "id": "cuad:PFSFUNDS_06_26_2020-EX-99.H OTH MAT CONT-SERVICES AGREEMENT"
+  },
+  {
+   "category": "ip_transfer_before_payment",
+   "risk_level": "high",
+   "quote": "The Manufacturer has appointed the Customer the copyright holder of both the English and the Chinese version of the book How to achieve Super Health beyond 2000 - Advanced Edition, authored by Frank D.P. Ellis and Dr. Michael Tait M.D. This appointment shall be deemed valid provided the Customer fulfils and maintains the criteria of this agreement.",
+   "on_no_finding": true,
+   "gold_category_here": null,
+   "id": "cuad:AgapeAtpCorp_20191202_10-KA_EX-10.1_11911128_EX-10.1_Supply Agreement"
+  },
+  {
+   "category": "ip_transfer_before_payment",
+   "risk_level": "high",
+   "quote": "PACIFICAP ENTERTAINMENT AGREES that all television shows, DVD Magazines, Internet Streaming Video Television Shows, Television Shorts, Radio Shows, Radio Shorts, Cell Phone Video Clips, Caller ID Video Clips, Promotional Commercials, Websites, Streaming Video Commercials, Streaming Video Highlight Shows, 24 Hour Nostalgia Sports Network, DVD Program Package, Television Show Series, stock footage library, and print promotional posters, created and or produced with any content provided by PACIFICAP ENTERTAINMENT are wholly owned by THE HENRY FILM AND ENTERTAINMENT CORPORATION.",
+   "on_no_finding": true,
+   "gold_category_here": null,
+   "id": "cuad:PacificapEntertainmentHoldingsInc_20051115_8-KA_EX-1.01_4300894_EX-1.01_Content License Agreement"
+  },
+  {
+   "category": "ip_transfer_before_payment",
+   "risk_level": "low",
+   "quote": "(c)  give title to all modifications and improvements to the PSS           Software which XIMAGE generally makes available to its other           customers (at no additional Charge) under standard software           maintenance agreements relating to the Software.",
+   "on_no_finding": true,
+   "gold_category_here": null,
+   "id": "cuad:IMAGEWARESYSTEMSINC_12_20_1999-EX-10.22-MAINTENANCE AGREEMENT"
+  },
+  {
+   "category": "uncapped_liability",
+   "risk_level": "high",
+   "quote": "Dolphin hereby indemnifies, holds harmless and defends DGT, its Board of Directors, officers, and agents against any and all claims (including all legal fees and disbursements incurred in association therewith) arising out of the exercise of any rights under this Agreement including, without limiting the generality of the foregoing, against any damages or losses, consequential or otherwise, arising from or out of the use of DGT's products under this Agreement by Dolphin or their customers or end-users howsoever the same may arise.",
+   "on_no_finding": false,
+   "gold_category_here": null,
+   "id": "cuad:HUBEIMINKANGPHARMACEUTICALLTD_09_19_2006-EX-10.1-OUTSOURCING AGREEMENT"
+  }
+ ],
+ "false_negatives": [
+  {
+   "id": "cuad:BLUEFLYINC_03_27_2002-EX-10.27-e-business Hosting Agreement",
+   "category": "uncapped_liability",
+   "risk_level": "medium"
+  }
+ ],
+ "severity_misses": [
+  {
+   "id": "cuad:ClickstreamCorp_20200330_1-A_EX1A-6 MAT CTRCT_12089935_EX1A-6 MAT CTRCT_Development Agreement",
+   "category": "one_sided_termination",
+   "gold": "medium",
+   "predicted": "low"
+  }
+ ]
+}

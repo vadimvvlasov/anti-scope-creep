@@ -1,0 +1,104 @@
+{
+ "id": "cuad:DRIVENDELIVERIES,INC_05_22_2020-EX-10.4-CONSULTING AGREEMENT",
+ "chars": 27899,
+ "findings": [
+  {
+   "category": "scope_creep",
+   "risk_level": "high",
+   "quoted_text": "- These Services shall include Marketing guidance and support, not limited to: ○ Graphics ○ Web ○ Social ○ Brand",
+   "start": 1046,
+   "end": 1158
+  },
+  {
+   "category": "ip_transfer_before_payment",
+   "risk_level": "high",
+   "quoted_text": "Consultant agrees that all right, title, and interest in and to any material, notes, records, drawings, designs, inventions, improvements, developments, discoveries and trade secrets conceived, discovered, authored, invented, developed or reduced to practice by Consultant, solely or in collaboration with others, whether or not patentable or copyrightable, during the term of this Agreement and arising out of, or in connection with, performing the Services under this Agreement and any copyrights, patents, trade secrets, mask work rights or other intellectual property rights relating to the foregoing (collectively, \"Inventions\"), are the sole property of the Company.",
+   "start": 7391,
+   "end": 8063
+  },
+  {
+   "category": "ip_transfer_before_payment",
+   "risk_level": "high",
+   "quoted_text": "Such records are and remain the sole property of the Company at all times and upon Company's request, Consultant shall deliver (or cause to be delivered) the same.",
+   "start": 10897,
+   "end": 11060
+  }
+ ],
+ "email": true,
+ "seconds": 135.5,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 5257,
+   "prompt_tokens": 3586,
+   "output_tokens": 1671,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 18.72,
+   "content": {
+    "findings": [
+     {
+      "category": "scope_creep",
+      "risk_level": "high",
+      "quoted_text": "- These Services shall include Marketing guidance and support, not limited to: ○ Graphics ○ Web ○ Social ○ Brand",
+      "explanation": "Your services are described as \"not limited to\" a short list of areas, and the agreement has no change-order or extra-fee process. That means the Company can keep adding marketing work to your fixed $18,000 monthly fee without paying you more.",
+      "suggested_change": "The Consultant will provide marketing guidance and support limited to the areas of Graphics, Web, Social and Brand as described in this Section 1.1. Any additional or different services may be requested by the Company only through a written change order signed by both Parties that describes the additional work and the additional fees payable for it, and the Consultant is not obliged to perform such work until the change order is signed."
+     },
+     {
+      "category": "ip_transfer_before_payment",
+      "risk_level": "high",
+      "quoted_text": "Consultant agrees that all right, title, and interest in and to any material, notes, records, drawings, designs, inventions, improvements, developments, discoveries and trade secrets conceived, discovered, authored, invented, developed or reduced to practice by Consultant, solely or in collaboration with others, whether or not patentable or copyrightable, during the term of this Agreement and arising out of, or in connection with, performing the Services under this Agreement and any copyrights, patents, trade secrets, mask work rights or other intellectual property rights relating to the foregoing (collectively, \"Inventions\"), are the sole property of the Company.",
+      "explanation": "Everything you create under this agreement becomes the Company's property the moment it is created, with no link to whether you have been paid. If the Company stops paying or pays late, you would already have given away ownership of your work and would have to sue for money instead of holding your rights.",
+      "suggested_change": "All right, title and interest in and to any materials, works of authorship, designs and other work product created by the Consultant in performing the Services (collectively, \"Deliverables\") shall be assigned by the Consultant to the Company upon the Company's payment in full of all fees payable for the Services relating to those Deliverables; until such payment is received in full, the Consultant retains all right, title and interest in the Deliverables, and the Consultant's pre-existing tools, materials and know-how remain the property of the Consultant."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "contract_findings",
+   "tokens": 11436,
+   "prompt_tokens": 3760,
+   "output_tokens": 7676,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 80.57,
+   "content": {
+    "findings": [
+     {
+      "category": "ip_transfer_before_payment",
+      "risk_level": "high",
+      "quoted_text": "Such records are and remain the sole property of the Company at all times and upon Company's request, Consultant shall deliver (or cause to be delivered) the same.",
+      "explanation": "This makes all records of your inventions the Company's property from the moment they exist, with no requirement that you be paid first. Your work product can pass to the client before you receive payment.",
+      "suggested_change": "Such records shall remain the sole property of the Contractor, and the Contractor shall deliver copies of such records to the Client upon the Client's request and upon payment in full of all amounts due under this Agreement."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "contract_findings",
+   "tokens": 6361,
+   "prompt_tokens": 4153,
+   "output_tokens": 2208,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 25.05,
+   "content": {
+    "findings": []
+   }
+  },
+  {
+   "schema": "client_email",
+   "tokens": 2064,
+   "prompt_tokens": 1001,
+   "output_tokens": 1063,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 11.16,
+   "content": {
+    "subject": "Proposed changes to the agreement",
+    "body": "Hello,\n\nThank you for sending the agreement across — I'm glad we're at the final stage and looking forward to getting started. Before I sign, there are three points I'd like to raise and adjust:\n\n- The relevant clause sets out the services as \"not limited to\" a short list of areas, and the agreement contains no change-order or additional-fee process. As written, further marketing work could be added on top of the fixed fee without any adjustment to it. I'd suggest the clause read that the services are limited to the areas described (Graphics, Web, Social and Brand) in that section, and that any additional or different services be available only through a written change order signed by both parties, describing the extra work and the additional fees payable for it, with no obligation on my side to perform that work until the change order is signed.\n\n- The relevant clause assigns all right, title and interest in anything I create during the term to the client from the moment of creation, with no link to payment. In practice, ownership of my work would pass even if fees were paid late or not at all. I'd suggest that all right, title and interest in the deliverables be assigned on payment in full of the fees relating to them, that I retain ownership until that payment is received, and that my pre-existing tools, materials and know-how remain my property.\n\n- The relevant clause provides that such records remain the client's sole property at all times and must be handed over on request, again without any payment condition, so work product could pass before fees are settled. I'd suggest that such records remain my property, with copies delivered to the client on request once all amounts due under the agreement have been paid in full.\n\nNone of these are meant to change the substance of the deal — they simply tie scope and ownership to what's agreed and paid. Happy to jump on a call if that's easier. Thanks again, and I look forward to working together.\n\nBest regards"
+   }
+  }
+ ],
+ "dropped": []
+}

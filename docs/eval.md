@@ -442,6 +442,54 @@ historical runs (`eval/runs/bonsai-q2-medium-*`), kept as a reference.
   decides whether the speed gain justifies a switch issue despite the failed point, or whether to rerun or ask for
   a prompt change first. Point 6 (license) is also still to check.
 
+**Qwen4, whole contract instead of 12,000-character chunks (rule written 2026-12-17, before the runs).** All 7
+`cuad-holdout` false alarms are on contracts split into 3-6 chunks, and both classes need another clause: an
+indemnity is not uncapped if the cap is in another chunk, a transfer is not before payment if the payment term is.
+Same settings as the gate except `--chunk-chars 60000` (every contract in these sets is at most 60,000 characters,
+so one request each). One run per set.
+
+1. **Dev** (prompt work is allowed here): `freelance` (19) whole, and `cuad` (28) both chunked and whole.
+   Whole goes on to held-out only if all hold: 0 failed and 0 invalid JSON; on `freelance` recall 1.0, severity
+   1.0, false alarms at most 1; on `cuad` false alarms not above chunked and recall not below chunked.
+2. **Held-out**, once: `cuad-holdout` (20) and `cuad-holdout-2` (the same 11), whole. Pass = the full gate above,
+   points 1-5, with the same thresholds and speed limits. Held-out gold is not changed and the prompt is not edited
+   after these runs.
+
+**Result, Qwen4 whole contract, 2026-12-17: passes gate points 1-5** (`eval/runs/qwen4-v6-whole-*`,
+`eval/runs/qwen4-v6-cuad` for the chunked dev baseline).
+
+Dev, chunked against whole:
+
+| | 12,000-character chunks | Whole | Rule |
+|---|---|---|---|
+| `cuad` (28): false alarms | 13 | **8** | whole not above chunked: pass |
+| `cuad`: recall / severity | 0.929 / 0.923 | 0.929 / 0.923 | recall not below: pass |
+| `cuad`: seconds per contract, mean | 84.2 | 56.2 | |
+| `freelance` (19): recall / severity / false alarms | 1.0 / 1.0 / 0 | 1.0 / 1.0 / 1 | 1.0 / 1.0 / at most 1: pass |
+| `freelance`: seconds per contract, mean | 28.7 | 24.4 | |
+
+On `cuad` whole removes false alarms in the two classes that need another clause (`uncapped_liability` 2 to 1,
+`ip_transfer_before_payment` 8 to 5). Each mode misses one risk, not the same one (chunked: `uncapped_liability` in
+BlueFly; whole: `ip_transfer_before_payment` in Xpresspa).
+
+Held-out, whole, against the gate:
+
+| Gate point | Qwen4 chunked | Qwen4 whole | Bonsai (reference) | Threshold | |
+|---|---|---|---|---|---|
+| 1. Failed / invalid JSON / `quote_not_found` | 0 / 0 / 0% | 0 / 0 / 0% | 0 / 0 / up to 4% | 1 / 0 / 10% | pass |
+| 2. `cuad-holdout`: recall / false alarms | 1.0 / 7 | 1.0 / **2** | 1.0 / 5 | 0.8 / 5 | pass |
+| 3. `cuad-holdout-2` (11): recall / false alarms / severity | 1.0 / 2 / 1.0 | 0.8 / 1 / 0.75 | 1.0 / 1 / 1.0 | 0.8 / 5 / 0.6 | pass |
+| 4. `freelance`: recall / severity / false alarms | 1.0 / 1.0 / 0 | 1.0 / 1.0 / 1 | 1.0 / 1.0 / 5 | 1.0 / 1.0 / 5 | pass |
+| 5. Seconds per contract: `freelance` / `cuad-holdout` / `cuad-holdout-2` | 28.7 / 81.2 / 54.2 | 24.4 / 63.8 / 45.3 | 123.4 / 219.0 / 115.2 | 62 / 110 / 58 | pass |
+| 6. License | | not checked | | no revenue threshold | open |
+
+- `cuad-holdout` severity is 0.8 (chunked 0.6). The `cuad-holdout-2` miss is the `low` one-sided termination in
+  SightLife, the same risk Gemini v6 misses in both runs ("Known misses and false alarms of v6"); recall there is
+  exactly at the 0.8 limit.
+- One run per set, 5 gold risks per held-out set: direction, not a precise comparison.
+- Switching needs: the license check (point 6) and a separate issue that sets the local provider to send the
+  contract whole (production uses 12,000-character chunks for `ANALYZER=local`).
+
 ## Run health
 
 | Run | Failed | Invalid JSON | `quote_not_found` | Tokens per contract, mean / max |

@@ -1,0 +1,22 @@
+{
+ "id": "cuad:KitovPharmaLtd_20190326_20-F_EX-4.15_11584449_EX-4.15_Manufacturing Agreement",
+ "chars": 57436,
+ "findings": [],
+ "email": false,
+ "seconds": 36.3,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 17153,
+   "prompt_tokens": 14403,
+   "output_tokens": 2750,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 36.24,
+   "content": {
+    "findings": []
+   }
+  }
+ ],
+ "dropped": []
+}

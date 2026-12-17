@@ -1,0 +1,79 @@
+{
+ "id": "cuad:HUBEIMINKANGPHARMACEUTICALLTD_09_19_2006-EX-10.1-OUTSOURCING AGREEMENT",
+ "chars": 11322,
+ "findings": [
+  {
+   "category": "unfavorable_payment_terms",
+   "risk_level": "high",
+   "quoted_text": "2.Upon successful completion of the beta testing stage, DGT will guarantee Dolphin the greater of: (1) USD5,000 for each 30 day period of photo-editing work completed for a total of 90 days (payment to be effective 30 days from the successful completion of the beta tests); or (2) a minimum of 3,300 pictures to be edited for each 30 day period for a total of 90 days at USD1.50 per finished digital photo;",
+   "start": 1050,
+   "end": 1456
+  },
+  {
+   "category": "unfavorable_payment_terms",
+   "risk_level": "medium",
+   "quoted_text": "During the term of this Agreement, and thereafter, Dolphin shall use reasonable efforts to ensure that all information provided to DGT or its representatives pursuant to this Article remains confidential and is treated as such by DGT.",
+   "start": 4509,
+   "end": 4743
+  },
+  {
+   "category": "uncapped_liability",
+   "risk_level": "high",
+   "quoted_text": "Dolphin hereby indemnifies, holds harmless and defends DGT, its Board of Directors, officers, and agents against any and all claims (including all legal fees and disbursements incurred in association therewith) arising out of the exercise of any rights under this Agreement including, without limiting the generality of the foregoing, against any damages or losses, consequential or otherwise, arising from or out of the use of DGT's products under this Agreement by Dolphin or their customers or end-users howsoever the same may arise.",
+   "start": 2429,
+   "end": 2965
+  }
+ ],
+ "email": true,
+ "seconds": 23.3,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 5589,
+   "prompt_tokens": 4445,
+   "output_tokens": 1144,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 11.35,
+   "content": {
+    "findings": [
+     {
+      "category": "unfavorable_payment_terms",
+      "risk_level": "high",
+      "quoted_text": "2.Upon successful completion of the beta testing stage, DGT will guarantee Dolphin the greater of: (1) USD5,000 for each 30 day period of photo-editing work completed for a total of 90 days (payment to be effective 30 days from the successful completion of the beta tests); or (2) a minimum of 3,300 pictures to be edited for each 30 day period for a total of 90 days at USD1.50 per finished digital photo;",
+      "explanation": "Your payment for all ongoing editing work only starts if and when the beta testing is judged \"successfully completed\" by DGT, so payment depends on an event the client controls and you may do the work without ever being paid.",
+      "suggested_change": "DGT shall pay Contractor the greater of: (1) USD5,000 for each 30 day period of photo-editing work completed for a total of 90 days, or (2) a minimum of 3,300 pictures edited for each 30 day period for a total of 90 days at USD1.50 per finished digital photo, with each amount due within 30 days of the end of the applicable 30 day period regardless of the outcome of the beta testing stage."
+     },
+     {
+      "category": "unfavorable_payment_terms",
+      "risk_level": "medium",
+      "quoted_text": "During the term of this Agreement, and thereafter, Dolphin shall use reasonable efforts to ensure that all information provided to DGT or its representatives pursuant to this Article remains confidential and is treated as such by DGT.",
+      "explanation": "Not a payment risk on its own.",
+      "suggested_change": "Not required."
+     },
+     {
+      "category": "uncapped_liability",
+      "risk_level": "high",
+      "quoted_text": "Dolphin hereby indemnifies, holds harmless and defends DGT, its Board of Directors, officers, and agents against any and all claims (including all legal fees and disbursements incurred in association therewith) arising out of the exercise of any rights under this Agreement including, without limiting the generality of the foregoing, against any damages or losses, consequential or otherwise, arising from or out of the use of DGT's products under this Agreement by Dolphin or their customers or end-users howsoever the same may arise.",
+      "explanation": "You must cover all of DGT's claims, legal fees and even consequential losses, and nothing in the contract puts any dollar ceiling on your exposure, while the only cap in the agreement protects DGT. One claim could cost you far more than the fees you earn.",
+      "suggested_change": "Contractor's total liability under this Agreement, including any indemnity, shall not exceed the total fees paid or payable by the Client to Contractor under this Agreement, and neither party shall be liable for indirect, consequential or special damages or lost profits."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "client_email",
+   "tokens": 2135,
+   "prompt_tokens": 963,
+   "output_tokens": 1172,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 11.96,
+   "content": {
+    "subject": "Proposed changes to the agreement",
+    "body": "Thank you for sending the agreement over — I'm glad we're close to finalising things. I've been through it carefully and would like to suggest a few changes before signing:\n\n- Payment for the ongoing editing work: the relevant clause only makes payment due once the beta testing stage has been judged \"successfully completed\" by the client. Because that judgement sits entirely on the client's side, it would be possible to do all the work and never reach the point where payment is owed. I'd suggest the payment obligation stand on its own: the greater of (1) USD 5,000 for each 30-day period of completed photo-editing work for a total of 90 days, or (2) a minimum of 3,300 pictures edited for each 30-day period for a total of 90 days at USD 1.50 per finished digital photo, with each amount due within 30 days of the end of the applicable 30-day period, regardless of the outcome of the beta testing stage.\n\n- Confidentiality: the relevant clause asks me to use reasonable efforts to keep the information shared with the client and its representatives treated as confidential. That is straightforward and I have no changes to propose here — I'm simply flagging it so we can confirm the scope matches what both of us have in mind.\n\n- Indemnity and liability: the relevant clause requires me to cover all claims against the client, its board, officers and agents, including legal fees, costs and even consequential losses arising from the use of its products, with no upper limit on what I could be asked to pay — while the only liability cap in the agreement protects the client. I'd suggest making this mutual: each party's total liability under the agreement, including any indemnity, would be capped at the total fees paid or payable under the agreement, and neither party would be liable for indirect, consequential or special damages or lost profits.\n\nAll of these feel like fairly quick fixes to me, and I'm happy to discuss any of them by call if that's easier. Thanks again — looking forward to getting started."
+   }
+  }
+ ],
+ "dropped": []
+}

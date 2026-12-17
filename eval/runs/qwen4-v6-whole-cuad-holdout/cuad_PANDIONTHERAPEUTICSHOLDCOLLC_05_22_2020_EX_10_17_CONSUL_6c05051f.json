@@ -1,0 +1,65 @@
+{
+ "id": "cuad:PANDIONTHERAPEUTICSHOLDCOLLC_05_22_2020-EX-10.17-CONSULTING AGREEMENT",
+ "chars": 22730,
+ "findings": [
+  {
+   "category": "scope_creep",
+   "risk_level": "high",
+   "quoted_text": "The Consultant agrees to perform such consulting, advisory and related services to and for the Company as may be reasonably requested from time to time by the Company, including, but not limited to, the services specified on Schedule A to this Agreement. The Consultant also agrees to provide the Company with related services that may be requested from time to time by the Company.",
+   "start": 681,
+   "end": 1063
+  },
+  {
+   "category": "ip_transfer_before_payment",
+   "risk_level": "high",
+   "quoted_text": "All inventions, ideas, creations, discoveries, computer programs, works of authorship, data, developments, technology, designs, innovations and improvements (whether or not patentable and whether or not copyrightable) which are made, conceived, reduced to practice, created, written, designed or developed by the Consultant, solely or jointly with others or under Consultant's direction and whether during normal business hours or otherwise, (i) during the Consultation Period if related to the business of the Company or (ii) during or after the Consultation Period if resulting or directly derived from Proprietary Information (as defined above) (collectively under clauses (i) and (ii), \"Inventions\"), shall be the sole property of the Company.",
+   "start": 9795,
+   "end": 10542
+  }
+ ],
+ "email": true,
+ "seconds": 40.7,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 9264,
+   "prompt_tokens": 6470,
+   "output_tokens": 2794,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 30.44,
+   "content": {
+    "findings": [
+     {
+      "category": "scope_creep",
+      "risk_level": "high",
+      "quoted_text": "The Consultant agrees to perform such consulting, advisory and related services to and for the Company as may be reasonably requested from time to time by the Company, including, but not limited to, the services specified on Schedule A to this Agreement. The Consultant also agrees to provide the Company with related services that may be requested from time to time by the Company.",
+      "explanation": "Your duties are open-ended: the Company can keep asking for \"related services\" whenever it wants, and there is no change-order process or extra fee for that additional work (your only consideration is buying shares plus expense reimbursement). You could end up doing far more work than you agreed to for nothing extra.",
+      "suggested_change": "The Consultant agrees to perform the consulting, advisory and related services specified on Schedule A to this Agreement. Any additional or different services shall be performed only if the parties first agree in a written change order that describes the services and the additional compensation payable for them, and the Consultant shall have no obligation to perform services not covered by an agreed change order."
+     },
+     {
+      "category": "ip_transfer_before_payment",
+      "risk_level": "high",
+      "quoted_text": "All inventions, ideas, creations, discoveries, computer programs, works of authorship, data, developments, technology, designs, innovations and improvements (whether or not patentable and whether or not copyrightable) which are made, conceived, reduced to practice, created, written, designed or developed by the Consultant, solely or jointly with others or under Consultant's direction and whether during normal business hours or otherwise, (i) during the Consultation Period if related to the business of the Company or (ii) during or after the Consultation Period if resulting or directly derived from Proprietary Information (as defined above) (collectively under clauses (i) and (ii), \"Inventions\"), shall be the sole property of the Company.",
+      "explanation": "Everything you create during the engagement (and later if it stems from Company information) automatically becomes the Company's property as it is created, with a present assignment and work-made-for-hire wording, and nothing conditions that transfer on you being paid in full. You lose ownership rights before receiving any compensation, and the Company keeps the rights even if the relationship ends badly.",
+      "suggested_change": "All Inventions created by the Consultant within the scope of this Agreement shall be owned by the Company, provided that ownership of each Invention transfers to the Company only upon the Company's payment in full of all amounts then due and payable to the Consultant under this Agreement, and until such payment the Consultant retains all right, title and interest in the Invention."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "client_email",
+   "tokens": 1915,
+   "prompt_tokens": 901,
+   "output_tokens": 1014,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 10.21,
+   "content": {
+    "subject": "Proposed changes to the agreement",
+    "body": "Hello,\n\nThank you for sending the agreement over. I have read through it and I'm happy to move ahead. Before signing, there are two points I'd like to raise, each with a suggested way to reword the relevant clause:\n\n- The relevant clause describes my duties in open-ended terms, which means further \"related services\" could be requested at any time with no change-order process and no additional fee for that extra work. I'd suggest limiting the scope to the services set out in Schedule A, and adding a short provision that any additional or different services are taken on only through a written change order agreed by both parties, describing the work and the extra compensation payable for it.\n\n- The relevant clause transfers ownership of anything I create during the engagement — and anything created later that results from your confidential information — as it is created, with nothing linking that transfer to payment. I'd suggest keeping ownership of inventions created within the scope of the agreement with you, but providing that the transfer takes effect only once all amounts then due and payable under the agreement have been paid in full, so that until then ownership remains with me.\n\nNeither change affects the substance of the arrangement, and I'm glad to talk either point through by phone if that's easier. Thanks again — looking forward to getting started.\n\nBest regards"
+   }
+  }
+ ],
+ "dropped": []
+}

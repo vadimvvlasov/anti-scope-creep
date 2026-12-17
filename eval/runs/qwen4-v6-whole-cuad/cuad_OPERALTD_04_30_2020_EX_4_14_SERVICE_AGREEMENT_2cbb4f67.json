@@ -1,0 +1,65 @@
+{
+ "id": "cuad:OPERALTD_04_30_2020-EX-4.14-SERVICE AGREEMENT",
+ "chars": 20983,
+ "findings": [
+  {
+   "category": "unfavorable_payment_terms",
+   "risk_level": "medium",
+   "quoted_text": "After PC Financial confirms that invoice contents are correct, PC Financial shall pay within 45 days after confirming thus.",
+   "start": 12262,
+   "end": 12385
+  },
+  {
+   "category": "scope_creep",
+   "risk_level": "low",
+   "quoted_text": "PC Financial has the right to continuous review and assesses the Services provided by Mobimagic and give its necessary suggestions towards the Services. Mobimagic may take necessary corrective measures of its Services according to PC Financial's requirements.",
+   "start": 7131,
+   "end": 7390
+  }
+ ],
+ "email": true,
+ "seconds": 45.7,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 10413,
+   "prompt_tokens": 6416,
+   "output_tokens": 3997,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 39.4,
+   "content": {
+    "findings": [
+     {
+      "category": "unfavorable_payment_terms",
+      "risk_level": "medium",
+      "quoted_text": "After PC Financial confirms that invoice contents are correct, PC Financial shall pay within 45 days after confirming thus.",
+      "explanation": "Your payment clock only starts once the client says the invoice is correct, and the client gets 45 more days after that confirmation, so you can be waiting well over a month and a half before being paid, and the start date is entirely in the client's hands.",
+      "suggested_change": "PC Financial shall pay each invoice within thirty (30) days after the date of the Contractor's invoice, and shall confirm the invoice contents or raise any dispute in writing within ten (10) business days of receipt; any amount not disputed in writing within that period shall be paid in full."
+     },
+     {
+      "category": "scope_creep",
+      "risk_level": "low",
+      "quoted_text": "PC Financial has the right to continuous review and assesses the Services provided by [PARTY_C] and give its necessary suggestions towards the Services. [PARTY_C] may take necessary corrective measures of its Services according to PC Financial's requirements.",
+      "explanation": "The client can keep giving suggestions and expect you to change your Services to match its requirements, and nothing here says extra work is charged for, while the Fee is a fixed monthly amount.",
+      "suggested_change": "PC Financial may review the Services and provide suggestions in writing; any change to or additional work beyond the Services shall be performed only under a written change order signed by both Parties describing the additional work and any adjustment to the Fee, and PC Financial shall pay for that additional work."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "client_email",
+   "tokens": 1176,
+   "prompt_tokens": 519,
+   "output_tokens": 657,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 6.31,
+   "content": {
+    "subject": "Proposed changes to the agreement",
+    "body": "Hi,\n\nThank you for sending the agreement over — it looks good overall, and I have just one point I'd like to raise before signing.\n\n- The relevant clause states that payment is only due after the client confirms the invoice contents are correct, and that payment then follows 45 days after that confirmation. In plain terms, the payment period doesn't begin until the client says the invoice is fine, and the start date is entirely in the client's hands, so the wait before payment can be quite long. I'd suggest instead that payment be made within thirty (30) days of the date of the invoice, and that the invoice contents be confirmed or any dispute raised in writing within ten (10) business days of receipt, with any amount not disputed in that period paid in full.\n\nThanks very much for considering this — happy to discuss it, and as soon as the wording is agreed I'll sign straight away.\n\nBest regards"
+   }
+  }
+ ],
+ "dropped": []
+}

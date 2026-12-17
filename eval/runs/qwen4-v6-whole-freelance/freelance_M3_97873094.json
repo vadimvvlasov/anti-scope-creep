@@ -1,0 +1,65 @@
+{
+ "id": "freelance:M3",
+ "chars": 19600,
+ "findings": [
+  {
+   "category": "unfavorable_payment_terms",
+   "risk_level": "high",
+   "quoted_text": "Invoices are payable within 15 days after Client receives payment from its own customer.",
+   "start": 3790,
+   "end": 3878
+  },
+  {
+   "category": "uncapped_liability",
+   "risk_level": "high",
+   "quoted_text": "Contractor shall be liable for all losses, damages, costs, and claims arising from the Services, without limitation.",
+   "start": 8270,
+   "end": 8386
+  }
+ ],
+ "email": true,
+ "seconds": 19.1,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 8235,
+   "prompt_tokens": 5916,
+   "output_tokens": 2319,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 16.8,
+   "content": {
+    "findings": [
+     {
+      "category": "unfavorable_payment_terms",
+      "risk_level": "high",
+      "quoted_text": "Invoices are payable within 15 days after Client receives payment from its own customer.",
+      "explanation": "You only get paid 15 days after the Client is itself paid by its own customer, so if that customer delays or never pays, your money can be held up indefinitely. You are carrying the credit risk of a third party you have no contract with.",
+      "suggested_change": "Invoices are payable within 30 days after the date of the invoice, and payment is not conditional on Client receiving payment from any third party."
+     },
+     {
+      "category": "uncapped_liability",
+      "risk_level": "high",
+      "quoted_text": "Contractor shall be liable for all losses, damages, costs, and claims arising from the Services, without limitation.",
+      "explanation": "You accept unlimited liability for everything connected with the Services, while the Client's own liability is capped at USD 35,000. A single claim could cost far more than the entire project fee of USD 24,875.",
+      "suggested_change": "Each party's aggregate liability arising from or relating to this Agreement shall not exceed the total fees paid and payable under this Agreement."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "client_email",
+   "tokens": 906,
+   "prompt_tokens": 607,
+   "output_tokens": 299,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 2.24,
+   "content": {
+    "subject": "Proposed changes to the agreement",
+    "body": "Hi,\n\nThank you for sending the agreement across. I've reviewed it and it looks good overall, but there are two points in the relevant clauses I'd like to raise before signing.\n\n- The relevant clause makes invoices payable 15 days only after the client is paid by its own customer. In plain terms, my payment would depend on a third party I have no contract with, and if that payment is delayed or never arrives, my fee could be held up indefinitely. I'd suggest the clause read: \"Invoices are payable within 30 days after the date of the invoice, and payment is not conditional on Client receiving payment from any third party.\"\n\n- The relevant clause makes the contractor liable for all losses, damages, costs and claims arising from the services without any limit, while the client's liability is capped at a fixed amount. That leaves me carrying unlimited exposure on a project whose value is considerably lower. I'd suggest a mutual cap so that each party's aggregate liability arising from or relating to the agreement does not exceed the total fees paid and payable under it.\n\nNeither change is meant to shift work or responsibility unfairly; I just want the terms to be balanced and workable for both sides. Happy to hop on a quick call if that's easier.\n\nThanks very much,\n"
+   }
+  }
+ ],
+ "dropped": []
+}

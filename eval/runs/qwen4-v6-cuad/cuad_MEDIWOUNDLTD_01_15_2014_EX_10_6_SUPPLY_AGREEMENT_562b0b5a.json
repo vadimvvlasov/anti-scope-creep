@@ -1,0 +1,127 @@
+{
+ "id": "cuad:MEDIWOUNDLTD_01_15_2014-EX-10.6-SUPPLY AGREEMENT",
+ "chars": 49915,
+ "findings": [
+  {
+   "category": "unfavorable_payment_terms",
+   "risk_level": "high",
+   "quoted_text": "MediWound shall make payment for each Bromelain SP batch that was supplied by CBC on a [***] days basis as of the date of delivery of the applicable batch at MediWound, provided that MediWound has provided CBC with an Acceptance Batch Notice for such purchased batch pursuant to Section 6.4.",
+   "start": 11001,
+   "end": 11292
+  },
+  {
+   "category": "unfavorable_payment_terms",
+   "risk_level": "high",
+   "quoted_text": "Invoices shall only be issued upon delivery of the Bromelain SP batch which shall take place only after CBC's quality control department has completed its testing and authorized delivery to MediWound, and MediWound's quality control department has provided CBC with an Acceptance Sample Notice for that batch and that the batch itself can be delivered.",
+   "start": 12994,
+   "end": 13346
+  },
+  {
+   "category": "unfavorable_payment_terms",
+   "risk_level": "high",
+   "quoted_text": "For avoidance of doubt, payments will be made only after receiving exemption from tax deduction approval from the tax authority in Israel. Delay in payment as a result of not receiving such exemption will not constitute late payment or breach hereunder.",
+   "start": 13986,
+   "end": 14239
+  }
+ ],
+ "email": true,
+ "seconds": 93.9,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 5230,
+   "prompt_tokens": 4417,
+   "output_tokens": 813,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 10.95,
+   "content": {
+    "findings": []
+   }
+  },
+  {
+   "schema": "contract_findings",
+   "tokens": 7537,
+   "prompt_tokens": 4323,
+   "output_tokens": 3214,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 33.01,
+   "content": {
+    "findings": [
+     {
+      "category": "unfavorable_payment_terms",
+      "risk_level": "high",
+      "quoted_text": "MediWound shall make payment for each Bromelain SP batch that was supplied by CBC on a [***] days basis as of the date of delivery of the applicable batch at MediWound, provided that MediWound has provided CBC with an Acceptance Batch Notice for such purchased batch pursuant to Section 6.4.",
+      "explanation": "Your payment clock only starts if MediWound chooses to issue an Acceptance Batch Notice, an approval that only the buyer controls, and there is no deadline or deemed-acceptance backstop. You can deliver and ship product and then wait indefinitely before payment is even due.",
+      "suggested_change": "MediWound shall make payment for each batch of Bromelain SP that was supplied by CBC within thirty (30) days of the date of delivery of the applicable batch at MediWound, provided that MediWound has issued an Acceptance Batch Notice for such batch; if MediWound does not issue an Acceptance Batch Notice within fifteen (15) days after delivery of the batch, the batch shall be deemed accepted and payment shall become due on that date."
+     },
+     {
+      "category": "unfavorable_payment_terms",
+      "risk_level": "high",
+      "quoted_text": "Invoices shall only be issued upon delivery of the Bromelain SP batch which shall take place only after CBC's quality control department has completed its testing and authorized delivery to MediWound, and MediWound's quality control department has provided CBC with an Acceptance Sample Notice for that batch and that the batch itself can be delivered.",
+      "explanation": "You cannot even raise an invoice until MediWound's quality control department issues an Acceptance Sample Notice, so the start of the payment period depends entirely on an action by the client for which no time limit is set.",
+      "suggested_change": "Invoices shall be issued upon delivery of the batch of Bromelain SP following completion of CBC's quality control testing and CBC's authorization of delivery; if MediWound's quality control department does not provide an Acceptance Sample Notice within fifteen (15) days after CBC's authorization of delivery, the batch shall be deemed acceptable for delivery and invoicing shall proceed."
+     },
+     {
+      "category": "unfavorable_payment_terms",
+      "risk_level": "high",
+      "quoted_text": "For avoidance of doubt, payments will be made only after receiving exemption from tax deduction approval from the tax authority in Israel. Delay in payment as a result of not receiving such exemption will not constitute late payment or breach hereunder.",
+      "explanation": "Payment to you is held back until a third-party tax approval is obtained, and the clause says that this delay is not a breach, so you can be left unpaid with no time limit and no remedy.",
+      "suggested_change": "For avoidance of doubt, if applicable laws require the withholding of taxes, MediWound will deduct the taxes from the related payment otherwise due to CBC and remit them to the proper taxing authority, and MediWound shall make all remaining payments in accordance with this Agreement regardless of whether any tax exemption approval has been granted."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "contract_findings",
+   "tokens": 5265,
+   "prompt_tokens": 4445,
+   "output_tokens": 820,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 10.82,
+   "content": {
+    "findings": []
+   }
+  },
+  {
+   "schema": "contract_findings",
+   "tokens": 6108,
+   "prompt_tokens": 4239,
+   "output_tokens": 1869,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 21.91,
+   "content": {
+    "findings": []
+   }
+  },
+  {
+   "schema": "contract_findings",
+   "tokens": 3542,
+   "prompt_tokens": 3158,
+   "output_tokens": 384,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 6.05,
+   "content": {
+    "findings": []
+   }
+  },
+  {
+   "schema": "client_email",
+   "tokens": 2046,
+   "prompt_tokens": 984,
+   "output_tokens": 1062,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 11.09,
+   "content": {
+    "subject": "Proposed changes to the agreement",
+    "body": "Hello,\n\nThank you for sending the agreement over. I've gone through it and would like to suggest a few adjustments to the relevant clauses before signing:\n\n- The relevant clause on payment ties the start of the payment period to the issue of an Acceptance Batch Notice. As that notice is entirely within the client's control and no deadline is set, payment could be delayed indefinitely even after the batch has been delivered. I'd propose that payment be due within thirty (30) days of the date of delivery of the batch, and that if no Acceptance Batch Notice is issued within fifteen (15) days after delivery, the batch be deemed accepted and payment become due on that date.\n\n- The relevant clause on invoicing states that invoices may only be raised once your quality control department has provided an Acceptance Sample Notice, with no time limit attached. I'd propose that invoices be issued upon delivery once our quality control testing is complete and delivery has been authorised, and that if no Acceptance Sample Notice is provided within fifteen (15) days after that authorisation, the batch be deemed acceptable for delivery and invoicing proceed.\n\n- The relevant clause on tax withholding defers payment until an exemption approval is received from the tax authority and states that any resulting delay is not a breach, which would leave payment open-ended with no remedy. I'd propose that, where applicable law requires withholding, the taxes be deducted from the payment otherwise due and remitted to the proper taxing authority, and that all remaining payments be made in accordance with the agreement regardless of whether an exemption has been granted.\n\nPlease let me know your thoughts on any of the above — happy to discuss on a call if that's easier.\n\nThanks again, and I look forward to getting this finalised."
+   }
+  }
+ ],
+ "dropped": []
+}

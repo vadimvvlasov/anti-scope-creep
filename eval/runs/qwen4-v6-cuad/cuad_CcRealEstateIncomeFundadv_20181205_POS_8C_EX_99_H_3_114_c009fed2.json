@@ -1,0 +1,90 @@
+{
+ "id": "cuad:CcRealEstateIncomeFundadv_20181205_POS 8C_EX-99.(H)(3)_11447739_EX-99.(H)(3)_Marketing Agreement",
+ "chars": 30127,
+ "findings": [
+  {
+   "category": "unfavorable_payment_terms",
+   "risk_level": "high",
+   "quoted_text": "(c) No compensation with respect to a Fund shall be due and owing hereunder until the Distributor actually receives payments from such Fund, to the extent applicable.",
+   "start": 9804,
+   "end": 9970
+  },
+  {
+   "category": "unfavorable_payment_terms",
+   "risk_level": "high",
+   "quoted_text": "Therefore, the Distributor's facilitation of the dealer reallowance payments set forth in each Fund's then-current Prospectus shall cease with respect to the applicable Fund as of the date such 8.0% threshold has been reached with respect to such Fund.",
+   "start": 29642,
+   "end": 29894
+  }
+ ],
+ "email": true,
+ "seconds": 72.2,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 5485,
+   "prompt_tokens": 4434,
+   "output_tokens": 1051,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 13.12,
+   "content": {
+    "findings": [
+     {
+      "category": "unfavorable_payment_terms",
+      "risk_level": "high",
+      "quoted_text": "(c) No compensation with respect to a Fund shall be due and owing hereunder until the Distributor actually receives payments from such Fund, to the extent applicable.",
+      "explanation": "You only get paid for a Fund after the Distributor has actually received money from that Fund, so your payment depends on something entirely outside your control (the Fund's sales and the Distributor's collection). If those payments never arrive, your compensation can be delayed indefinitely or never become due.",
+      "suggested_change": "(c) The Distributor shall pay S2K all amounts earned under this Agreement within thirty (30) days after the end of the calendar month in which the related services were performed, and such payment shall not be conditioned on the Distributor's receipt of any payment from any Fund."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "contract_findings",
+   "tokens": 4398,
+   "prompt_tokens": 4005,
+   "output_tokens": 393,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 6.23,
+   "content": {
+    "findings": []
+   }
+  },
+  {
+   "schema": "contract_findings",
+   "tokens": 8337,
+   "prompt_tokens": 4112,
+   "output_tokens": 4225,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 45.46,
+   "content": {
+    "findings": [
+     {
+      "category": "unfavorable_payment_terms",
+      "risk_level": "high",
+      "quoted_text": "Therefore, the Distributor's facilitation of the dealer reallowance payments set forth in each Fund's then-current Prospectus shall cease with respect to the applicable Fund as of the date such 8.0% threshold has been reached with respect to such Fund.",
+      "explanation": "Your payments stop entirely once the Fund's total selling, dealer manager and distribution/servicing fees hit the 8.0% cap, even though that cap is reached because of offering amounts and other fees you do not control. You could keep performing your marketing duties with no further compensation.",
+      "suggested_change": "The Distributor shall continue to facilitate payment of the dealer reallowance fees to S2K in the amounts set forth in the applicable Fund's then-current Prospectus for the remainder of the term of this Agreement, whether or not the 8.0% threshold has been reached."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "client_email",
+   "tokens": 1339,
+   "prompt_tokens": 724,
+   "output_tokens": 615,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 7.33,
+   "content": {
+    "subject": "Proposed changes to the agreement",
+    "body": "Hi,\n\nThank you for sending the agreement over — I've had a chance to read through it and would like to raise two points on the relevant clauses before signing.\n\n- Under the relevant clause, compensation for a Fund is only due once the Distributor has actually received payments from that Fund. In plain terms, my payment would depend on factors entirely outside my control, and if those payments never arrive, my compensation could be delayed indefinitely. I'd suggest revising the clause so that all amounts earned are paid within thirty (30) days after the end of the calendar month in which the related services were performed, and so that payment is not conditioned on the Distributor's receipt of any payment from any Fund.\n\n- The other relevant clause provides that facilitation of the dealer reallowance payments stops once the 8.0% threshold is reached for a Fund. As written, that threshold can be reached based on offering amounts and other fees I don't control, which would mean I could continue performing my marketing duties with no further compensation. I'd suggest keeping the dealer reallowance fees payable to me in the amounts set out in the applicable Fund's then-current Prospectus for the remainder of the term of the agreement, whether or not the 8.0% threshold has been reached.\n\nNeither point is meant to slow things down — I just want the payment terms to reflect the work involved. Happy to jump on a quick call if that's easier.\n\nThanks so much,\n"
+   }
+  }
+ ],
+ "dropped": []
+}

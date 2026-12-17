@@ -1,0 +1,79 @@
+{
+ "id": "cuad:DRAGONSYSTEMSINC_01_08_1999-EX-10.17-OUTSOURCING AGREEMENT",
+ "chars": 8599,
+ "findings": [
+  {
+   "category": "scope_creep",
+   "risk_level": "low",
+   "quoted_text": "Initially, services will cover 3 products, as per the attached price sheets. However, this may be extended.",
+   "start": 1120,
+   "end": 1227
+  },
+  {
+   "category": "one_sided_termination",
+   "risk_level": "medium",
+   "quoted_text": "Dragon may terminate this agreement without cause by giving sixty (60) days written notice to MMI.",
+   "start": 6266,
+   "end": 6364
+  },
+  {
+   "category": "unfavorable_payment_terms",
+   "risk_level": "low",
+   "quoted_text": "Payments will be due in US dollars within 30 days after delivery, or when agreed after delivery of installments or the receipt of invoice by Dragon Systems, which ever is later.",
+   "start": 2693,
+   "end": 2870
+  }
+ ],
+ "email": true,
+ "seconds": 79.4,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 10800,
+   "prompt_tokens": 3838,
+   "output_tokens": 6962,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 72.51,
+   "content": {
+    "findings": [
+     {
+      "category": "scope_creep",
+      "risk_level": "low",
+      "quoted_text": "Initially, services will cover 3 products, as per the attached price sheets. However, this may be extended.",
+      "explanation": "The contract says your services \"may be extended\" to more products, but there is no change-order process and no price set for any added scope, so the client could ask for more work and you would have no agreed way to charge for it.",
+      "suggested_change": "The initial scope of Services covers the three products listed in the Annex \"Prices\". Any addition to or change of the scope shall be made only by a written change order signed by both parties setting out the additional Services and the fees payable for them."
+     },
+     {
+      "category": "one_sided_termination",
+      "risk_level": "medium",
+      "quoted_text": "Dragon may terminate this agreement without cause by giving sixty (60) days written notice to [PARTY_B].",
+      "explanation": "Only the client can walk away without giving any reason; you have no equivalent right, and nothing in the agreement says you will be paid for work already performed or materials already committed once notice is given.",
+      "suggested_change": "Either party may terminate this Agreement without cause by giving sixty (60) days written notice to the other party, and upon such termination the Client shall pay the Contractor for all Services performed and all reasonable costs, materials and non-cancellable commitments made before the effective date of termination."
+     },
+     {
+      "category": "unfavorable_payment_terms",
+      "risk_level": "low",
+      "quoted_text": "Payments will be due in US dollars within 30 days after delivery, or when agreed after delivery of installments or the receipt of invoice by [PARTY_A], which ever is later.",
+      "explanation": "Your money is not due until 30 days after delivery or 30 days after the client receives the invoice, whichever comes later, so the due date can slip past 30 days based on when the client takes in the paperwork.",
+      "suggested_change": "Payments will be due in US dollars within thirty (30) days after delivery of the relevant Services or after receipt of the related invoice by the Client, whichever occurs first."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "client_email",
+   "tokens": 1178,
+   "prompt_tokens": 501,
+   "output_tokens": 677,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 6.87,
+   "content": {
+    "subject": "Proposed changes to the agreement",
+    "body": "Hello,\n\nThank you for sending the agreement over — I've read through it and I'm happy with almost everything. Before I sign, there is one point in the relevant clause I'd like to adjust:\n\n- The relevant clause currently gives only one party the right to end the agreement without giving a reason, on sixty (60) days' written notice, and it doesn't say what happens to work already done once that notice is given. As it stands, I would have no equivalent right, and I could be left unpaid for time already spent or for materials and bookings I've already committed to. Could we make the right to terminate without cause mutual, and add a payment provision for work in progress? I'd suggest wording along the lines of: \"Either party may terminate the agreement without cause by giving sixty (60) days' written notice to the other party, and upon such termination the client shall pay the contractor for all services performed and all reasonable costs, materials and non-cancellable commitments made before the effective date of termination.\"\n\nHappy to talk it through on a call if that's easier, and glad to sign as soon as we've settled this. Thanks again for the opportunity.\n\nBest regards"
+   }
+  }
+ ],
+ "dropped": []
+}

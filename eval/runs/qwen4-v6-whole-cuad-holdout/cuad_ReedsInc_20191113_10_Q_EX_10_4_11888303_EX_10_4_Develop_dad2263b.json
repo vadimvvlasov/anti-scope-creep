@@ -1,0 +1,51 @@
+{
+ "id": "cuad:ReedsInc_20191113_10-Q_EX-10.4_11888303_EX-10.4_Development Agreement",
+ "chars": 28331,
+ "findings": [
+  {
+   "category": "ip_transfer_before_payment",
+   "risk_level": "high",
+   "quoted_text": "Company will and hereby does, without further consideration, irrevocably assign to Reed's any and all worldwide right, title or interest that Company may now or hereafter possess in or to the Deliverables in perpetuity (or the maximum period permitted by Applicable Laws and Regulations) and Reed's accepts such assignment.",
+   "start": 8373,
+   "end": 8696
+  }
+ ],
+ "email": true,
+ "seconds": 33.6,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 10035,
+   "prompt_tokens": 7906,
+   "output_tokens": 2129,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 25.73,
+   "content": {
+    "findings": [
+     {
+      "category": "ip_transfer_before_payment",
+      "risk_level": "high",
+      "quoted_text": "Company will and hereby does, without further consideration, irrevocably assign to [PARTY_D] any and all worldwide right, title or interest that Company may now or hereafter possess in or to the Deliverables in perpetuity (or the maximum period permitted by Applicable Laws and Regulations) and [PARTY_D] accepts such assignment.",
+      "explanation": "Ownership of every recipe and deliverable you create passes to [PARTY_D] immediately, by present assignment, with no condition that you receive anything in return. If the related manufacturing and distribution deal is never signed or is ended early, you will still have given away full ownership of the work you developed.",
+      "suggested_change": "Company will create and provide the Deliverables to [PARTY_D], and all right, title and interest in the Deliverables will vest in [PARTY_D] only upon [PARTY_D]'s full satisfaction of its obligations, including the effectiveness and continued effect of the Manufacturing and Distribution Agreement and payment in full of all amounts then due to Company; until that occurs, Company retains ownership of the Deliverables and grants [PARTY_D] a license to use them solely in connection with the Products."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "client_email",
+   "tokens": 1400,
+   "prompt_tokens": 613,
+   "output_tokens": 787,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 7.88,
+   "content": {
+    "subject": "Proposed changes to the agreement",
+    "body": "Hello,\n\nThank you for sending the agreement across — it looks close to final. Before signing, there is one point on the relevant clause I would like to raise, along with a suggested revision:\n\n- The relevant clause assigns all right, title and interest in the deliverables to [PARTY_D] straight away and permanently, and states that this happens without further consideration. In plain terms, ownership of everything I create would pass over immediately, with no condition attached; if the related manufacturing and distribution agreement were never signed, or ended early, I would still have given up full ownership of the work I produced. I would suggest the clause instead provide that the deliverables are created and delivered to [PARTY_D], and that ownership of them vests only once [PARTY_D] has met its obligations, including the Manufacturing and Distribution Agreement taking effect and remaining in effect and payment in full of all amounts then due. Until those conditions are met, the agreement could confirm that ownership of the deliverables stays with me and that [PARTY_D] is granted a licence to use them solely in connection with the Products.\n\nI hope that works for you, and I am very happy to talk it through if that is easier. Thanks for your understanding.\n\nBest regards,"
+   }
+  }
+ ],
+ "dropped": []
+}

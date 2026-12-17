@@ -1,0 +1,22 @@
+{
+ "id": "cuad:SLOVAKWIRELESSFINANCECOBV_03_28_2001-EX-4.(B)(II).3-Maintenance and support contract for SICAP(R) modules",
+ "chars": 33577,
+ "findings": [],
+ "email": false,
+ "seconds": 40.9,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 11016,
+   "prompt_tokens": 7514,
+   "output_tokens": 3502,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 40.85,
+   "content": {
+    "findings": []
+   }
+  }
+ ],
+ "dropped": []
+}

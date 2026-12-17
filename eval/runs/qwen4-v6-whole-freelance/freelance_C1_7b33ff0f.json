@@ -1,0 +1,22 @@
+{
+ "id": "freelance:C1",
+ "chars": 19406,
+ "findings": [],
+ "email": false,
+ "seconds": 51.9,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 7634,
+   "prompt_tokens": 5880,
+   "output_tokens": 1754,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 51.85,
+   "content": {
+    "findings": []
+   }
+  }
+ ],
+ "dropped": []
+}

@@ -1,0 +1,22 @@
+{
+ "id": "cuad:GlobalTechnologiesGroupInc_20050928_10KSB_EX-10.9_4148808_EX-10.9_Content License Agreement",
+ "chars": 39596,
+ "findings": [],
+ "email": false,
+ "seconds": 132.5,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 22645,
+   "prompt_tokens": 10623,
+   "output_tokens": 12022,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 132.51,
+   "content": {
+    "findings": []
+   }
+  }
+ ],
+ "dropped": []
+}

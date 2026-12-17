@@ -1,0 +1,79 @@
+{
+ "id": "cuad:EmeraldHealthBioceuticalsInc_20200218_1-A_EX1A-6 MAT CTRCT_11987205_EX1A-6 MAT CTRCT_Development Agreement",
+ "chars": 16459,
+ "findings": [
+  {
+   "category": "scope_creep",
+   "risk_level": "low",
+   "quoted_text": "Provide such other services related to the foregoing as EHS may reasonably request from time to time.",
+   "start": 1204,
+   "end": 1305
+  },
+  {
+   "category": "scope_creep",
+   "risk_level": "low",
+   "quoted_text": "Provide such other services related to the foregoing as EHN may reasonably request from time to time.",
+   "start": 1853,
+   "end": 1954
+  },
+  {
+   "category": "ip_transfer_before_payment",
+   "risk_level": "high",
+   "quoted_text": "EHS and EHN shall have the exclusive rights in and to all ingredients, product specifications, goodwill, and all other intellectual property rights associated with any Product(s)",
+   "start": 2618,
+   "end": 2796
+  }
+ ],
+ "email": true,
+ "seconds": 57.7,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 10787,
+   "prompt_tokens": 5859,
+   "output_tokens": 4928,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 51.03,
+   "content": {
+    "findings": [
+     {
+      "category": "scope_creep",
+      "risk_level": "low",
+      "quoted_text": "Provide such other services related to the foregoing as EHS may reasonably request from time to time.",
+      "explanation": "This lets EHS keep asking you for additional related work during the Services Term while you keep receiving the same fixed monthly fee, and only projects that fall completely outside the Agreement are separately priced under Section 3.3. Extra work can therefore be added without extra pay.",
+      "suggested_change": "The Contractor shall provide such additional related services as the Client may reasonably request, and any such request that requires more than a reasonable amount of additional time shall be performed only under a written statement of work approved by both parties and separately compensated at the rates set out in this Agreement."
+     },
+     {
+      "category": "scope_creep",
+      "risk_level": "low",
+      "quoted_text": "Provide such other services related to the foregoing as EHN may reasonably request from time to time.",
+      "explanation": "EHN may keep requesting additional related services during the Services Term and your compensation for them stays the same fixed monthly amount, so extra work can be added without extra pay.",
+      "suggested_change": "The Contractor shall provide such additional related services as the Client may reasonably request, and any such request that requires more than a reasonable amount of additional time shall be performed only under a written statement of work approved by both parties and separately compensated at the rates set out in this Agreement."
+     },
+     {
+      "category": "ip_transfer_before_payment",
+      "risk_level": "high",
+      "quoted_text": "EHS and EHN shall have the exclusive rights in and to all ingredients, product specifications, goodwill, and all other intellectual property rights associated with any Product(s)",
+      "explanation": "This gives the clients ownership of everything connected to a Product from the outset, with no requirement that you be paid first. If they stop paying your monthly fee or royalty, they still keep the work product and you lose leverage to collect.",
+      "suggested_change": "Any intellectual property rights associated with a Product created by the Contractor shall belong to the Client, provided that such rights shall transfer to the Client only upon the Client's payment in full of all amounts then due and payable to the Contractor under this Agreement."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "client_email",
+   "tokens": 1181,
+   "prompt_tokens": 510,
+   "output_tokens": 671,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 6.65,
+   "content": {
+    "subject": "Proposed changes to the agreement",
+    "body": "Hello,\n\nThank you for sending the agreement over. I've read through it carefully and have one suggestion I'd like to raise before signing.\n\n- The relevant clause states that all rights in and to a Product — including ingredients, specifications, goodwill and related intellectual property — belong to the Client from the outset. In plain terms, that means the Client would own the deliverables even if fees or royalties were still outstanding, so I would have no hold on the work while waiting to be paid. I'd suggest that ownership transfer only once all outstanding amounts have been settled. For example: \"Any intellectual property rights associated with a Product created by the Contractor shall belong to the Client, provided that such rights shall transfer to the Client only upon the Client's payment in full of all amounts then due and payable to the Contractor under the Agreement.\" This keeps the Client's ownership intact while simply tying the transfer to payment.\n\nThat is the only point I'd like to raise — otherwise I'm happy with the agreement as drafted. Please let me know if you'd like to discuss it by phone.\n\nThanks again, and I look forward to getting started."
+   }
+  }
+ ],
+ "dropped": []
+}

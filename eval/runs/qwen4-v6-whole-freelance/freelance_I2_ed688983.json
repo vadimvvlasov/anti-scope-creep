@@ -1,0 +1,51 @@
+{
+ "id": "freelance:I2",
+ "chars": 19552,
+ "findings": [
+  {
+   "category": "unfavorable_payment_terms",
+   "risk_level": "high",
+   "quoted_text": "Invoices are payable Net 90.",
+   "start": 3976,
+   "end": 4004
+  }
+ ],
+ "email": true,
+ "seconds": 33.6,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 9166,
+   "prompt_tokens": 5926,
+   "output_tokens": 3240,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 30.85,
+   "content": {
+    "findings": [
+     {
+      "category": "unfavorable_payment_terms",
+      "risk_level": "high",
+      "quoted_text": "Invoices are payable Net 90.",
+      "explanation": "You have to wait up to three months after sending an invoice before the Client must pay, so every milestone amount (USD 7,200 / 8,300 / 8,900) sits unpaid for a long time and you carry the cash-flow burden. Schedule A repeats the same 90-day period.",
+      "suggested_change": "Invoices are payable Net 30 from the date of the invoice."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "client_email",
+   "tokens": 733,
+   "prompt_tokens": 475,
+   "output_tokens": 258,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 2.67,
+   "content": {
+    "subject": "Proposed changes to the agreement",
+    "body": "Hi,\n\nThank you for sending over the agreement. Before signing, I would like to raise one point and suggest a small adjustment.\n\n- The relevant clause states that \"Invoices are payable Net 90.\", which means payment could be delayed by up to three months after an invoice is issued, and the same 90-day period is repeated in Schedule A. This places the cash-flow burden on me while the work is delivered. I would propose that the clause read: \"Invoices are payable Net 30 from the date of the invoice.\" Please also update Schedule A so that both references match.\n\nI believe this is a reasonable adjustment and I am happy to discuss it further. Thank you for your time, and I look forward to your reply.\n\nBest regards"
+   }
+  }
+ ],
+ "dropped": []
+}

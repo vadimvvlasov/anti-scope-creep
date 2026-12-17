@@ -1,0 +1,38 @@
+{
+ "id": "cuad:InmodeLtd_20190729_F-1A_EX-10.9_11743243_EX-10.9_Manufacturing Agreement",
+ "chars": 39588,
+ "findings": [
+  {
+   "category": "scope_creep",
+   "risk_level": "low",
+   "quoted_text": "These manufacturing services shall include, but not be limited to, labor, materials, testing, packaging and delivery to Customer, all subject to the terms and conditions contained in this Agreement.",
+   "start": 2290,
+   "end": 2488
+  }
+ ],
+ "email": false,
+ "seconds": 66.9,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 16431,
+   "prompt_tokens": 10328,
+   "output_tokens": 6103,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 66.92,
+   "content": {
+    "findings": [
+     {
+      "category": "scope_creep",
+      "risk_level": "low",
+      "quoted_text": "These manufacturing services shall include, but not be limited to, labor, materials, testing, packaging and delivery to Customer, all subject to the terms and conditions contained in this Agreement.",
+      "explanation": "Your scope of work is described as open-ended (\"include, but not be limited to\"), so the Customer can claim that extra tasks are already part of the fixed price and owe you nothing additional for them. The listed deliverables are otherwise defined, so this is mainly vague wording, but it leaves room for unpaid additions.",
+      "suggested_change": "These manufacturing services shall include labor, materials, testing, packaging and delivery to Customer as expressly described in Sections 3 and 4 of this Agreement, and any service not expressly described in this Agreement shall be performed only upon a written change order signed by both parties setting out the additional fee and delivery schedule for that service."
+     }
+    ]
+   }
+  }
+ ],
+ "dropped": []
+}

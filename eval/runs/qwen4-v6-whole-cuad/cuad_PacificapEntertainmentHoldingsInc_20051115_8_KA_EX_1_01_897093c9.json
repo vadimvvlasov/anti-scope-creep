@@ -1,0 +1,79 @@
+{
+ "id": "cuad:PacificapEntertainmentHoldingsInc_20051115_8-KA_EX-1.01_4300894_EX-1.01_Content License Agreement",
+ "chars": 18138,
+ "findings": [
+  {
+   "category": "scope_creep",
+   "risk_level": "high",
+   "quoted_text": "PACIFICAP ENTERTAINMENT will provide on-going assistance to THE HENRY FILM AND ENTERTAINMENT CORPORATION, with regard to technical, administrative and service-oriented issues relating to the utilization, transmission and maintenance of the PACIFICAP ENTERTAINMENT Content, as THE HENRY FILM AND ENTERTAINMENT CORPORATION may reasonably request.",
+   "start": 4251,
+   "end": 4595
+  },
+  {
+   "category": "ip_transfer_before_payment",
+   "risk_level": "high",
+   "quoted_text": "PACIFICAP ENTERTAINMENT AGREES that all television shows, DVD Magazines, Internet Streaming Video Television Shows, Television Shorts, Radio Shows, Radio Shorts, Cell Phone Video Clips, Caller ID Video Clips, Promotional Commercials, Websites, Streaming Video Commercials, Streaming Video Highlight Shows, 24 Hour Nostalgia Sports Network, DVD Program Package, Television Show Series, stock footage library, and print promotional posters, created and or produced with any content provided by PACIFICAP ENTERTAINMENT are wholly owned by THE HENRY FILM AND ENTERTAINMENT CORPORATION.",
+   "start": 1540,
+   "end": 2121
+  },
+  {
+   "category": "unfavorable_payment_terms",
+   "risk_level": "medium",
+   "quoted_text": "Within 30 days of the end of each quarter during the term of this agreement, PACIFICAP ENTERTAINMENT shall receive from THE HENRY FILM AND ENTERTAINMENT CORPORATION, a detailed accounting statement showing Net Due and Paid Shared Revenues for that quarter and shall remit to PACIFICAP ENTERTAINMENT its share of such revenues.",
+   "start": 5874,
+   "end": 6200
+  }
+ ],
+ "email": true,
+ "seconds": 57.6,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 10527,
+   "prompt_tokens": 6169,
+   "output_tokens": 4358,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 47.59,
+   "content": {
+    "findings": [
+     {
+      "category": "scope_creep",
+      "risk_level": "high",
+      "quoted_text": "PACIFICAP ENTERTAINMENT will provide on-going assistance to THE HENRY FILM AND ENTERTAINMENT CORPORATION, with regard to technical, administrative and service-oriented issues relating to the utilization, transmission and maintenance of the PACIFICAP ENTERTAINMENT Content, as THE HENRY FILM AND ENTERTAINMENT CORPORATION may reasonably request.",
+      "explanation": "You have to keep giving open-ended technical, administrative and service help whenever they ask, for the whole 10-year term, and nothing says you get extra pay for it. There is no change-order or hourly mechanism, so the workload can grow without any added fee.",
+      "suggested_change": "The Contractor will provide reasonable technical and administrative assistance relating to the use of the Content, up to a maximum of ten (10) hours per month; any additional services requested by the Client will be performed only under a written change order that describes the extra work and the additional fee payable for it."
+     },
+     {
+      "category": "ip_transfer_before_payment",
+      "risk_level": "high",
+      "quoted_text": "PACIFICAP ENTERTAINMENT AGREES that all television shows, DVD Magazines, Internet Streaming Video Television Shows, Television Shorts, Radio Shows, Radio Shorts, Cell Phone Video Clips, Caller ID Video Clips, Promotional Commercials, Websites, Streaming Video Commercials, Streaming Video Highlight Shows, 24 Hour Nostalgia Sports Network, DVD Program Package, Television Show Series, stock footage library, and print promotional posters, created and or produced with any content provided by PACIFICAP ENTERTAINMENT are wholly owned by THE HENRY FILM AND ENTERTAINMENT CORPORATION.",
+      "explanation": "Every new production built from your content is declared to be the licensee's property from the moment it is created, with no condition that you are paid first. Since your money comes from a percentage of revenue you do not control, you could lose ownership of your work while still being owed money.",
+      "suggested_change": "All new works created or produced using the Content licensed by the Contractor shall become the property of the Client only upon the Client's payment in full of all amounts due to the Contractor under this Agreement."
+     },
+     {
+      "category": "unfavorable_payment_terms",
+      "risk_level": "medium",
+      "quoted_text": "Within 30 days of the end of each quarter during the term of this agreement, PACIFICAP ENTERTAINMENT shall receive from THE HENRY FILM AND ENTERTAINMENT CORPORATION, a detailed accounting statement showing Net Due and Paid Shared Revenues for that quarter and shall remit to PACIFICAP ENTERTAINMENT its share of such revenues.",
+      "explanation": "You are paid only once a quarter, and the client then has another 30 days after the quarter closes to send the statement and the money. Revenue earned at the start of a quarter may not reach you for roughly four to five months.",
+      "suggested_change": "Within thirty (30) days after the end of each calendar month, the Client shall deliver to the Contractor a detailed accounting statement showing the shared revenues earned in that month and remit the Contractor's share of those revenues."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "client_email",
+   "tokens": 1938,
+   "prompt_tokens": 1010,
+   "output_tokens": 928,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 9.97,
+   "content": {
+    "subject": "Proposed changes to the agreement",
+    "body": "Hello,\n\nThank you for sending the agreement over. I've read through it and I'm happy to move forward, with three suggested edits to the relevant clauses before signing:\n\n- The clause on ongoing assistance requires unlimited technical, administrative and service support for the full term, whenever it is requested, with no additional compensation. I'd suggest limiting it to reasonable assistance of up to ten (10) hours per month, with any further work requested by the client carried out only under a written change order describing the extra work and the additional fee payable for it.\n\n- The ownership clause provides that every new show, clip, website, library item, poster or other work produced from the licensed Content belongs to the client from the moment it is created, without any link to payment. Since my compensation is a share of revenue I don't control, I'd propose that new works become the client's property only once all amounts due to me under the agreement have been paid in full.\n\n- The reporting clause provides for one statement and one payment per quarter, with a further 30 days after the quarter ends, so revenue earned early in a quarter could take four or five months to reach me. I'd suggest delivering a detailed statement and payment within thirty (30) days after the end of each calendar month instead.\n\nNone of these change the commercial intent of the deal, and I'm glad to talk any of them through. Thanks very much for your time, and I look forward to getting started."
+   }
+  }
+ ],
+ "dropped": []
+}

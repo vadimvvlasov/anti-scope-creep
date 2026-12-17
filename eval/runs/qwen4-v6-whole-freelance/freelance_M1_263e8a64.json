@@ -1,0 +1,79 @@
+{
+ "id": "freelance:M1",
+ "chars": 19216,
+ "findings": [
+  {
+   "category": "scope_creep",
+   "risk_level": "high",
+   "quoted_text": "2.3 Contractor shall also perform any additional services Client reasonably requests during the Term at no additional charge.",
+   "start": 1997,
+   "end": 2122
+  },
+  {
+   "category": "scope_creep",
+   "risk_level": "high",
+   "quoted_text": "Requests that introduce new functionality, new content, or a materially different design are performed as part of the Services.",
+   "start": 4683,
+   "end": 4810
+  },
+  {
+   "category": "unlimited_revisions",
+   "risk_level": "high",
+   "quoted_text": "5.4 Client may request unlimited revisions until Client is fully satisfied with each Deliverable.",
+   "start": 4812,
+   "end": 4909
+  }
+ ],
+ "email": true,
+ "seconds": 20.3,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 8029,
+   "prompt_tokens": 5843,
+   "output_tokens": 2186,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 15.04,
+   "content": {
+    "findings": [
+     {
+      "category": "scope_creep",
+      "risk_level": "high",
+      "quoted_text": "2.3 Contractor shall also perform any additional services Client reasonably requests during the Term at no additional charge.",
+      "explanation": "This lets the Client ask for any extra work during the project and you must do it for free. There is no change-order process that would let you charge for work beyond the agreed Services.",
+      "suggested_change": "2.3 Any additional services requested by the Client beyond the Services described in this Agreement will be performed only upon a written change order signed by both parties describing the additional work and the additional fee and schedule, and the Contractor is not required to perform such work before that change order is signed."
+     },
+     {
+      "category": "scope_creep",
+      "risk_level": "high",
+      "quoted_text": "Requests that introduce new functionality, new content, or a materially different design are performed as part of the Services.",
+      "explanation": "New features, new content or a changed design are treated as included work, so you must deliver them without extra pay even though they go beyond the original brief.",
+      "suggested_change": "Requests that introduce new functionality, new content, or a materially different design will be treated as a change to the Services and performed only upon a written change order signed by both parties stating the additional fee and any revised delivery date."
+     },
+     {
+      "category": "unlimited_revisions",
+      "risk_level": "high",
+      "quoted_text": "5.4 Client may request unlimited revisions until Client is fully satisfied with each Deliverable.",
+      "explanation": "You must keep reworking each Deliverable until the Client is personally satisfied, with no cap on rounds, so effort can grow far beyond the fixed fee.",
+      "suggested_change": "5.4 Client may request up to three rounds of revisions to each Deliverable; further revision rounds will be performed only upon a written change order signed by both parties stating the additional fee and any revised delivery date."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "client_email",
+   "tokens": 1565,
+   "prompt_tokens": 743,
+   "output_tokens": 822,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 5.22,
+   "content": {
+    "subject": "Proposed changes to the agreement",
+    "body": "Hello,\n\nThank you for sending the agreement over. It looks good overall, and before I sign I'd like to flag three points where a small amendment would make things clearer for both sides:\n\n- The relevant clause states that any additional services the Client reasonably requests during the Term must be performed at no additional charge. In plain terms, this would mean work beyond what we agreed could be requested at any time and delivered for free, with no process for agreeing a fee for it. I'd suggest revising it to read: \"Any additional services requested by the Client beyond the Services described in this Agreement will be performed only upon a written change order signed by both parties describing the additional work and the additional fee and schedule, and the Contractor is not required to perform such work before that change order is signed.\"\n\n- Another clause treats requests that introduce new functionality, new content, or a materially different design as part of the Services. This means new features or a changed direction would fall inside the fixed fee even though they go beyond the original brief. I'd suggest the wording: \"Requests that introduce new functionality, new content, or a materially different design will be treated as a change to the Services and performed only upon a written change order signed by both parties stating the additional fee and any revised delivery date.\" This way nothing stops, we simply agree the extra cost and timeline in advance.\n\n- The relevant clause on revisions says the Client may request unlimited revisions until fully satisfied with each Deliverable. Without a limit, the number of rounds is open-ended, so the effort needed can grow well past the agreed fee. I'd suggest: \"Client may request up to three rounds of revisions to each Deliverable; further revision rounds will be performed only upon a written change order signed by both parties stating the additional fee and any revised delivery date.\" That keeps plenty of room to get each Deliverable right, with a clear stopping point if we go beyond it.\n\nNone of these change the scope or the price we've agreed — they just add a simple route for anything extra. Happy to discuss by phone if that's easier. Thanks again, and I'm looking forward to getting started."
+   }
+  }
+ ],
+ "dropped": []
+}

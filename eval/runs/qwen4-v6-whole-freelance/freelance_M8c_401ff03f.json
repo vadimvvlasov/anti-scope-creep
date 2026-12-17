@@ -1,0 +1,51 @@
+{
+ "id": "freelance:M8c",
+ "chars": 19492,
+ "findings": [
+  {
+   "category": "ip_transfer_before_payment",
+   "risk_level": "high",
+   "quoted_text": "Work Product created in the course of the project is the property of Client throughout. Contractor will transfer the Work Product to Client upon completion of the project, once Client has met all of its commercial obligations under this Agreement.",
+   "start": 5121,
+   "end": 5368
+  }
+ ],
+ "email": true,
+ "seconds": 34.6,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 9380,
+   "prompt_tokens": 5896,
+   "output_tokens": 3484,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 31.23,
+   "content": {
+    "findings": [
+     {
+      "category": "ip_transfer_before_payment",
+      "risk_level": "high",
+      "quoted_text": "Work Product created in the course of the project is the property of Client throughout. Contractor will transfer the Work Product to Client upon completion of the project, once Client has met all of its commercial obligations under this Agreement.",
+      "explanation": "This says the work you create becomes the Client's property from the moment it exists, during the whole project, even before any invoice is settled. The later promise to hand over the work once the Client has paid does not fix this, because ownership has already passed; if the Client stops paying, you have already lost your rights in the work and your main leverage to collect.",
+      "suggested_change": "Each Deliverable and other Work Product created by the Contractor under this Agreement remains the property of the Contractor until the Client has paid in full all amounts invoiced for that Deliverable or Work Product, and upon such payment in full the Contractor assigns that Deliverable or Work Product to the Client. Nothing in this Section transfers ownership of the Contractor's pre-existing materials, tools, libraries, templates, or know-how."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "client_email",
+   "tokens": 939,
+   "prompt_tokens": 581,
+   "output_tokens": 358,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 3.35,
+   "content": {
+    "subject": "Proposed changes to the agreement",
+    "body": "Hi,\n\nThank you for sending the agreement over. I have read through it and it looks good overall. There is one point I would like to adjust before signing:\n\n- In the relevant clause, the agreement states that any work produced during the project belongs to the client from the moment it is created, even before invoices are settled. The later promise to hand over the work once payment has been made does not fully address this, because ownership has already passed; if payment is delayed or stops, the rights in the work are no longer held, which removes the main protection for getting paid. I would suggest wording it so that each deliverable and other work product remains the contractor's property until the client has paid in full all amounts invoiced for that deliverable or work product, and that ownership is assigned to the client once payment in full has been received. I would also add a line confirming that the clause does not transfer ownership of the contractor's pre-existing materials, tools, libraries, templates or know-how, which I continue to need for other work.\n\nHappy to discuss this by call or email if that is easier. Thanks for understanding, and I look forward to getting started.\n\nBest regards"
+   }
+  }
+ ],
+ "dropped": []
+}

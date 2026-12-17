@@ -1,0 +1,51 @@
+{
+ "id": "cuad:VgrabCommunicationsInc_20200129_10-K_EX-10.33_11958828_EX-10.33_Development Agreement",
+ "chars": 14822,
+ "findings": [
+  {
+   "category": "ip_transfer_before_payment",
+   "risk_level": "high",
+   "quoted_text": "All Intellectual Property during the project is owned by VAL, and will be turned over to VAL at the conclusion of the project by Developer and after the fulfillment of all commercial obligations by the VAL.",
+   "start": 8849,
+   "end": 9055
+  }
+ ],
+ "email": true,
+ "seconds": 33.5,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 7742,
+   "prompt_tokens": 5434,
+   "output_tokens": 2308,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 26.38,
+   "content": {
+    "findings": [
+     {
+      "category": "ip_transfer_before_payment",
+      "risk_level": "high",
+      "quoted_text": "All Intellectual Property during the project is owned by VAL, and will be turned over to VAL at the conclusion of the project by Developer and after the fulfillment of all commercial obligations by the VAL.",
+      "explanation": "This says the intellectual property already belongs to VAL while you are still working, before you have been paid (payment only falls due within 7 days after completion and handover). If VAL walks away or stops paying, it can still claim to own the code and designs you produced.",
+      "suggested_change": "All Intellectual Property created by the Contractor in connection with the Project shall remain the property of the Contractor until the Client has paid in full all amounts due under this Agreement, whereupon the Contractor assigns to the Client all right, title and interest in the Project deliverables; the Contractor retains its pre-existing tools, libraries, templates and know-how."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "client_email",
+   "tokens": 1225,
+   "prompt_tokens": 543,
+   "output_tokens": 682,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 7.09,
+   "content": {
+    "subject": "Proposed changes to the agreement",
+    "body": "Hi there,\n\nThank you for sending the agreement over — I've read through it and I'm happy with most of it. Before signing, there is one point I'd like to raise:\n\n- The relevant clause states that all intellectual property is owned by the client throughout the project and transferred at its conclusion, while payment only falls due seven days after completion and handover. In plain terms, this means the work would belong to the client before I have been paid, so if the project were stopped early or payment did not follow, I would have handed over ownership of the code and designs I produced. I would suggest that the intellectual property created under the agreement remains with me until all amounts due have been paid in full, at which point I assign all right, title and interest in the deliverables to the client, while I keep my pre-existing tools, libraries, templates and know-how.\n\nPlease let me know if you're happy with that, or if you'd prefer to discuss it — I'm glad to hop on a call. Thanks again, and I look forward to getting started."
+   }
+  }
+ ],
+ "dropped": []
+}

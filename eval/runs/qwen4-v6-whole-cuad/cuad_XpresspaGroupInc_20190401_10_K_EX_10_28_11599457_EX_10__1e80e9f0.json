@@ -1,0 +1,51 @@
+{
+ "id": "cuad:XpresspaGroupInc_20190401_10-K_EX-10.28_11599457_EX-10.28_Marketing Agreement",
+ "chars": 52106,
+ "findings": [
+  {
+   "category": "uncapped_liability",
+   "risk_level": "medium",
+   "quoted_text": "EXCEPT WITH RESPECT TO EACH PARTY'S INDEMNIFICATION OBLIGATIONS UNDER THIS AGREEMENT, (A) UNDER NO CIRCUMSTANCE AND UNDER NO LEGAL THEORY (TORT, CONTRACT, OR OTHERWISE), SHALL EITHER PARTY BE LIABLE TO THE OTHER PARTY FOR ANY LOST PROFITS, LOSS OF OPPORTUNITY OR OTHER SPECIAL, PUNITIVE, INDIRECT, OR CONSEQUENTIAL DAMAGES SUFFERED BY THE OTHER PARTY ARISING IN CONNECTION WITH THIS AGREEMENT; AND (B) THE MAXIMUM LIABILITY OF EACH PARTY IN ANY WAY RELATED TO THIS AGREEMENT SHALL NOT EXCEED $2,000,000.00 (EXCLUDING ANY AMOUNTS DUE AND PAYABLE PURSUANT TO SECTION ​8 HEREUNDER).",
+   "start": 37771,
+   "end": 38350
+  }
+ ],
+ "email": true,
+ "seconds": 87.2,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 20677,
+   "prompt_tokens": 13474,
+   "output_tokens": 7203,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 80.91,
+   "content": {
+    "findings": [
+     {
+      "category": "uncapped_liability",
+      "risk_level": "medium",
+      "quoted_text": "EXCEPT WITH RESPECT TO EACH PARTY'S INDEMNIFICATION OBLIGATIONS UNDER THIS AGREEMENT, (A) UNDER NO CIRCUMSTANCE AND UNDER NO LEGAL THEORY (TORT, CONTRACT, OR OTHERWISE), SHALL EITHER PARTY BE LIABLE TO THE OTHER PARTY FOR ANY LOST PROFITS, LOSS OF OPPORTUNITY OR OTHER SPECIAL, PUNITIVE, INDIRECT, OR CONSEQUENTIAL DAMAGES SUFFERED BY THE OTHER PARTY ARISING IN CONNECTION WITH THIS AGREEMENT; AND (B) THE MAXIMUM LIABILITY OF EACH PARTY IN ANY WAY RELATED TO THIS AGREEMENT SHALL NOT EXCEED $2,000,000.00 (EXCLUDING ANY AMOUNTS DUE AND PAYABLE PURSUANT TO SECTION ​8 HEREUNDER).",
+      "explanation": "Your total exposure is capped at $2,000,000, but your indemnification obligations are pulled out of that cap with no separate limit of their own. Since you indemnify the other side for product liability, your own personnel and any breach of this Agreement, a large third-party claim could cost you far more than the stated cap.",
+      "suggested_change": "Neither Party shall be liable to the other Party for any lost profits, loss of opportunity or other special, punitive, indirect or consequential damages arising in connection with this Agreement; and each Party's maximum aggregate liability arising in any way related to this Agreement, including all indemnification obligations under Section 10, shall not exceed $2,000,000.00 (excluding amounts due and payable under Section 8)."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "client_email",
+   "tokens": 1283,
+   "prompt_tokens": 694,
+   "output_tokens": 589,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 6.2,
+   "content": {
+    "subject": "Proposed changes to the agreement",
+    "body": "Hello,\n\nThank you for sending the agreement across — I've had a chance to review it and I'm happy with most of it. Before signing, there is one point I'd like to raise on the relevant clause:\n\n- The limitation of liability clause rules out lost profits and similar damages, but it then removes the indemnification obligations from the overall liability cap without giving them a limit of their own. Since I indemnify the other party for product liability, for my own personnel, and for any breach of the agreement, a significant third-party claim could end up costing considerably more than the stated cap. I'd suggest revising the relevant clause so that it still excludes lost profits and other indirect damages, but brings the indemnification obligations inside a single overall cap — that is, each party's maximum aggregate liability arising in any way related to the agreement, including all indemnification obligations, would not exceed the stated amount, with amounts due under the payment section excluded.\n\nWould you be able to let me know whether a change along those lines works for you? I'm glad to discuss it by call if that's easier.\n\nThanks again, and I look forward to getting started."
+   }
+  }
+ ],
+ "dropped": []
+}

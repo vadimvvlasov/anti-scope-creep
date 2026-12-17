@@ -1,0 +1,155 @@
+{
+ "id": "cuad:RemarkHoldingsInc_20081114_10-Q_EX-10.24_2895649_EX-10.24_Content License Agreement",
+ "chars": 59089,
+ "findings": [
+  {
+   "category": "scope_creep",
+   "risk_level": "medium",
+   "quoted_text": "World Book will create the Affinities according to the guidelines and instructions provided by HSWI from time to time, and agreed to by World Book whose consent shall not be unreasonably withheld, and according to the high quality standards for commercially published works, but in no event less than the standards of World Book for its own published works.",
+   "start": 14090,
+   "end": 14447
+  },
+  {
+   "category": "unlimited_revisions",
+   "risk_level": "high",
+   "quoted_text": "If an Affinity does not meet the requirements set forth herein, World Book will promptly revise the Affinity to meet such.",
+   "start": 14448,
+   "end": 14570
+  },
+  {
+   "category": "uncapped_liability",
+   "risk_level": "medium",
+   "quoted_text": "10.1 EXCEPT FOR EITHER PARTY'S VIOLATION OF THE CONFIDENTIALITY OBLIGATIONS AND FOR EITHER PARTY'S INDEMNIFICATION OBLIGATIONS, NEITHER PARTY SHALL BE LIABLE UNDER ANY CONTRACT, NEGLIGENCE, STRICT LIABILITY, OR OTHER LEGAL OR EQUITABLE THEORY FOR ANY AMOUNTS IN EXCESS IN THE AGGREGATE OF THE AMOUNT OF THE FEES PAID OR PAYABLE UNDER THIS AGREEMENT.",
+   "start": 46923,
+   "end": 47272
+  },
+  {
+   "category": "scope_creep",
+   "risk_level": "low",
+   "quoted_text": "The topics for the Articles include the following, which may be expanded upon.",
+   "start": 58039,
+   "end": 58117
+  }
+ ],
+ "email": true,
+ "seconds": 152.1,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 5514,
+   "prompt_tokens": 4641,
+   "output_tokens": 873,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 10.67,
+   "content": {
+    "findings": []
+   }
+  },
+  {
+   "schema": "contract_findings",
+   "tokens": 8076,
+   "prompt_tokens": 4485,
+   "output_tokens": 3591,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 37.63,
+   "content": {
+    "findings": [
+     {
+      "category": "scope_creep",
+      "risk_level": "medium",
+      "quoted_text": "[PARTY_A] will create the Affinities according to the guidelines and instructions provided by HSWI from time to time, and agreed to by [PARTY_A] whose consent shall not be unreasonably withheld, and according to the high quality standards for commercially published works, but in no event less than the standards of [PARTY_A] for its own published works.",
+      "explanation": "The client can keep changing the guidelines and instructions you must work to, and you can only refuse if refusal is unreasonable, with no way to charge extra for the resulting changes or rework. Your fee stays fixed while the work you owe can keep growing.",
+      "suggested_change": "The Contractor will create the Affinities according to the guidelines and instructions provided by the Client and agreed to by both parties in writing at the start of the project; any change to those guidelines or instructions thereafter shall be made only by a written change order signed by both parties that sets out the effect on the schedule and any additional fee payable to the Contractor."
+     },
+     {
+      "category": "unlimited_revisions",
+      "risk_level": "high",
+      "quoted_text": "If an Affinity does not meet the requirements set forth herein, [PARTY_A] will promptly revise the Affinity to meet such.",
+      "explanation": "You must keep revising any material the client says falls short, with no limit on how many rounds and no extra payment, so an open-ended revision duty sits on top of your fixed fee.",
+      "suggested_change": "If an Affinity does not meet the requirements set forth herein, the Contractor will promptly correct it to meet those requirements, provided that the Contractor shall make up to two rounds of revisions per Affinity at no charge and any additional revisions requested by the Client shall be performed under a written change order with an additional fee agreed by both parties."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "contract_findings",
+   "tokens": 7584,
+   "prompt_tokens": 4571,
+   "output_tokens": 3013,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 33.67,
+   "content": {
+    "findings": []
+   }
+  },
+  {
+   "schema": "contract_findings",
+   "tokens": 5871,
+   "prompt_tokens": 4419,
+   "output_tokens": 1452,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 17.7,
+   "content": {
+    "findings": []
+   }
+  },
+  {
+   "schema": "contract_findings",
+   "tokens": 4164,
+   "prompt_tokens": 3898,
+   "output_tokens": 266,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 4.22,
+   "content": {
+    "findings": [
+     {
+      "category": "uncapped_liability",
+      "risk_level": "medium",
+      "quoted_text": "10.1 EXCEPT FOR EITHER PARTY'S VIOLATION OF THE CONFIDENTIALITY OBLIGATIONS AND FOR EITHER PARTY'S INDEMNIFICATION OBLIGATIONS, NEITHER PARTY SHALL BE LIABLE UNDER ANY CONTRACT, NEGLIGENCE, STRICT LIABILITY, OR OTHER LEGAL OR EQUITABLE THEORY FOR ANY AMOUNTS IN EXCESS IN THE AGGREGATE OF THE AMOUNT OF THE FEES PAID OR PAYABLE UNDER THIS AGREEMENT.",
+      "explanation": "Your liability is capped at the fees, but your indemnity obligations (Section 9.2) are carved out of that cap with no separate limit, so your total exposure for third-party claims can far exceed what you are paid. The confidentiality carve-out is acceptable, but the unlimited indemnity exposure is not.",
+      "suggested_change": "Neither Party shall be liable under any contract, negligence, strict liability, or other legal or equitable theory for any amounts in excess in the aggregate of the amount of the fees paid or payable under this Agreement, except for either Party's violation of its confidentiality obligations, and provided that each Party's indemnification obligations shall not exceed an aggregate amount equal to two times the fees paid or payable under this Agreement."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "contract_findings",
+   "tokens": 7465,
+   "prompt_tokens": 3755,
+   "output_tokens": 3710,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 39.14,
+   "content": {
+    "findings": [
+     {
+      "category": "scope_creep",
+      "risk_level": "low",
+      "quoted_text": "The topics for the Articles include the following, which may be expanded upon.",
+      "explanation": "The list of Article topics can be expanded, but the clause does not say who may expand it or that you would be paid for the extra work. As written, the Client could ask you to cover additional topics without any extra fee or a change order.",
+      "suggested_change": "The topics for the Articles are those listed in this Schedule; any addition to or change in those topics shall be made only by a written change order signed by both parties that sets out the additional fees and delivery schedule for the added work."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "client_email",
+   "tokens": 1831,
+   "prompt_tokens": 1004,
+   "output_tokens": 827,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 8.96,
+   "content": {
+    "subject": "Proposed changes to the agreement",
+    "body": "Hello,\n\nThank you for sending the agreement over. I've read through it and it looks good overall, but there are three points in the relevant clauses I'd like to adjust before signing.\n\n- Scope of work: the relevant clause allows the guidelines and instructions for the deliverables to be changed from time to time, and I can only decline a change if declining would be unreasonable, with no way to recover the extra time that brings. In practice this means my fee stays fixed while the work owed can keep growing. I'd suggest that the guidelines and instructions be agreed in writing at the start of the project, and that any later change be made only through a written change order signed by both parties setting out the effect on the schedule and any additional fee payable.\n\n- Revisions: the relevant clause requires me to keep revising anything that is said not to meet the requirements, with no limit on the number of rounds and no additional payment, so an open-ended revision duty sits on top of a fixed fee. I'd suggest that I correct any deliverable that does not meet the stated requirements promptly, with up to two rounds of revisions per deliverable included, and that further revisions requested afterwards be handled through a written change order with an additional fee agreed by both parties.\n\n- Liability: the relevant clause caps liability at the fees paid or payable, which works well, but the indemnification obligations are carved out of that cap with no separate ceiling, so exposure for third-party claims could far exceed the fee. The confidentiality carve-out is fine as it stands. I'd suggest keeping the cap for both parties, including for confidentiality breaches, and adding that each party's indemnification obligations are limited in aggregate to twice the fees paid or payable under the agreement.\n\nNone of these change the work itself, they just make the boundaries clearer for both sides. Happy to go through any of it on a call if that's easier.\n\nThanks again, and I look forward to getting started."
+   }
+  }
+ ],
+ "dropped": []
+}

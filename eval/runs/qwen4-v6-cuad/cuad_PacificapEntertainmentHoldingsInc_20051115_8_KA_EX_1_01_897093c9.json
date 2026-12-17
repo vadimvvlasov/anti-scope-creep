@@ -1,0 +1,89 @@
+{
+ "id": "cuad:PacificapEntertainmentHoldingsInc_20051115_8-KA_EX-1.01_4300894_EX-1.01_Content License Agreement",
+ "chars": 18138,
+ "findings": [
+  {
+   "category": "ip_transfer_before_payment",
+   "risk_level": "high",
+   "quoted_text": "PACIFICAP ENTERTAINMENT AGREES that all television shows, DVD Magazines, Internet Streaming Video Television Shows, Television Shorts, Radio Shows, Radio Shorts, Cell Phone Video Clips, Caller ID Video Clips, Promotional Commercials, Websites, Streaming Video Commercials, Streaming Video Highlight Shows, 24 Hour Nostalgia Sports Network, DVD Program Package, Television Show Series, stock footage library, and print promotional posters, created and or produced with any content provided by PACIFICAP ENTERTAINMENT are wholly owned by THE HENRY FILM AND ENTERTAINMENT CORPORATION.",
+   "start": 1540,
+   "end": 2121
+  },
+  {
+   "category": "scope_creep",
+   "risk_level": "high",
+   "quoted_text": "PACIFICAP ENTERTAINMENT will provide on-going assistance to THE HENRY FILM AND ENTERTAINMENT CORPORATION, with regard to technical, administrative and service-oriented issues relating to the utilization, transmission and maintenance of the PACIFICAP ENTERTAINMENT Content, as THE HENRY FILM AND ENTERTAINMENT CORPORATION may reasonably request.",
+   "start": 4251,
+   "end": 4595
+  }
+ ],
+ "email": true,
+ "seconds": 60.2,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 9159,
+   "prompt_tokens": 4737,
+   "output_tokens": 4422,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 46.17,
+   "content": {
+    "findings": [
+     {
+      "category": "ip_transfer_before_payment",
+      "risk_level": "high",
+      "quoted_text": "PACIFICAP ENTERTAINMENT AGREES that all television shows, DVD Magazines, Internet Streaming Video Television Shows, Television Shorts, Radio Shows, Radio Shorts, Cell Phone Video Clips, Caller ID Video Clips, Promotional Commercials, Websites, Streaming Video Commercials, Streaming Video Highlight Shows, 24 Hour Nostalgia Sports Network, DVD Program Package, Television Show Series, stock footage library, and print promotional posters, created and or produced with any content provided by PACIFICAP ENTERTAINMENT are wholly owned by THE HENRY FILM AND ENTERTAINMENT CORPORATION.",
+      "explanation": "Every new work built from your content is declared to belong to the client from the moment it exists, with no link to payment. Because you are paid only through a revenue share and a yearly minimum, the client could own everything while still owing you money.",
+      "suggested_change": "Any television shows, DVD Magazines, Internet Streaming Video Television Shows, Television Shorts, Radio Shows, Radio Shorts, video clips, commercials, websites, streaming programming, DVD packages, series, stock footage libraries and print promotional posters created or produced using content provided by the Contractor shall become the property of the Client only once all amounts due to the Contractor under this Agreement for the creation and use of that content have been paid in full."
+     },
+     {
+      "category": "scope_creep",
+      "risk_level": "high",
+      "quoted_text": "PACIFICAP ENTERTAINMENT will provide on-going assistance to THE HENRY FILM AND ENTERTAINMENT CORPORATION, with regard to technical, administrative and service-oriented issues relating to the utilization, transmission and maintenance of the PACIFICAP ENTERTAINMENT Content, as THE HENRY FILM AND ENTERTAINMENT CORPORATION may reasonably request.",
+      "explanation": "You must give unlimited technical and administrative help for the whole term, whenever the client asks, with no extra fee and no cap on time or effort. The agreement contains no change-order or additional-payment mechanism for this extra work.",
+      "suggested_change": "The Contractor will provide assistance with regard to technical, administrative and service-oriented issues relating to the utilization, transmission and maintenance of the Content as the Client may reasonably request, up to twenty (20) hours per calendar year at no charge, and any assistance beyond that limit will be performed only under a written change order signed by both parties setting out the services and the additional fee, payable at the Contractor's standard hourly rate."
+     },
+     {
+      "category": "unfavorable_payment_terms",
+      "risk_level": "medium",
+      "quoted_text": "Within 30 days of the end of each quarter during the term of this agreement, PACIFICAP ENTERTAINMENT shall receive from THE HENRY FILM ANDENTERTAINMENT CORPORATION, a detailed accounting statement showing Net Due and Paid Shared Revenues for that quarter and shall remit to PACIFICAP ENTERTAINMENT its share of such revenues.",
+      "explanation": "You are paid only once a quarter, thirty days after the quarter closes, so revenue earned at the start of a quarter can arrive about four months later. That is far longer than a normal 30-day payment term and you carry the cash-flow gap in the meantime.",
+      "suggested_change": "Within thirty (30) days of the end of each calendar month during the term of this agreement, the Client shall deliver to the Contractor a detailed accounting statement showing net due and paid shared revenues for that month and shall remit the Contractor's share of such revenues within thirty (30) days of the end of that month."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "contract_findings",
+   "tokens": 3838,
+   "prompt_tokens": 3471,
+   "output_tokens": 367,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 6.22,
+   "content": {
+    "findings": []
+   }
+  },
+  {
+   "schema": "client_email",
+   "tokens": 1623,
+   "prompt_tokens": 872,
+   "output_tokens": 751,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 7.73,
+   "content": {
+    "subject": "Proposed changes to the agreement",
+    "body": "Hi,\n\nThank you for sending the agreement over — I've read through it and I think we're very close. Before signing, there are two points I'd like to raise, each with a suggested edit:\n\n- The relevant clause provides that all works created using the content I supply are owned by the Client from the moment they exist, with no connection to whether I have been paid. As my compensation comes through a revenue share and an annual minimum, that would mean the Client could own everything while amounts are still outstanding. I'd propose that ownership of any works created or produced using content provided by the Contractor passes to the Client only once all amounts due to the Contractor under the agreement for the creation and use of that content have been paid in full.\n\n- Another clause asks for ongoing technical, administrative and service-related assistance whenever the Client reasonably requests it, for the full term, with no limit on time or effort and no additional fee, and the agreement contains no change-order or additional-payment mechanism for this extra work. I'd propose that assistance is included up to twenty (20) hours per calendar year at no charge, and that any assistance beyond that limit is carried out only under a written change order signed by both parties, setting out the services and the additional fee, payable at the Contractor's standard hourly rate.\n\nNeither point changes the overall structure of the agreement — they simply make the payment and effort terms clearer for both sides. I'm happy to discuss either by phone or email if that's easier.\n\nThanks again, and I look forward to getting started."
+   }
+  }
+ ],
+ "dropped": [
+  {
+   "category": "unfavorable_payment_terms",
+   "reason": "quote_not_found"
+  }
+ ]
+}

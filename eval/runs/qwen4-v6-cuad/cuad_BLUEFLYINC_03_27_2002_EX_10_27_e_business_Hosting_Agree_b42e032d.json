@@ -1,0 +1,117 @@
+{
+ "id": "cuad:BLUEFLYINC_03_27_2002-EX-10.27-e-business Hosting Agreement",
+ "chars": 37351,
+ "findings": [
+  {
+   "category": "one_sided_termination",
+   "risk_level": "low",
+   "quoted_text": "Customer may terminate this Agreement (including all Service Option Attachments) or any Service Option Attachment (with the exception of any Service Option Attachment that is a prerequisite for the provision of Services under a non-terminated Service Option Attachment) for convenience at the end of any calendar month by:",
+   "start": 7027,
+   "end": 7349
+  },
+  {
+   "category": "ip_transfer_before_payment",
+   "risk_level": "high",
+   "quoted_text": "b.    Type I Materials are those, created during the Service performance period,       in which Customer will have all right, title, and interest (including       ownership of copyright).",
+   "start": 14135,
+   "end": 14322
+  },
+  {
+   "category": "one_sided_termination",
+   "risk_level": "medium",
+   "quoted_text": "If Customer disagrees with any such changes, Customer may in its sole discretion terminate this Agreement (or some or all of the affected Service Option Attachments) without the payment of termination charges upon notice to IBM at least thirty (30) days prior to the effective date of the applicable change.",
+   "start": 28599,
+   "end": 28906
+  }
+ ],
+ "email": true,
+ "seconds": 99.5,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 6024,
+   "prompt_tokens": 4300,
+   "output_tokens": 1724,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 19.35,
+   "content": {
+    "findings": [
+     {
+      "category": "one_sided_termination",
+      "risk_level": "low",
+      "quoted_text": "Customer may terminate this Agreement (including all Service Option Attachments) or any Service Option Attachment (with the exception of any Service Option Attachment that is a prerequisite for the provision of Services under a non-terminated Service Option Attachment) for convenience at the end of any calendar month by:",
+      "explanation": "Only you (the service provider) are locked in for the full term; the Client can walk away whenever it wants with one month's notice, and you have no matching right to exit. You are paid for charges accrued up to the termination date, but the only extra compensation is the early termination charges \"if any\" set out in the attachments, which may be zero, so you can lose the balance of the term's revenue with little protection for capacity you have committed.",
+      "suggested_change": "Either party may terminate this Agreement or any Service Option Attachment for convenience at the end of any calendar month by providing at least one month's prior written notice to the other party; upon such termination, the Client shall pay all charges for Services performed and expenses incurred through the final termination date, together with any early termination charges specified in the applicable documents."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "contract_findings",
+   "tokens": 6176,
+   "prompt_tokens": 4395,
+   "output_tokens": 1781,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 20.48,
+   "content": {
+    "findings": [
+     {
+      "category": "ip_transfer_before_payment",
+      "risk_level": "high",
+      "quoted_text": "b.    Type I Materials are those, created during the Service performance period,       in which Customer will have all right, title, and interest (including       ownership of copyright).",
+      "explanation": "Any Materials you create during the project automatically belong to the Customer from the moment they are created, with no condition that you be paid first. If the Customer later disputes your invoice or stops paying, it still owns the work product.",
+      "suggested_change": "b.    Type I Materials are those, created during the Service performance period, in which Customer will have all right, title, and interest (including ownership of copyright) effective upon the Contractor's receipt of payment in full for the Services relating to such Materials."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "contract_findings",
+   "tokens": 8852,
+   "prompt_tokens": 4399,
+   "output_tokens": 4453,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 49.19,
+   "content": {
+    "findings": [
+     {
+      "category": "one_sided_termination",
+      "risk_level": "medium",
+      "quoted_text": "If Customer disagrees with any such changes, Customer may in its sole discretion terminate this Agreement (or some or all of the affected Service Option Attachments) without the payment of termination charges upon notice to IBM at least thirty (30) days prior to the effective date of the applicable change.",
+      "explanation": "The Customer can walk away from all or part of the Services on 30 days' notice simply because it does not accept a change you make, and it does not have to pay any termination charges. You therefore get no compensation for work already scheduled or costs you have committed for those Services.",
+      "suggested_change": "If Customer disagrees with any such change, Customer may terminate this Agreement (or some or all of the affected Service Option Attachments) upon at least thirty (30) days prior written notice to IBM, provided that Customer shall pay for all Services performed and all costs and charges committed by IBM prior to the effective date of termination."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "contract_findings",
+   "tokens": 2217,
+   "prompt_tokens": 2188,
+   "output_tokens": 29,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 1.54,
+   "content": {
+    "findings": []
+   }
+  },
+  {
+   "schema": "client_email",
+   "tokens": 1569,
+   "prompt_tokens": 726,
+   "output_tokens": 843,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 8.87,
+   "content": {
+    "subject": "Proposed changes to the agreement",
+    "body": "Hi,\n\nThank you for sending the agreement over. Before I sign, there are two points in the relevant clauses I would like to raise and ask to amend.\n\n- Under the relevant clause, Type I Materials are stated to belong to the Customer from the moment they are created, with no link to payment. In everyday terms, this means that if an invoice is later disputed or stays unpaid, the Customer would still own the work I have produced. I would suggest keeping the same wording but adding that the Customer's rights become effective upon receipt of payment in full for the Services relating to those Materials, so that ownership follows payment.\n\n- The other relevant clause allows the Customer to terminate the agreement, or part of it, on thirty days' notice with no termination charges if it does not accept a proposed change. As drafted, I would have no compensation for work already scheduled or costs I have already committed for those Services. I would suggest keeping the termination right but adding that the Customer pays for all Services performed and for all costs and charges committed before the effective date of termination.\n\nNeither point is meant to change the substance of the arrangement, and I am happy to talk either through if that is easier. Thanks very much for your help.\n\nBest regards"
+   }
+  }
+ ],
+ "dropped": []
+}

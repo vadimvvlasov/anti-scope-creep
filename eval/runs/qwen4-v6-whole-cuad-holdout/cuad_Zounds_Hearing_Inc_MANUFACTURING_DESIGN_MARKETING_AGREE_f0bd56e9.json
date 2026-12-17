@@ -1,0 +1,65 @@
+{
+ "id": "cuad:Zounds Hearing, Inc. - MANUFACTURING DESIGN MARKETING AGREEMENT",
+ "chars": 47001,
+ "findings": [
+  {
+   "category": "unfavorable_payment_terms",
+   "risk_level": "medium",
+   "quoted_text": "The Technology Access Fee will be paid in two equal installments of $500,000 each. The first installment will be due thirty (30) days following the Effective Date and the second installment will be due sixty (60) days following the Effective Date.",
+   "start": 2382,
+   "end": 2629
+  },
+  {
+   "category": "scope_creep",
+   "risk_level": "low",
+   "quoted_text": "Subcontractor will provide support to Manufacturer to train Manufacturer's employees to repair the non-conforming products as appropriate.",
+   "start": 15227,
+   "end": 15365
+  }
+ ],
+ "email": true,
+ "seconds": 82.5,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 18217,
+   "prompt_tokens": 11175,
+   "output_tokens": 7042,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 77.62,
+   "content": {
+    "findings": [
+     {
+      "category": "unfavorable_payment_terms",
+      "risk_level": "medium",
+      "quoted_text": "The Technology Access Fee will be paid in two equal installments of $500,000 each. The first installment will be due thirty (30) days following the Effective Date and the second installment will be due sixty (60) days following the Effective Date.",
+      "explanation": "Half of the $1,000,000 fee owed to you is not due until 60 days after the Effective Date, so you fund the start of the work and wait twice as long as a normal 30-day term to receive the balance, with no interest or security covering the delay.",
+      "suggested_change": "The Technology Access Fee will be paid in two equal installments of $500,000 each, with each installment due no later than thirty (30) days following the Effective Date."
+     },
+     {
+      "category": "scope_creep",
+      "risk_level": "low",
+      "quoted_text": "Subcontractor will provide support to Manufacturer to train Manufacturer's employees to repair the non-conforming products as appropriate.",
+      "explanation": "You owe the Manufacturer training and quality support on request with no fee attached, and nothing in the Agreement caps the amount of time this can consume or requires a signed change order before you do it.",
+      "suggested_change": "The Contractor will provide support to the Client to train the Client's employees to repair non-conforming products, at the Client's expense at the Contractor's then-current standard hourly rates, subject to the Parties' prior written agreement on scope and duration."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "client_email",
+   "tokens": 990,
+   "prompt_tokens": 544,
+   "output_tokens": 446,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 4.89,
+   "content": {
+    "subject": "Proposed changes to the agreement",
+    "body": "Hello,\n\nThank you for sending the agreement over. I've had a look through it and there is one point I'd like to raise before signing.\n\n- The relevant clause provides for the Technology Access Fee to be paid in two installments of $500,000, but the second installment is not due until 60 days after the Effective Date. In practical terms, that means the work is funded upfront while the balance is held back for twice as long as a standard 30-day term, with no interest or security covering that delay. I'd like to propose that both installments be payable no later than thirty (30) days following the Effective Date.\n\nPlease let me know if that works for you, or if you'd prefer to discuss it on a short call. I'm happy to move ahead as soon as this is settled.\n\nBest regards,"
+   }
+  }
+ ],
+ "dropped": []
+}

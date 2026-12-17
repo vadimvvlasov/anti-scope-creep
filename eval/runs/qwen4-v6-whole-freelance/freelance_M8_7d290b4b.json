@@ -1,0 +1,51 @@
+{
+ "id": "freelance:M8",
+ "chars": 19554,
+ "findings": [
+  {
+   "category": "ip_transfer_before_payment",
+   "risk_level": "high",
+   "quoted_text": "All intellectual property rights in the Deliverables belong to Client from the moment they are created during the project.",
+   "start": 5121,
+   "end": 5243
+  }
+ ],
+ "email": true,
+ "seconds": 22.0,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 7919,
+   "prompt_tokens": 5906,
+   "output_tokens": 2013,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 18.08,
+   "content": {
+    "findings": [
+     {
+      "category": "ip_transfer_before_payment",
+      "risk_level": "high",
+      "quoted_text": "All intellectual property rights in the Deliverables belong to Client from the moment they are created during the project.",
+      "explanation": "This makes the Client the owner of everything you produce as soon as it is created, with no payment condition attached. Even though the next sentence says the source files are handed over only after the Client pays, ownership has already passed to the Client, so you lose your leverage to collect the fees.",
+      "suggested_change": "Ownership of each Deliverable will transfer to the Client only when the fees invoiced for that Deliverable have been paid in full, and the Contractor retains all intellectual property rights in the Deliverable until that payment is received."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "client_email",
+   "tokens": 971,
+   "prompt_tokens": 505,
+   "output_tokens": 466,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 3.85,
+   "content": {
+    "subject": "Proposed changes to the agreement",
+    "body": "Dear [PERSON_1],\n\nThank you for sending the agreement across. I've read through it and it looks largely fine, but I would like to suggest one adjustment before signing. Regarding the relevant clause:\n\n- The relevant clause states that all intellectual property rights in the deliverables belong to the client from the moment they are created during the project. In plain terms, this means ownership passes over as soon as work is produced, regardless of whether the corresponding fees have been paid. The later sentence about handing over source files after payment does not change this, because the rights themselves have already transferred, which removes the link between payment and ownership. I would propose that ownership of each deliverable transfers to the client only once the fees invoiced for that deliverable have been paid in full, and that all intellectual property rights remain with the freelancer until that payment is received.\n\nI hope this is workable, and I'm happy to discuss it if anything is unclear. Please let me know and I'll get the signed copy back to you.\n\nKind regards"
+   }
+  }
+ ],
+ "dropped": []
+}

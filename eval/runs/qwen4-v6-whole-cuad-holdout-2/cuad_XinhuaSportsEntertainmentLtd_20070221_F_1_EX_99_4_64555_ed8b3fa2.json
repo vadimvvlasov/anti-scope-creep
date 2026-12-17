@@ -1,0 +1,65 @@
+{
+ "id": "cuad:XinhuaSportsEntertainmentLtd_20070221_F-1_EX-99.4_645553_EX-99.4_Content License Agreement",
+ "chars": 19128,
+ "findings": [
+  {
+   "category": "one_sided_termination",
+   "risk_level": "medium",
+   "quoted_text": "8.1  XFN may terminate this Agreement by giving thirty (30) days written notice      to the CEIS.",
+   "start": 13208,
+   "end": 13305
+  },
+  {
+   "category": "unfavorable_payment_terms",
+   "risk_level": "high",
+   "quoted_text": "The first instalment will be      effect on condition that XFN can raise at least US$1.1 million additional      funding in 2002.",
+   "start": 9574,
+   "end": 9703
+  }
+ ],
+ "email": true,
+ "seconds": 53.0,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 10201,
+   "prompt_tokens": 6023,
+   "output_tokens": 4178,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 45.15,
+   "content": {
+    "findings": [
+     {
+      "category": "one_sided_termination",
+      "risk_level": "medium",
+      "quoted_text": "8.1  [PARTY_C] may terminate this Agreement by giving thirty (30) days written notice      to the CEIS.",
+      "explanation": "Only [PARTY_C] has the right to walk away from the deal on 30 days' notice; you have no equivalent right to end the 20-year licence. On top of that, Clause 8.3(b) requires you to refund any sums paid in advance for the unexpired term plus interest, so you lose the balance of the fee you committed to deliver.",
+      "suggested_change": "Either Party may terminate this Agreement by giving thirty (30) days written notice to the other Party, provided that any termination prior to expiry of the Term shall not require the Contractor to refund any amounts paid in respect of the period of the licence already granted, and the Client shall pay all amounts then falling due."
+     },
+     {
+      "category": "unfavorable_payment_terms",
+      "risk_level": "high",
+      "quoted_text": "The first instalment will be      effect on condition that [PARTY_C] can raise at least US$1.1 million additional      funding in 2002.",
+      "explanation": "Your first US$220,000 payment only happens if the client successfully raises extra funding, which is entirely within its control and outside your reach. If the fundraising does not happen, the contract gives you no clear date or obligation to be paid at all.",
+      "suggested_change": "The first instalment shall be paid by the Client unconditionally within thirty (30) days of the date of this Agreement and shall not be subject to any financing, fundraising or other condition."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "client_email",
+   "tokens": 1471,
+   "prompt_tokens": 709,
+   "output_tokens": 762,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 7.81,
+   "content": {
+    "subject": "Proposed changes to the agreement",
+    "body": "Hello,\n\nThank you for sending the agreement across. I have read it through carefully and there are two points I would like to raise before signing. For each, I have suggested some wording that I hope we can settle on.\n\n- The relevant clause currently gives only [PARTY_C] the right to end the agreement on thirty days' written notice, with no equivalent right for me, and a further clause would require me to repay any sums paid in advance for the unexpired term plus interest. In plain terms, one side can walk away while the other stays bound, and the side staying bound would also give back the balance of the fee for work already committed to. I would propose that either party may terminate the agreement on thirty days' written notice to the other party, that no repayment is required in respect of the licence period already granted, and that all amounts then falling due are paid.\n\n- Another clause makes my first instalment conditional on [PARTY_C] raising additional funding within a set period. Payment would therefore depend on something entirely within the client's control and outside my reach, and if the fundraising did not go ahead there would be no clear date or obligation to pay me at all. I would propose that the first instalment is paid unconditionally within thirty days of the date of the agreement, and is not subject to any financing, fundraising or other condition.\n\nNeither point is intended to be difficult, and I am happy to discuss either by phone if that is easier. Once we have these resolved I will be glad to sign.\n\nThanks very much,\n"
+   }
+  }
+ ],
+ "dropped": []
+}

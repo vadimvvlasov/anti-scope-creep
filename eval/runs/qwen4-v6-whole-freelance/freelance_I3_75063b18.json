@@ -1,0 +1,65 @@
+{
+ "id": "freelance:I3",
+ "chars": 19468,
+ "findings": [
+  {
+   "category": "ip_transfer_before_payment",
+   "risk_level": "high",
+   "quoted_text": "6.1 All intellectual property rights in each Deliverable transfer to Client upon delivery.",
+   "start": 5333,
+   "end": 5423
+  },
+  {
+   "category": "one_sided_termination",
+   "risk_level": "high",
+   "quoted_text": "12.2 Client may terminate this Agreement at any time, without notice and without further payment.",
+   "start": 9162,
+   "end": 9259
+  }
+ ],
+ "email": true,
+ "seconds": 21.7,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 7723,
+   "prompt_tokens": 5900,
+   "output_tokens": 1823,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 17.82,
+   "content": {
+    "findings": [
+     {
+      "category": "ip_transfer_before_payment",
+      "risk_level": "high",
+      "quoted_text": "6.1 All intellectual property rights in each Deliverable transfer to Client upon delivery.",
+      "explanation": "Your work becomes the Client's property as soon as you hand it over, even if the invoice for it has not been paid. If the Client never pays, you have already lost ownership of the deliverables and your only remedy is a payment claim.",
+      "suggested_change": "All intellectual property rights in each Deliverable transfer to Client upon Client's payment in full of all amounts invoiced for that Deliverable; until then, Contractor retains ownership and grants Client a license to use the Deliverable for review purposes only."
+     },
+     {
+      "category": "one_sided_termination",
+      "risk_level": "high",
+      "quoted_text": "12.2 Client may terminate this Agreement at any time, without notice and without further payment.",
+      "explanation": "Only the Client can walk away, immediately, with no notice and no payment, so all the work you have already done and any costs you have committed can be lost. You have no equivalent right to exit and no compensation if the Client cancels.",
+      "suggested_change": "Either party may terminate this Agreement for convenience on 20 days' written notice to the other party, and Client shall pay Contractor for all Services performed, Deliverables delivered, and non-cancellable costs incurred up to the effective date of termination."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "client_email",
+   "tokens": 1015,
+   "prompt_tokens": 642,
+   "output_tokens": 373,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 3.85,
+   "content": {
+    "subject": "Proposed changes to the agreement",
+    "body": "Hello, thank you for sending the agreement through — I've reviewed it and I'm happy to move ahead. Before signing, there are two points I'd like to raise and agree with you on:\n\n- The relevant clause states that all intellectual property rights pass to the client as soon as a deliverable is handed over. In plain terms, this means ownership would transfer even if the related invoice had not yet been paid, leaving my only option a payment claim if things went wrong. I'd suggest that rights transfer once the client has paid all amounts invoiced for that deliverable in full, and that until then I retain ownership and the client is granted a licence to use the deliverable for review purposes only.\n\n- The relevant clause also allows only the client to end the agreement, at any time, without notice and without further payment. As written, work already completed and costs already committed could be lost at no cost to the client, and there is no matching right for me. I'd suggest that either party may terminate for convenience on 20 days' written notice, and that the client would pay for all services performed, deliverables delivered, and non-cancellable costs incurred up to the effective date of termination.\n\nNeither point is meant to hold up the project — I think these small adjustments simply make things clearer and fairer for both sides. I'm glad to discuss by phone if that's easier. Thanks very much, and I look forward to getting started.\n\nBest regards"
+   }
+  }
+ ],
+ "dropped": []
+}

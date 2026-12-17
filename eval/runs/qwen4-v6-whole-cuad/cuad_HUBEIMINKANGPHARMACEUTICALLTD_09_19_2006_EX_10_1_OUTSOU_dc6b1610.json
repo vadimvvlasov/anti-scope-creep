@@ -1,0 +1,51 @@
+{
+ "id": "cuad:HUBEIMINKANGPHARMACEUTICALLTD_09_19_2006-EX-10.1-OUTSOURCING AGREEMENT",
+ "chars": 11322,
+ "findings": [
+  {
+   "category": "unfavorable_payment_terms",
+   "risk_level": "high",
+   "quoted_text": "Upon successful completion of the beta testing stage, DGT will guarantee Dolphin the greater of: (1) USD5,000 for each 30 day period of photo-editing work completed for a total of 90 days (payment to be effective 30 days from the successful completion of the beta tests);",
+   "start": 1052,
+   "end": 1323
+  }
+ ],
+ "email": true,
+ "seconds": 64.9,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 10123,
+   "prompt_tokens": 4445,
+   "output_tokens": 5678,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 57.71,
+   "content": {
+    "findings": [
+     {
+      "category": "unfavorable_payment_terms",
+      "risk_level": "high",
+      "quoted_text": "Upon successful completion of the beta testing stage, DGT will guarantee Dolphin the greater of: (1) USD5,000 for each 30 day period of photo-editing work completed for a total of 90 days (payment to be effective 30 days from the successful completion of the beta tests);",
+      "explanation": "Your payment for the main 90-day editing work only starts if DGT decides the beta tests were \"successfully completed\", and no deadline is set for that decision. That means the 30-day payment clock may never begin, leaving you unpaid or paid indefinitely late for work you have already performed.",
+      "suggested_change": "Commencing with the first 30 day period following the beta testing period, the Client shall pay the Contractor the greater of (1) USD5,000 for each 30 day period of photo-editing work completed for a total of 90 days, or (2) a minimum of 3,300 pictures edited in each 30 day period for a total of 90 days at USD1.50 per finished digital photo, and each such amount shall be paid within 30 days after the end of the applicable 30 day period, in any event no later than 30 days after the conclusion of the beta testing period."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "client_email",
+   "tokens": 1406,
+   "prompt_tokens": 649,
+   "output_tokens": 757,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 7.18,
+   "content": {
+    "subject": "Proposed changes to the agreement",
+    "body": "Hello,\n\nThank you for sending the agreement over — I'm pleased we're close to the final stage. Before signing, I'd like to raise one point on the relevant clause:\n\n- Payment timing: as currently drafted, payment for the main 90-day editing work only starts once the client considers the beta testing stage to have been \"successfully completed\", and no deadline is set for that determination. In plain terms, the 30-day payment clock might never begin, so work already carried out could remain unpaid or be paid indefinitely late. I would suggest amending the relevant clause so that, commencing with the first 30-day period following the beta testing period, the client pays the contractor the greater of (1) USD5,000 for each 30-day period of photo-editing work completed for a total of 90 days, or (2) a minimum of 3,300 pictures edited in each 30-day period for a total of 90 days at USD1.50 per finished digital photo, with each such amount paid within 30 days after the end of the applicable 30-day period, and in any event no later than 30 days after the conclusion of the beta testing period.\n\nI hope that reads as a practical clarification rather than a change of direction, and I'm happy to discuss it by phone if that's easier.\n\nMany thanks, and I look forward to hearing from you."
+   }
+  }
+ ],
+ "dropped": []
+}

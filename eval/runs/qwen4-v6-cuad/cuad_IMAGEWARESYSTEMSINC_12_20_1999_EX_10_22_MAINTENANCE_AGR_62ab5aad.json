@@ -1,0 +1,50 @@
+{
+ "id": "cuad:IMAGEWARESYSTEMSINC_12_20_1999-EX-10.22-MAINTENANCE AGREEMENT",
+ "chars": 21778,
+ "findings": [
+  {
+   "category": "ip_transfer_before_payment",
+   "risk_level": "low",
+   "quoted_text": "(c)  give title to all modifications and improvements to the PSS           Software which XIMAGE generally makes available to its other           customers (at no additional Charge) under standard software           maintenance agreements relating to the Software.",
+   "start": 6173,
+   "end": 6437
+  }
+ ],
+ "email": false,
+ "seconds": 71.6,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 10030,
+   "prompt_tokens": 4280,
+   "output_tokens": 5750,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 58.87,
+   "content": {
+    "findings": [
+     {
+      "category": "ip_transfer_before_payment",
+      "risk_level": "low",
+      "quoted_text": "(c)  give title to all modifications and improvements to the PSS           Software which XIMAGE generally makes available to its other           customers (at no additional Charge) under standard software maintenance agreements relating to the Software.",
+      "explanation": "You have to hand over ownership of software modifications and improvements as they become available, with nothing tying that transfer to MORPHO actually paying the maintenance fees. It is also unclear exactly which changes are covered and when title passes, so you could lose rights in your own improvements before you are paid.",
+      "suggested_change": "XIMAGE shall provide the Client with a non-exclusive license to use those modifications and improvements to the Program which XIMAGE makes generally available to its other customers under standard software maintenance agreements, and title to any modification or improvement prepared specifically for the Client shall pass to the Client only upon XIMAGE's receipt of payment in full of the fees related to that item."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "contract_findings",
+   "tokens": 5042,
+   "prompt_tokens": 4022,
+   "output_tokens": 1020,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 12.76,
+   "content": {
+    "findings": []
+   }
+  }
+ ],
+ "dropped": []
+}

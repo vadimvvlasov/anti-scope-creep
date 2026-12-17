@@ -1,0 +1,65 @@
+{
+ "id": "cuad:SightLife Surgical, Inc. - STRATEGIC SALES _ MARKETING AGREEMENT",
+ "chars": 23895,
+ "findings": [
+  {
+   "category": "ip_transfer_before_payment",
+   "risk_level": "high",
+   "quoted_text": "Surgical agrees that all Work Product shall be the sole and exclusive property of Imprimis.",
+   "start": 4498,
+   "end": 4589
+  },
+  {
+   "category": "unfavorable_payment_terms",
+   "risk_level": "medium",
+   "quoted_text": "Within sixty (60) days after the end of each calendar quarter during the Term, Imprimis shall deliver to Surgical a report setting forth for such calendar quarter the calculation of the applicable Sales Commission due under this Agreement for the sale of the Product (as defined in the SOW). Imprimis shall remit the total Sales Commission payments due for the sale of Product during such calendar quarter at the time such report is made.",
+   "start": 3246,
+   "end": 3684
+  }
+ ],
+ "email": true,
+ "seconds": 34.0,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 9421,
+   "prompt_tokens": 7012,
+   "output_tokens": 2409,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 27.42,
+   "content": {
+    "findings": [
+     {
+      "category": "ip_transfer_before_payment",
+      "risk_level": "high",
+      "quoted_text": "Surgical agrees that all Work Product shall be the sole and exclusive property of Imprimis.",
+      "explanation": "Anything you make, conceive or develop that falls within this definition automatically becomes Imprimis' property as soon as it is created, with no link to you actually being paid your commissions. Section 5.2 reinforces this by treating the work as work-made-for-hire and by an immediate \"hereby assigns\" transfer, so you lose ownership even for work on which commissions have not been paid or reported.",
+      "suggested_change": "All Work Product shall become the sole and exclusive property of the Client only upon the Client's payment in full of all commissions and other amounts due to the Contractor in respect of that Work Product, and the Contractor hereby assigns to the Client all right, title and interest in any Work Product upon such payment in full."
+     },
+     {
+      "category": "unfavorable_payment_terms",
+      "risk_level": "medium",
+      "quoted_text": "Within sixty (60) days after the end of each calendar quarter during the Term, Imprimis shall deliver to Surgical a report setting forth for such calendar quarter the calculation of the applicable Sales Commission due under this Agreement for the sale of the Product (as defined in the SOW). Imprimis shall remit the total Sales Commission payments due for the sale of Product during such calendar quarter at the time such report is made.",
+      "explanation": "You are paid only after a full quarter has closed and then up to 60 more days, so commission earned on a sale can take roughly four to five months to reach you. Your costs are due as you incur them while your income is deferred this long.",
+      "suggested_change": "Within thirty (30) days after the end of each calendar month during the Term, the Client shall deliver to the Contractor a report setting forth for such calendar month the calculation of the applicable Sales Commissions due under this Agreement for sales of the Product, and the Client shall remit the total Sales Commissions due for that calendar month together with such report."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "client_email",
+   "tokens": 1405,
+   "prompt_tokens": 781,
+   "output_tokens": 624,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 6.57,
+   "content": {
+    "subject": "Proposed changes to the agreement",
+    "body": "Hi,\n\nThank you for sending the agreement through. I have read it carefully and would like to suggest two changes before signing.\n\n- The relevant clause states that all Work Product is the sole and exclusive property of the Client from the moment it is created, with no link to whether the related commissions have been paid. In practice this means ownership passes even for work on which commissions are still outstanding or have not yet been reported. I would propose that all Work Product becomes the Client's property only upon payment in full of all commissions and other amounts due in respect of that Work Product, with the assignment of rights, title and interest taking effect at the point of that full payment.\n\n- The relevant clause provides for reporting and payment once a quarter, with reports and remittance due within sixty days after the quarter ends. This means commission earned on a sale can take roughly four to five months to reach me, while my costs fall due as I incur them. I would propose monthly reporting and payment instead: within thirty days after the end of each calendar month during the term, the Client would deliver a report setting out the calculation of the Sales Commissions due for that month, and remit the total commissions due for that month together with the report.\n\nI hope these adjustments are workable, and I am happy to talk them through. Many thanks.\n\nKind regards"
+   }
+  }
+ ],
+ "dropped": []
+}

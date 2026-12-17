@@ -1,0 +1,51 @@
+{
+ "id": "freelance:M8b",
+ "chars": 19491,
+ "findings": [
+  {
+   "category": "ip_transfer_before_payment",
+   "risk_level": "high",
+   "quoted_text": "Work Product, and every right in it, vests in Client as it is generated.",
+   "start": 3628,
+   "end": 3700
+  }
+ ],
+ "email": true,
+ "seconds": 26.4,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 8587,
+   "prompt_tokens": 5900,
+   "output_tokens": 2687,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 23.46,
+   "content": {
+    "findings": [
+     {
+      "category": "ip_transfer_before_payment",
+      "risk_level": "high",
+      "quoted_text": "Work Product, and every right in it, vests in Client as it is generated.",
+      "explanation": "Ownership of everything you create passes to the Client automatically as you produce it, even though invoices are only due later on Net 30 terms. Handing over the native files at close-out does not fix this: the rights already belong to the Client, so you have no ownership leverage if payment stops or an invoice is disputed.",
+      "suggested_change": "Ownership of the Deliverables and all intellectual property rights in them will vest in the Client only upon the Client's payment in full of the fees corresponding to those Deliverables; until such payment is received in full, the Contractor retains ownership and grants the Client a non-exclusive license to use the Deliverables for internal review purposes."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "client_email",
+   "tokens": 857,
+   "prompt_tokens": 528,
+   "output_tokens": 329,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 2.96,
+   "content": {
+    "subject": "Proposed changes to the agreement",
+    "body": "Hi,\n\nThank you for sending over the agreement — overall it looks good and I'm keen to get started. Before signing, I'd like to raise one point for your consideration:\n\n- The relevant clause states that the work product and every right in it vests in the client as it is generated. In plain terms, this means ownership of my deliverables would pass over automatically as I create them, even though invoices are only payable later on Net 30 terms. Delivering the native files at close-out wouldn't change that, since the rights would already sit with the client, which leaves me without any protection if payment is delayed or an invoice is disputed. I'd suggest wording it so that ownership of the deliverables and the related intellectual property rights passes to the client only once the fees corresponding to those deliverables have been paid in full. Until then, I would retain ownership and grant the client a non-exclusive licence to use the deliverables for internal review purposes.\n\nHappy to discuss this by phone if that's easier, and of course open to any alternative wording you'd prefer. Thanks very much for understanding.\n\nBest regards"
+   }
+  }
+ ],
+ "dropped": []
+}

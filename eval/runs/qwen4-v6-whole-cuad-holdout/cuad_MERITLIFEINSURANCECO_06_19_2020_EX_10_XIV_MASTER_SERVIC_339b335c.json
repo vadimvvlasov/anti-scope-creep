@@ -1,0 +1,65 @@
+{
+ "id": "cuad:MERITLIFEINSURANCECO_06_19_2020-EX-10.(XIV)-MASTER SERVICES AGREEMENT",
+ "chars": 22090,
+ "findings": [
+  {
+   "category": "ip_transfer_before_payment",
+   "risk_level": "high",
+   "quoted_text": "Contractor shall provide to Company, and hereby assigns to Company, all right, title and interest to any Works in progress.",
+   "start": 14200,
+   "end": 14323
+  },
+  {
+   "category": "uncapped_liability",
+   "risk_level": "medium",
+   "quoted_text": "EXCEPT WITH RESPECT TO CONTRACTOR'S OBLIGATIONS PURSUANT TO PARAGRAPH 9 HEREOF, CONTRACTOR'S MAXIMUM LIABILITY TO COMPANY ARISING FOR ANY REASON RELATING TO CONTRACTOR'S PERFORMANCE OF SERVICES UNDER A STATEMENT OF WORK SHALL BE LIMITED TO THE AMOUNT OF FEES PAID TO CONTRACTOR FOR THE PERFORMANCE OF SUCH SERVICES.",
+   "start": 14388,
+   "end": 14703
+  }
+ ],
+ "email": true,
+ "seconds": 65.3,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 11959,
+   "prompt_tokens": 6222,
+   "output_tokens": 5737,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 56.42,
+   "content": {
+    "findings": [
+     {
+      "category": "ip_transfer_before_payment",
+      "risk_level": "high",
+      "quoted_text": "Contractor shall provide to Company, and hereby assigns to Company, all right, title and interest to any Works in progress.",
+      "explanation": "When the client ends the contract, ownership of everything you have started passes to the client right away, with no condition that you be paid for it. You give up your work in progress at the moment of termination, so the client can keep it even if invoices are still unpaid or disputed.",
+      "suggested_change": "Upon any such termination, the Contractor shall provide to the Client, and will assign to the Client, all right, title and interest in any Works in progress, at the time the Client has paid in full all fees and expenses incurred or earned in connection with the performance of the Services through the effective date of such termination."
+     },
+     {
+      "category": "uncapped_liability",
+      "risk_level": "medium",
+      "quoted_text": "EXCEPT WITH RESPECT TO CONTRACTOR'S OBLIGATIONS PURSUANT TO PARAGRAPH 9 HEREOF, CONTRACTOR'S MAXIMUM LIABILITY TO COMPANY ARISING FOR ANY REASON RELATING TO CONTRACTOR'S PERFORMANCE OF SERVICES UNDER A STATEMENT OF WORK SHALL BE LIMITED TO THE AMOUNT OF FEES PAID TO CONTRACTOR FOR THE PERFORMANCE OF SUCH SERVICES.",
+      "explanation": "Your overall liability is capped at the fees you were paid, but the obligations under Paragraph 9 (your relationship with your own personnel and the related taxes and expenses) are pulled out of that cap with no separate limit. Claims in that area could therefore cost you far more than you earn under the contract.",
+      "suggested_change": "CONTRACTOR'S MAXIMUM AGGREGATE LIABILITY TO COMPANY ARISING FOR ANY REASON RELATING TO CONTRACTOR'S PERFORMANCE OF THE SERVICES UNDER THIS AGREEMENT OR ANY STATEMENT OF WORK, INCLUDING CONTRACTOR'S OBLIGATIONS PURSUANT TO PARAGRAPH 9 HEREOF, SHALL BE LIMITED TO THE AMOUNT OF FEES PAID TO CONTRACTOR FOR THE PERFORMANCE OF SUCH SERVICES."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "client_email",
+   "tokens": 1598,
+   "prompt_tokens": 772,
+   "output_tokens": 826,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 8.89,
+   "content": {
+    "subject": "Proposed changes to the agreement",
+    "body": "Hello,\n\nThank you for sending the agreement over — I've reviewed it and it looks good overall. Before signing, I'd like to raise two points and suggest small edits:\n\n- The relevant clause on work in progress says that if the engagement ends, ownership of everything already started passes to the client straight away, with no condition attached. As written, work in progress would be handed over even if invoices are still outstanding or disputed. I'd suggest linking the transfer to payment: the assignment would take effect once all fees and expenses incurred or earned for the work performed up to the effective date of termination have been paid in full.\n\n- The liability clause caps overall liability at the fees paid, but it carves out the obligations under Paragraph 9 (the matters relating to your own personnel, taxes and related expenses) from that cap, so anything arising there would be unlimited. I'd suggest removing that carve-out so that all liability arising from the services, including the Paragraph 9 obligations, sits under the same cap of fees paid for the services.\n\nNeither point changes the commercial terms we discussed — they just keep things balanced. Happy to jump on a call if that's easier, or I can send marked-up wording for both clauses.\n\nThanks very much,\n"
+   }
+  }
+ ],
+ "dropped": []
+}

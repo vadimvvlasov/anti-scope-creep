@@ -1,0 +1,87 @@
+{
+ "id": "cuad:AlliedEsportsEntertainmentInc_20190815_8-K_EX-10.19_11788293_EX-10.19_Content License Agreement",
+ "chars": 35504,
+ "findings": [
+  {
+   "category": "unfavorable_payment_terms",
+   "risk_level": "medium",
+   "quoted_text": "Zynga shall pay all amounts accruing under this Agreement for any reporting period to WPT by check or wire transfer to the account specified by WPT in writing, concurrently with Zynga's delivery of the applicable report under Section 3(d), provided that payments will only be paid if the amount owed to WPT for any reporting period is greater than five hundred dollars ($500.00).",
+   "start": 17447,
+   "end": 17826
+  }
+ ],
+ "email": true,
+ "seconds": 103.6,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 5861,
+   "prompt_tokens": 4408,
+   "output_tokens": 1453,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 17.25,
+   "content": {
+    "findings": []
+   }
+  },
+  {
+   "schema": "contract_findings",
+   "tokens": 10062,
+   "prompt_tokens": 4537,
+   "output_tokens": 5525,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 59.71,
+   "content": {
+    "findings": [
+     {
+      "category": "unfavorable_payment_terms",
+      "risk_level": "medium",
+      "quoted_text": "Zynga shall pay all amounts accruing under this Agreement for any reporting period to WPT by check or wire transfer to the account specified by WPT in writing, concurrently with Zynga's delivery of the applicable report under Section 3(d), provided that payments will only be paid if the amount owed to WPT for any reporting period is greater than five hundred dollars ($500.00).",
+      "explanation": "You are not paid on an invoice; money is released only after a calendar quarter closes and Zynga delivers its report (which it may take up to 30 days after quarter end), so revenue earned early in a quarter can arrive roughly four months later. In addition, if the amount owed for a period is $500 or less, no payment is made at all and the sum simply rolls into a later payment with no interest.",
+      "suggested_change": "The Contractor shall pay all amounts accruing under this Agreement to the Licensor by check or wire transfer to the account specified by the Licensor in writing, together with the report for that reporting period, in all cases within thirty (30) days after the end of that reporting period and regardless of the amount due."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "contract_findings",
+   "tokens": 5829,
+   "prompt_tokens": 4510,
+   "output_tokens": 1319,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 16.55,
+   "content": {
+    "findings": []
+   }
+  },
+  {
+   "schema": "contract_findings",
+   "tokens": 2445,
+   "prompt_tokens": 2295,
+   "output_tokens": 150,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 2.66,
+   "content": {
+    "findings": []
+   }
+  },
+  {
+   "schema": "client_email",
+   "tokens": 1318,
+   "prompt_tokens": 617,
+   "output_tokens": 701,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 7.32,
+   "content": {
+    "subject": "Proposed changes to the agreement",
+    "body": "Hello,\n\nThank you for sending the agreement over. I've read through it and everything looks fine except for one point I'd like to raise before signing.\n\n- The relevant clause ties payment to the delivery of the client's own report rather than to an invoice, so funds are only released after a reporting period closes and that report is provided (which may take up to 30 days after the period ends). In practice, work done at the beginning of a period could be paid roughly four months later. The same clause also provides that nothing is paid at all if the amount owed for a period is $500 or less, with the sum simply carrying over to a later payment with no interest. I would suggest rewording the relevant clause so that all amounts accruing under the agreement are paid by check or wire transfer to the account specified in writing, together with the report for that reporting period, in all cases within thirty (30) days after the end of that reporting period and regardless of the amount due.\n\nPlease let me know if that works for you — I'm happy to talk it through if that's easier.\n\nThanks again,\n"
+   }
+  }
+ ],
+ "dropped": []
+}

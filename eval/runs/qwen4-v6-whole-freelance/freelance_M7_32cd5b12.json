@@ -1,0 +1,65 @@
+{
+ "id": "freelance:M7",
+ "chars": 3042,
+ "findings": [
+  {
+   "category": "unfavorable_payment_terms",
+   "risk_level": "high",
+   "quoted_text": "Client shall pay each milestone amount within ninety (90) days after Client's final acceptance of the complete Software.",
+   "start": 921,
+   "end": 1041
+  },
+  {
+   "category": "ip_transfer_before_payment",
+   "risk_level": "high",
+   "quoted_text": "Upon delivery of each Milestone, Developer assigns to Client all right, title, and interest, including copyrights and patent rights, in and to the custom software code, database schemas, and visual assets developed under this Agreement.",
+   "start": 1928,
+   "end": 2164
+  }
+ ],
+ "email": true,
+ "seconds": 14.8,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 3789,
+   "prompt_tokens": 2843,
+   "output_tokens": 946,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 8.4,
+   "content": {
+    "findings": [
+     {
+      "category": "unfavorable_payment_terms",
+      "risk_level": "high",
+      "quoted_text": "Client shall pay each milestone amount within ninety (90) days after Client's final acceptance of the complete Software.",
+      "explanation": "Every milestone you earn — even work delivered in June — is not paid until 90 days after the very last milestone is accepted at the end of the project. That means you may finance months of work out of pocket, and payment depends on a final-acceptance event that only the Client controls, so a delayed or withheld acceptance defers all of your cash indefinitely.",
+      "suggested_change": "Client shall pay each milestone amount within thirty (30) days after delivery of that Milestone and the expiration of the Acceptance Period for that Milestone, provided the Client has not issued a written rejection identifying material non-conformities."
+     },
+     {
+      "category": "ip_transfer_before_payment",
+      "risk_level": "high",
+      "quoted_text": "Upon delivery of each Milestone, Developer assigns to Client all right, title, and interest, including copyrights and patent rights, in and to the custom software code, database schemas, and visual assets developed under this Agreement.",
+      "explanation": "Ownership of the code you write passes to the Client the moment you deliver each milestone, before any payment for it is made (and payment itself can be up to 90 days after final acceptance). If the Client stops paying or disputes acceptance, it still owns the work you delivered.",
+      "suggested_change": "Developer assigns to Client all right, title, and interest, including copyrights and patent rights, in and to the custom software code, database schemas, and visual assets developed under this Agreement for a given Milestone, effective only upon Client's receipt of payment in full for that Milestone; until such payment is received, Developer retains all rights in that work and grants Client a license for internal review purposes only."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "client_email",
+   "tokens": 1541,
+   "prompt_tokens": 736,
+   "output_tokens": 805,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 6.44,
+   "content": {
+    "subject": "Proposed changes to the agreement",
+    "body": "Hello,\n\nThank you for sending the agreement through — I've read it carefully and have two points I'd like to raise before signing.\n\n- Payment timing: the relevant clause ties payment for every milestone to a date 90 days after final acceptance of the complete Software, so work delivered early in the project would only be paid after the whole project is signed off, and payment would hinge on a final acceptance step that I can't control. I'd suggest instead that each milestone amount is payable within 30 days of delivery of that milestone and the end of the acceptance period for it, provided no written rejection identifying material non-conformities has been issued.\n\n- Transfer of ownership: the relevant clause passes all right, title and interest in the code, database schemas and visual assets on delivery of each milestone, which happens before payment for that milestone is received. I'd suggest that the assignment takes effect once payment for that milestone has been received in full; until then, I would retain rights in that work and grant a license for internal review purposes only.\n\nNeither change affects the scope, deadlines or fees of the project — it just keeps the delivery and payment steps in step with each other. I'm glad to go through either point on a call if that's easier.\n\nThanks again, and looking forward to getting started."
+   }
+  }
+ ],
+ "dropped": []
+}
