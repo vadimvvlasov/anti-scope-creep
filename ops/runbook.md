@@ -155,7 +155,9 @@ The agent (`.github/workflows/on-call.yml`) answers an alert with one of two thi
      if `main` has moved on, GitHub shows a conflict to resolve in the pull request.
   4. Promote to prod by hand when the fix is needed there; the agent never deploys.
 - **The run itself failed** (red `On-call agent` run): read the failed step. The step "Pick the commit to
-  investigate" fails by design when `ref` is not a commit that is already in `main`.
+  investigate" fails by design when `ref` is not a commit that is already in `main`. In the `publish` job, "Open a
+  pull request or an issue" fails by design when the patch touches a path outside the allowed ones or does not
+  match the files `verify` checked: nothing is pushed; read the `oncall-result` artifact of the run.
 - The agent may be wrong. It is not deterministic: the same alert can end as a fix, as an issue, or without
   a verdict.
 
