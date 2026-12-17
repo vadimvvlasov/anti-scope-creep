@@ -1,3 +1,4 @@
+import { Link } from "@tanstack/react-router";
 import { Check, MessageSquareText, ScanSearch, Upload } from "lucide-react";
 
 import { MethodologyLink } from "@/components/methodology-dialog";
@@ -10,12 +11,7 @@ import {
   STEPS,
   STEPS_HEADING,
 } from "@/lib/landing-copy";
-import {
-  AI_DATA_POLICY_URL,
-  ANALYZER,
-  METHODOLOGY_TITLE,
-  uploadPrivacyPoints,
-} from "@/lib/methodology";
+import { ANALYZER, METHODOLOGY_TITLE, uploadPrivacyPoints } from "@/lib/methodology";
 import { RISK_CATEGORY_LABELS, type RiskCategory } from "@/services/types";
 
 import { BENEFIT_VISUALS } from "./benefit-visuals";
@@ -161,14 +157,9 @@ export function Privacy() {
               />
               <div className="mt-8 flex flex-col items-start gap-3 text-sm">
                 <MethodologyLink className={INVERSE_LINK}>{METHODOLOGY_TITLE}</MethodologyLink>
-                <a
-                  href={AI_DATA_POLICY_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={INVERSE_LINK}
-                >
+                <Link to="/privacy" className={INVERSE_LINK}>
                   AI data policy
-                </a>
+                </Link>
               </div>
             </div>
             <ul className="divide-y divide-surface-inverse-border" data-testid="landing-privacy">

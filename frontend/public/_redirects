@@ -9,3 +9,4 @@
 /new-analysis /_shell 200
 /contracts/* /_shell 200
 /sample/* /_shell 200
+/privacy /_shell 200

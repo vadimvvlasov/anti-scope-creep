@@ -20,4 +20,5 @@ RUN npm run build
 FROM nginxinc/nginx-unprivileged:1.29-alpine
 
 COPY nginx.conf /etc/nginx/conf.d/default.conf
+COPY --from=build /app/.output/security-headers.conf /etc/nginx/security-headers.conf
 COPY --from=build /app/.output/public /usr/share/nginx/html

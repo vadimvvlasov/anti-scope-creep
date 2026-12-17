@@ -1,3 +1,5 @@
+import { Link } from "@tanstack/react-router";
+
 import { MethodologyLink } from "@/components/methodology-dialog";
 import { ServiceNotice } from "@/components/service-notice";
 import { Badge } from "@/components/ui/badge";
@@ -14,7 +16,7 @@ import {
   TRY_SAMPLE_NOTE,
 } from "@/lib/landing-copy";
 import { LOGIN_TAGLINE, LOGIN_VALUE_LINE } from "@/lib/login-copy";
-import { AI_DATA_POLICY_URL, METHODOLOGY_TITLE } from "@/lib/methodology";
+import { METHODOLOGY_TITLE } from "@/lib/methodology";
 import { APP_VERSION } from "@/lib/version";
 import { LEGAL_DISCLAIMER } from "@/services/types";
 
@@ -170,14 +172,9 @@ function LandingFooter() {
             <SampleLink className={LINK_CLASS}>{SEE_SAMPLE_LINK}</SampleLink>
             <LoginLink className={LINK_CLASS}>{LOG_IN}</LoginLink>
             <MethodologyLink className={LINK_CLASS}>{METHODOLOGY_TITLE}</MethodologyLink>
-            <a
-              href={AI_DATA_POLICY_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={LINK_CLASS}
-            >
+            <Link to="/privacy" className={LINK_CLASS}>
               AI data policy
-            </a>
+            </Link>
           </nav>
         </div>
         <div className="mt-10 flex flex-col gap-4 border-t pt-6 md:flex-row md:items-start md:justify-between">

@@ -1,5 +1,6 @@
-import { Github, Linkedin } from "lucide-react";
-import type { ReactNode } from "react";
+import { Linkedin } from "lucide-react";
+import { Link } from "@tanstack/react-router";
+import { useState, type ReactNode } from "react";
 
 import {
   Dialog,
@@ -19,7 +20,6 @@ import {
 import { Button } from "@/components/ui/button";
 import { useIsMobile } from "@/hooks/use-mobile";
 import {
-  AI_DATA_POLICY_URL,
   ANALYSIS_PARAGRAPHS,
   AUTHOR_BIO,
   AUTHOR_LINKS,
@@ -34,7 +34,7 @@ import { cn } from "@/lib/utils";
 
 const DESCRIPTION =
   "Who built Anti-Scope Creep, how the analysis works, and what happens to your data.";
-const LINK_ICONS = { GitHub: Github, LinkedIn: Linkedin } as const;
+const LINK_ICONS = { LinkedIn: Linkedin } as const;
 
 /** Icon links to the author's profiles; they open in a new tab. */
 export function AuthorLinks({ className }: { className?: string }) {
@@ -68,7 +68,7 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
   );
 }
 
-function MethodologyBody() {
+function MethodologyBody({ onNavigate }: { onNavigate?: () => void }) {
   return (
     <div className="space-y-6">
       <Section title="About the author">
@@ -93,14 +93,13 @@ function MethodologyBody() {
         </ul>
         {LLM_ANALYZER_ACTIVE && (
           <p>
-            <a
-              href={AI_DATA_POLICY_URL}
-              target="_blank"
-              rel="noopener noreferrer"
+            <Link
+              to="/privacy"
+              onClick={onNavigate}
               className="underline underline-offset-2 hover:text-foreground"
             >
               AI data policy
-            </a>
+            </Link>
           </p>
         )}
       </Section>
@@ -120,6 +119,8 @@ export function MethodologyLink({
   className?: string;
 }) {
   const isMobile = useIsMobile();
+  const [open, setOpen] = useState(false);
+  const close = () => setOpen(false);
   const trigger = (
     <button type="button" className={className}>
       {children}
@@ -128,13 +129,13 @@ export function MethodologyLink({
 
   if (isMobile) {
     return (
-      <Drawer>
+      <Drawer open={open} onOpenChange={setOpen}>
         <DrawerTrigger asChild>{trigger}</DrawerTrigger>
         <DrawerContent className="max-h-[90vh]">
           <div className="overflow-y-auto px-4 pb-4">
             <DrawerTitle className="py-4 font-display text-lg">{METHODOLOGY_TITLE}</DrawerTitle>
             <DrawerDescription className="sr-only">{DESCRIPTION}</DrawerDescription>
-            <MethodologyBody />
+            <MethodologyBody onNavigate={close} />
             <DrawerClose asChild>
               <Button variant="outline" className="mt-6 w-full">
                 Close
@@ -147,12 +148,12 @@ export function MethodologyLink({
   }
 
   return (
-    <Dialog>
+    <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>{trigger}</DialogTrigger>
       <DialogContent className="max-h-[85vh] max-w-2xl overflow-y-auto">
         <DialogTitle className="font-display">{METHODOLOGY_TITLE}</DialogTitle>
         <DialogDescription className="sr-only">{DESCRIPTION}</DialogDescription>
-        <MethodologyBody />
+        <MethodologyBody onNavigate={close} />
       </DialogContent>
     </Dialog>
   );

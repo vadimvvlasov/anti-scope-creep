@@ -1,4 +1,4 @@
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useRef, useState, type FormEvent } from "react";
 import { Upload, FileText } from "lucide-react";
 
@@ -14,7 +14,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useRequireAuth } from "@/hooks/useAuth";
 import { LIMITS_TEXT } from "@/lib/analysis-copy";
-import { AI_DATA_POLICY_URL, LLM_ANALYZER_ACTIVE, UPLOAD_PRIVACY_POINTS } from "@/lib/methodology";
+import { LLM_ANALYZER_ACTIVE, UPLOAD_PRIVACY_POINTS } from "@/lib/methodology";
 import { analytics } from "@/services/analytics";
 import { api, isApiError, MAX_FILE_BYTES, MAX_TEXT_LENGTH, MAX_TITLE_LENGTH } from "@/services/api";
 import type { ContractGoal } from "@/services/types";
@@ -225,14 +225,12 @@ function NewAnalysisPage() {
             ))}
           </ul>
           {LLM_ANALYZER_ACTIVE && (
-            <a
-              href={AI_DATA_POLICY_URL}
-              target="_blank"
-              rel="noopener noreferrer"
+            <Link
+              to="/privacy"
               className="mt-1 inline-block underline underline-offset-2 hover:text-foreground"
             >
               AI data policy
-            </a>
+            </Link>
           )}
         </div>
 
