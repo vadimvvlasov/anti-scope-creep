@@ -8,8 +8,10 @@ import httpx
 
 import server
 
+CONTRACT_ID = "3f2b8c1e-0a4d-4e6f-9b7a-1c2d3e4f5a6b"
+UNKNOWN_ID = "00000000-0000-4000-8000-000000000000"
 CONTRACT = {
-    "id": "c1", "title": "Acme MSA", "status": "analyzed", "overall_risk_level": "high",
+    "id": CONTRACT_ID, "title": "Acme MSA", "status": "analyzed", "overall_risk_level": "high",
     "analyzed_at": "2026-10-15T10:00:00Z", "filename": "acme.pdf", "source_text": "FULL CONTRACT TEXT",
     "risk_summary": {"high": 1, "medium": 0, "low": 0},
     "findings": [{
@@ -38,7 +40,7 @@ class FakeBackend:
             return httpx.Response(401, json={"error": {"code": "unauthorized"}})
         if path == "/contracts":
             return httpx.Response(200, json={"items": [CONTRACT], "page": 1, "total_pages": 1})
-        if path == "/contracts/c1":
+        if path == f"/contracts/{CONTRACT_ID}":
             return httpx.Response(200, json=CONTRACT)
         return httpx.Response(404, json={"error": {"code": "contract_not_found"}})
 
@@ -49,7 +51,7 @@ def client(backend: FakeBackend) -> server.ApiClient:
 
 class ToolsTest(unittest.TestCase):
     def test_findings_leave_out_the_contract_text_and_the_email(self):
-        result = server.get_findings(client(FakeBackend()), "c1")
+        result = server.get_findings(client(FakeBackend()), CONTRACT_ID)
         self.assertEqual(result["findings"][0]["quoted_text"], "All rights vest in Client.")
         dumped = json.dumps(result)
         self.assertNotIn("FULL CONTRACT TEXT", dumped)
@@ -75,7 +77,14 @@ class ToolsTest(unittest.TestCase):
 
     def test_unknown_contract_raises(self):
         with self.assertRaises(httpx.HTTPStatusError):
-            server.get_findings(client(FakeBackend()), "nope")
+            server.get_findings(client(FakeBackend()), UNKNOWN_ID)
+
+    def test_contract_id_must_be_a_uuid(self):
+        backend = FakeBackend()
+        for bad in ("nope", "../auth/me", "x?page=2", f"{CONTRACT_ID}/email", ""):
+            with self.subTest(contract_id=bad), self.assertRaisesRegex(ValueError, "UUID"):
+                server.get_findings(client(backend), bad)
+        self.assertEqual(backend.logins, 0)
 
     def test_missing_credentials_are_reported(self):
         api = server.ApiClient("http://localhost:8000", "", "", transport=httpx.MockTransport(FakeBackend()))
