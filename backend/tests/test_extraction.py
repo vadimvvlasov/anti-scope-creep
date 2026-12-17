@@ -7,6 +7,7 @@ from app.extraction import (
     UploadedFile,
     build_contract_input,
     check_text,
+    normalize_text,
 )
 from app.models import FileType
 from tests.samples import ENGLISH_CONTRACT
@@ -162,3 +163,7 @@ def test_non_english_text_is_rejected():
 @pytest.mark.parametrize("text", ["Net 30.", "12345 67890 !!! ???", "lorem"])
 def test_short_or_ambiguous_text_is_undetermined(text):
     assert error_code(text=text, title="t") == ErrorCode.LANGUAGE_UNDETERMINED
+
+
+def test_normalize_text_drops_c0_control_characters_but_keeps_newline_and_tab():
+    assert normalize_text("a\x01b\x0bc\x00d\te\nf\x1f") == "abcd\te\nf"
