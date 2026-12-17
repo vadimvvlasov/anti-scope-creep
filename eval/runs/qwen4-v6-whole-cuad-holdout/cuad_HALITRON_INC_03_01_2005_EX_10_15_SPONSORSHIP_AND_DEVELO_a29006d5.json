@@ -1,0 +1,65 @@
+{
+ "id": "cuad:HALITRON,INC_03_01_2005-EX-10.15-SPONSORSHIP AND DEVELOPMENT AGREEMENT",
+ "chars": 30102,
+ "findings": [
+  {
+   "category": "ip_transfer_before_payment",
+   "risk_level": "high",
+   "quoted_text": "All right, title and interest in and to the Results and Proceeds and to the Advertising Materials (as defined below) shall be and remain the absolute property of TDA forever (but which may only be used during the Term and, subject to the limitations and conditions set forth in this Agreement, thereafter).",
+   "start": 16228,
+   "end": 16534
+  },
+  {
+   "category": "unfavorable_payment_terms",
+   "risk_level": "medium",
+   "quoted_text": "Payments shall be made 15 days from the end of each quarter.",
+   "start": 28847,
+   "end": 28907
+  }
+ ],
+ "email": true,
+ "seconds": 111.4,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 17767,
+   "prompt_tokens": 8031,
+   "output_tokens": 9736,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 106.42,
+   "content": {
+    "findings": [
+     {
+      "category": "ip_transfer_before_payment",
+      "risk_level": "high",
+      "quoted_text": "All right, title and interest in and to the Results and Proceeds and to the Advertising Materials (as defined below) shall be and remain the absolute property of TDA forever (but which may only be used during the Term and, subject to the limitations and conditions set forth in this Agreement, thereafter).",
+      "explanation": "Everything that comes out of your cooperation and publicity work becomes the company's property outright the moment it exists, with no link to your being paid. Since you are only paid quarterly in arrears and by royalty, you can lose ownership of your work before you have received what you are owed.",
+      "suggested_change": "All right, title and interest in and to the Results and Proceeds and to the Advertising Materials (as defined below) shall vest in the Client only upon the Client's payment in full of all amounts due to the Contractor in respect of those Results and Proceeds and Advertising Materials, and until such payment the Contractor shall retain all right, title and interest in and to them."
+     },
+     {
+      "category": "unfavorable_payment_terms",
+      "risk_level": "medium",
+      "quoted_text": "Payments shall be made 15 days from the end of each quarter.",
+      "explanation": "You are paid only once a quarter, 15 days after the quarter closes, so compensation for work performed early in a quarter arrives roughly three months later, and nothing is due when you actually perform.",
+      "suggested_change": "All amounts due under this Agreement shall be determined for each calendar month and paid within thirty (30) days after the end of that month."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "client_email",
+   "tokens": 1130,
+   "prompt_tokens": 688,
+   "output_tokens": 442,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 4.99,
+   "content": {
+    "subject": "Proposed changes to the agreement",
+    "body": "Thank you for sending the agreement over. I have read it carefully and I am happy to move forward; I would just like to raise two points and suggest some wording changes before signing.\n\n- The relevant clause transfers all right, title and interest in the Results, Proceeds and Advertising Materials to the client immediately and outright. As drafted, that happens the moment the work exists, with no connection to whether I have actually been paid. Because compensation under the agreement is paid in arrears, this could mean I have handed over ownership before receiving what is owed. I would suggest that ownership instead vests in the client upon payment in full of all amounts due to me in respect of those items, with all right, title and interest remaining with me until such payment is made.\n\n- The relevant clause provides for payment 15 days after the end of each quarter. This means work carried out at the start of a quarter would not be compensated for roughly three months, and nothing becomes due when the work is actually performed. I would suggest that all amounts due under the agreement be calculated for each calendar month and paid within thirty (30) days after the end of that month instead.\n\nNeither point is meant to slow things down; I just want the payment and ownership terms to line up. I am glad to discuss either change by call if that is easier.\n\nThanks very much, and I look forward to getting started."
+   }
+  }
+ ],
+ "dropped": []
+}

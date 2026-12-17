@@ -1,0 +1,65 @@
+{
+ "id": "cuad:EuromediaHoldingsCorp_20070215_10SB12G_EX-10.B(01)_525118_EX-10.B(01)_Content License Agreement",
+ "chars": 30050,
+ "findings": [
+  {
+   "category": "one_sided_termination",
+   "risk_level": "medium",
+   "quoted_text": "Notwithstanding any other provision of this Agreement, Rogers may terminate this Agreement, at any time, upon sixty (60) days' prior written notice to Licensor.",
+   "start": 16706,
+   "end": 16866
+  },
+  {
+   "category": "scope_creep",
+   "risk_level": "low",
+   "quoted_text": "In carrying out its obligations hereunder, Licensor agrees to comply with Rogers' technical standards for materials, as specified by Rogers from time to time.",
+   "start": 9512,
+   "end": 9670
+  }
+ ],
+ "email": true,
+ "seconds": 57.9,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 14066,
+   "prompt_tokens": 8448,
+   "output_tokens": 5618,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 50.47,
+   "content": {
+    "findings": [
+     {
+      "category": "one_sided_termination",
+      "risk_level": "medium",
+      "quoted_text": "Notwithstanding any other provision of this Agreement, Rogers may terminate this Agreement, at any time, upon sixty (60) days' prior written notice to Licensor.",
+      "explanation": "Only Rogers can walk away from this deal at any time with 60 days' notice; you have no matching right to exit. If Rogers ends the agreement early you are paid only for any programs it keeps showing during the 60-day wind-down, and you get nothing back for the encoding you paid for, the ten free Promotional Programs, or the marketing allowance and production-fund amounts already deducted and paid over.",
+      "suggested_change": "Either party may terminate this Agreement at any time upon sixty (60) days' prior written notice to the other party, and if the Client terminates without cause, the Client shall pay the Licensor all License Fees accrued to the effective date of termination together with any costs reasonably incurred by the Licensor in respect of Licensed Programs already encoded or delivered under this Agreement."
+     },
+     {
+      "category": "scope_creep",
+      "risk_level": "low",
+      "quoted_text": "In carrying out its obligations hereunder, Licensor agrees to comply with Rogers' technical standards for materials, as specified by Rogers from time to time.",
+      "explanation": "Rogers can change the technical standards at any point during a multi-year term and you must meet whatever new standard is set, at your own expense, with no way to ask for payment if the change means re-encoding or redoing deliverables.",
+      "suggested_change": "In carrying out its obligations hereunder, Licensor agrees to comply with the technical standards for materials specified by Rogers in writing as of the Effective Date, and if Rogers requests a change to those standards afterwards, the change shall apply only once the parties have agreed in writing to any additional cost or delay caused by that change."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "client_email",
+   "tokens": 1377,
+   "prompt_tokens": 574,
+   "output_tokens": 803,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 7.39,
+   "content": {
+    "subject": "Proposed changes to the agreement",
+    "body": "Hello,\n\nThank you for sending the agreement across. I've read through it and have one suggestion before I sign.\n\n- The relevant clause gives only one party the right to end the agreement at any time on sixty days' written notice, with no equivalent right for the other side. If the agreement is terminated early, I would be paid only for programs that continue to be shown during the notice period, and there would be no way to recover the encoding costs already covered, the ten free promotional programs, or the marketing allowance and production fund amounts already deducted and paid over. I'd suggest making the right to terminate mutual, so that either party may end the agreement on sixty days' prior written notice to the other, and adding that if the client terminates without cause, the client will pay all licence fees accrued up to the effective date of termination together with any reasonable costs incurred for programs already encoded or delivered under the agreement.\n\nThat's the only point I'd like to raise, and I'm happy to discuss it by phone or email if that's easier. Thanks again for the opportunity.\n\nBest regards,"
+   }
+  }
+ ],
+ "dropped": []
+}

@@ -1,0 +1,51 @@
+{
+ "id": "cuad:ADUROBIOTECH,INC_06_02_2020-EX-10.7-CONSULTING AGREEMENT(1)",
+ "chars": 12020,
+ "findings": [
+  {
+   "category": "ip_transfer_before_payment",
+   "risk_level": "high",
+   "quoted_text": "Aduro shall be the sole and exclusive owner of, and Consultant hereby assigns to Aduro, any and all writings, documents, work product, inventions, developments, improvements, discoveries, know-how, processes, chemical entities, compounds, plans, memoranda, tests, research, designs, specifications, models and data that Consultant makes, conceives, discovers or develops, either solely or jointly with any other person in performance of the Services (collectively, \"Work Product\").",
+   "start": 5984,
+   "end": 6465
+  }
+ ],
+ "email": true,
+ "seconds": 26.1,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 6194,
+   "prompt_tokens": 4433,
+   "output_tokens": 1761,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 19.82,
+   "content": {
+    "findings": [
+     {
+      "category": "ip_transfer_before_payment",
+      "risk_level": "high",
+      "quoted_text": "Aduro shall be the sole and exclusive owner of, and Consultant hereby assigns to Aduro, any and all writings, documents, work product, inventions, developments, improvements, discoveries, know-how, processes, chemical entities, compounds, plans, memoranda, tests, research, designs, specifications, models and data that Consultant makes, conceives, discovers or develops, either solely or jointly with any other person in performance of the Services (collectively, \"Work Product\").",
+      "explanation": "Aduro owns everything you create the moment you create it, and the assignment is immediate with no link to payment. If Aduro later refuses or delays payment, you have already handed over ownership and are left with only a claim for money.",
+      "suggested_change": "Aduro shall be the sole and exclusive owner of any and all writings, documents, work product, inventions, developments, improvements, discoveries, know-how, processes, chemical entities, compounds, plans, memoranda, tests, research, designs, specifications, models and data that Consultant makes, conceives, discovers or develops, either solely or jointly with any other person in performance of the Services (collectively, \"Work Product\"), provided that ownership of each item of Work Product shall vest in Aduro only upon Aduro's payment in full of all undisputed amounts invoiced for the Services giving rise to that item, and provided further that Consultant retains all right, title and interest in her pre-existing tools, materials, methods and know-how."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "client_email",
+   "tokens": 1259,
+   "prompt_tokens": 683,
+   "output_tokens": 576,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 6.3,
+   "content": {
+    "subject": "Proposed changes to the agreement",
+    "body": "Hi,\n\nThank you for sending the agreement across — I've read through it and I'm keen to get started. Before signing, there is one point on the relevant clause I'd like to raise:\n\n- The ownership clause passes everything I create to the client immediately as it is created, with no link to payment. In practice, if an invoice were ever delayed or disputed, ownership of the work would already have transferred and I would be left with only a claim for the money owed. I'd suggest keeping the ownership terms as drafted, but adding that ownership of each item of work product vests only once all undisputed amounts invoiced for the services that produced it have been paid in full, and confirming that I retain all right, title and interest in my pre-existing tools, materials, methods and know-how.\n\nI don't think this changes the substance of what we agreed, and I'm happy to talk it through if a call is easier. Thanks for considering it.\n\nBest regards,"
+   }
+  }
+ ],
+ "dropped": []
+}

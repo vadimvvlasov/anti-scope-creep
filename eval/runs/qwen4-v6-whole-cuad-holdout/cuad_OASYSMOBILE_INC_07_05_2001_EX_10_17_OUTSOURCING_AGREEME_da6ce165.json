@@ -1,0 +1,65 @@
+{
+ "id": "cuad:OASYSMOBILE,INC_07_05_2001-EX-10.17-OUTSOURCING AGREEMENT",
+ "chars": 58860,
+ "findings": [
+  {
+   "category": "unlimited_revisions",
+   "risk_level": "high",
+   "quoted_text": "When it believes that it has made the necessary corrections, E.piphany will again deliver the Deliverable to HSNS and the acceptance/ rejection/correction process shall be reapplied until the Deliverable substantially complies with the requirements of the Statement of Work.",
+   "start": 17699,
+   "end": 17973
+  },
+  {
+   "category": "unfavorable_payment_terms",
+   "risk_level": "high",
+   "quoted_text": "$ 115,250.00      Net ninety (90) days from the Effective Date                                     of this Agreement.",
+   "start": 43686,
+   "end": 43803
+  }
+ ],
+ "email": true,
+ "seconds": 64.3,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 19500,
+   "prompt_tokens": 14590,
+   "output_tokens": 4910,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 56.38,
+   "content": {
+    "findings": [
+     {
+      "category": "unlimited_revisions",
+      "risk_level": "high",
+      "quoted_text": "When it believes that it has made the necessary corrections, E.piphany will again deliver the Deliverable to HSNS and the acceptance/ rejection/correction process shall be reapplied until the Deliverable substantially complies with the requirements of the Statement of Work.",
+      "explanation": "You may have to redo and redeliver a Deliverable an unlimited number of times, because the accept/reject/correction cycle repeats with no cap on rounds and no extra payment for the extra work. One client rejection can turn into endless unpaid rework.",
+      "suggested_change": "When the Contractor believes that it has made the necessary corrections, the Contractor will again deliver the Deliverable to the Client and the acceptance/rejection/correction process shall be reapplied for no more than a total of three (3) correction rounds; any further revisions requested by the Client shall be performed under a written change order at the rates set forth in the applicable Order Form."
+     },
+     {
+      "category": "unfavorable_payment_terms",
+      "risk_level": "high",
+      "quoted_text": "$ 115,250.00      Net ninety (90) days from the Effective Date                                     of this Agreement.",
+      "explanation": "Half of the development license fee is not due until ninety days after the Effective Date, so you finance a large part of the deal for three months before being paid. This is well beyond the 30-day payment window.",
+      "suggested_change": "$115,250.00 shall be paid net thirty (30) days from the Effective Date of this Agreement."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "client_email",
+   "tokens": 1435,
+   "prompt_tokens": 691,
+   "output_tokens": 744,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 7.84,
+   "content": {
+    "subject": "Proposed changes to the agreement",
+    "body": "Hi,\n\nThanks for sending the agreement over — I've had a read through it and I'm happy with most of it. There are two points I'd like to raise before signing.\n\n- Correction rounds: The relevant clause allows the accept/reject/correction cycle to repeat as many times as needed, with no limit on the number of rounds and no additional payment for the extra work. In practice, a single rejection could turn into open-ended rework at no extra cost. I'd suggest limiting the process to a total of three correction rounds, with any further revisions requested by the Client carried out under a written change order at the rates set out in the applicable Order Form.\n\n- Payment timing: Under the relevant clause, half of the development license fee ($115,250.00) is payable ninety days after the Effective Date, which means a significant part of the fee stays outstanding for three months. I'd propose changing this so that the $115,250.00 is payable net thirty (30) days from the Effective Date.\n\nNeither point changes the scope or value of the work — they simply make the terms workable on my side. I'm happy to jump on a quick call if that's easier.\n\nThanks for understanding, and I look forward to getting started."
+   }
+  }
+ ],
+ "dropped": []
+}

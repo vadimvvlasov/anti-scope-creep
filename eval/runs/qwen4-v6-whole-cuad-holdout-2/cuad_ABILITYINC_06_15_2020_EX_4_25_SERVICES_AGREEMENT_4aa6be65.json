@@ -1,0 +1,79 @@
+{
+ "id": "cuad:ABILITYINC_06_15_2020-EX-4.25-SERVICES AGREEMENT",
+ "chars": 26346,
+ "findings": [
+  {
+   "category": "ip_transfer_before_payment",
+   "risk_level": "high",
+   "quoted_text": "Recipient shall own, and Provider hereby irrevocably assigns to the Recipient, all rights, title, and interest in any invention, technique, process, device, discovery, improvement, or know-how, whether patentable or not and all other proprietary rights, industrial rights and any other similar rights, in each case on a worldwide basis, and all copies and tangible embodiments thereof, or any part thereof, in whatever form or medium hereafter made or conceived solely or jointly by Provider while working for or on behalf of the Recipient, which relate to, is suggested by, or results from the Services.",
+   "start": 5161,
+   "end": 5765
+  },
+  {
+   "category": "ip_transfer_before_payment",
+   "risk_level": "high",
+   "quoted_text": "All writings or works of authorship, including, without limitation, program codes or documentation, produced or authored by Provider in the course of performing services for the Recipient, together with any associated copyrights, are works made for hire and the exclusive property of the Recipient.",
+   "start": 6181,
+   "end": 6479
+  },
+  {
+   "category": "scope_creep",
+   "risk_level": "low",
+   "quoted_text": "Notwithstanding the contents of the Exhibit, Provider agrees to respond in good faith to any reasonable request by Recipient for access to any additional services and resources that are necessary for the operation of the Recipient and which are not currently contemplated in the Exhibit, at a price to be agreed upon after good faith negotiations between the Parties.",
+   "start": 1413,
+   "end": 1780
+  }
+ ],
+ "email": true,
+ "seconds": 65.2,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 12670,
+   "prompt_tokens": 7383,
+   "output_tokens": 5287,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 55.93,
+   "content": {
+    "findings": [
+     {
+      "category": "ip_transfer_before_payment",
+      "risk_level": "high",
+      "quoted_text": "Recipient shall own, and Provider hereby irrevocably assigns to the Recipient, all rights, title, and interest in any invention, technique, process, device, discovery, improvement, or know-how, whether patentable or not and all other proprietary rights, industrial rights and any other similar rights, in each case on a worldwide basis, and all copies and tangible embodiments thereof, or any part thereof, in whatever form or medium hereafter made or conceived solely or jointly by Provider while working for or on behalf of the Recipient, which relate to, is suggested by, or results from the Services.",
+      "explanation": "Ownership of everything you create or think of while working for the Recipient passes to them the moment it is made, with no requirement that you be paid first. You lose your rights even if invoices go unpaid.",
+      "suggested_change": "All right, title and interest in inventions, techniques, processes, devices, discoveries, improvements or know-how made or conceived solely by the Contractor in the course of performing the Services, excluding the Contractor's pre-existing materials, tools and know-how, are hereby assigned to the Client, and such assignment takes effect only upon the Client's payment in full of all amounts due under this Agreement in respect of the Services to which the work relates."
+     },
+     {
+      "category": "ip_transfer_before_payment",
+      "risk_level": "high",
+      "quoted_text": "All writings or works of authorship, including, without limitation, program codes or documentation, produced or authored by Provider in the course of performing services for the Recipient, together with any associated copyrights, are works made for hire and the exclusive property of the Recipient.",
+      "explanation": "Your code and documentation become the Recipient's property immediately as they are created, regardless of whether you have been paid. Your leverage to collect unpaid invoices is removed.",
+      "suggested_change": "All writings or works of authorship, including program codes or documentation, produced or authored by the Contractor in the course of performing the Services, together with any associated copyrights, shall be the property of the Client, and any assignment of such works to the Client shall take effect only upon the Client's payment in full of all amounts due under this Agreement in respect of those works."
+     },
+     {
+      "category": "scope_creep",
+      "risk_level": "low",
+      "quoted_text": "Notwithstanding the contents of the Exhibit, Provider agrees to respond in good faith to any reasonable request by Recipient for access to any additional services and resources that are necessary for the operation of the Recipient and which are not currently contemplated in the Exhibit, at a price to be agreed upon after good faith negotiations between the Parties.",
+      "explanation": "You must engage with open-ended requests for work outside the defined Exhibit, and the only safeguard is a price that has to be agreed later. If negotiations stall you could be pressured to take on extra work without a firm rate.",
+      "suggested_change": "The Client may request additional services or resources not described in the Exhibit, and the Contractor shall have no obligation to perform any such additional services or resources unless and until the Parties have signed a written change order describing the additional services and the fees payable for them."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "client_email",
+   "tokens": 1674,
+   "prompt_tokens": 821,
+   "output_tokens": 853,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 9.22,
+   "content": {
+    "subject": "Proposed changes to the agreement",
+    "body": "Hello,\n\nThank you for sending the agreement over. It looks good overall, and I would just like to raise two points on the relevant clauses before signing.\n\n- The first relevant clause assigns ownership of any invention, technique, process, device, discovery, improvement or know-how to the client from the moment it is created. As drafted, this covers anything produced or even conceived during the engagement, and the transfer is not linked to payment, so rights would pass over even if an invoice went unpaid. I would suggest narrowing it to work made or conceived by the contractor in the course of performing the services, expressly excluding the contractor's pre-existing materials, tools and know-how, and providing that the assignment takes effect once the client has paid in full all amounts due under the agreement for the related services.\n\n- The second relevant clause treats all writings or works of authorship, including program code and documentation, together with the associated copyrights, as the exclusive property of the client. In practice this also transfers ownership as the work is created, regardless of payment. I would suggest keeping the client as the owner of those works, but with any assignment taking effect only once all amounts due under the agreement in respect of those works have been paid in full.\n\nBoth edits are mainly about aligning the transfer of rights with payment, and I am happy to discuss them or send a redline if that is easier.\n\nThanks again, and I look forward to hearing from you."
+   }
+  }
+ ],
+ "dropped": []
+}

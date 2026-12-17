@@ -1,0 +1,65 @@
+{
+ "id": "cuad:LegacyEducationAllianceInc_20200330_10-K_EX-10.18_12090678_EX-10.18_Development Agreement",
+ "chars": 46255,
+ "findings": [
+  {
+   "category": "ip_transfer_before_payment",
+   "risk_level": "high",
+   "quoted_text": "LEA and T&B shall jointly own all jointly-created work product including, but not limited to, ideas, any and all concepts, designs, Customer Data (including client lists) generated through the conduct of the Business, programs, software, reports, or other intellectual property and tangible work product, produced for the Business , regardless of whether such were incorporated into or used by the Business (collectively \"Work Product\"), shall be and remain the joint property of LEA and T&B when produced",
+   "start": 13214,
+   "end": 13719
+  },
+  {
+   "category": "scope_creep",
+   "risk_level": "low",
+   "quoted_text": "T&B shall assist LEA in developing the Business as reasonably requested by LEA from time to time, including, but not limited to, assisting in the development of sales presentations and course materials and consultation with LEA's sales and marketing organization to ensure that they reflect T&B Personality's investing philosophy.",
+   "start": 14903,
+   "end": 15233
+  }
+ ],
+ "email": true,
+ "seconds": 131.9,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 24283,
+   "prompt_tokens": 12406,
+   "output_tokens": 11877,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 125.09,
+   "content": {
+    "findings": [
+     {
+      "category": "ip_transfer_before_payment",
+      "risk_level": "high",
+      "quoted_text": "LEA and T&B shall jointly own all jointly-created work product including, but not limited to, ideas, any and all concepts, designs, Customer Data (including client lists) generated through the conduct of the Business, programs, software, reports, or other intellectual property and tangible work product, produced for the Business , regardless of whether such were incorporated into or used by the Business (collectively \"Work Product\"), shall be and remain the joint property of LEA and T&B when produced",
+      "explanation": "Anything created for the seminar business — course materials, programs, software, reports and customer lists — becomes LEA's property the moment it is produced, with no link to whether you have actually received royalties on it, and this clause survives even if the agreement ends. So you hand over ownership of your materials up front and can end up sharing them with LEA even if LEA stops paying.",
+      "suggested_change": "All work product created for the Business shall remain the property of the party that creates it, and no jointly-created work product shall become the joint property of the Client and the Contractor unless and until the Client has paid in full all amounts then due and payable under this Agreement."
+     },
+     {
+      "category": "scope_creep",
+      "risk_level": "low",
+      "quoted_text": "T&B shall assist LEA in developing the Business as reasonably requested by LEA from time to time, including, but not limited to, assisting in the development of sales presentations and course materials and consultation with LEA's sales and marketing organization to ensure that they reflect T&B Personality's investing philosophy.",
+      "explanation": "LEA can keep asking you for development help \"from time to time,\" including new presentations and course materials, and the wording is open-ended (\"including, but not limited to\"). There is no change-order or extra-fee process in this agreement, so LEA can request more work than the schedules describe without paying anything additional for it.",
+      "suggested_change": "The Contractor shall assist the Client in developing the Business as reasonably requested by the Client, and any additional services requested by the Client beyond the scope described in this Agreement and its Schedules shall be performed only under a written change order signed by both parties that describes the additional work and the additional fees payable for that work."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "client_email",
+   "tokens": 1250,
+   "prompt_tokens": 614,
+   "output_tokens": 636,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 6.8,
+   "content": {
+    "subject": "Proposed changes to the agreement",
+    "body": "Hi,\n\nThank you for sending the agreement over — it looks good overall, and I appreciate you moving things along. Before signing, there is one point I'd like to raise.\n\n- The relevant clause on ownership provides that everything created for the business — course materials, programs, software, reports and customer lists — becomes the joint property of both parties as soon as it is produced, whether or not any payment has been received, and that this continues even if the agreement comes to an end. In practice, that means transferring ownership of my materials up front and potentially sharing them even if payments stop. I would suggest that all work product created for the business remain the property of the party that creates it, and that no jointly-created work product become joint property unless and until all amounts then due and payable under the agreement have been paid in full.\n\nThanks very much for considering this — I'm happy to discuss it by phone if that's easier, and I look forward to getting started."
+   }
+  }
+ ],
+ "dropped": []
+}

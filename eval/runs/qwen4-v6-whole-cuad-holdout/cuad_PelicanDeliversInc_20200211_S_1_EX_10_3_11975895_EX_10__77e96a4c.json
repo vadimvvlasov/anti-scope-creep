@@ -1,0 +1,79 @@
+{
+ "id": "cuad:PelicanDeliversInc_20200211_S-1_EX-10.3_11975895_EX-10.3_Development Agreement2",
+ "chars": 32093,
+ "findings": [
+  {
+   "category": "ip_transfer_before_payment",
+   "risk_level": "high",
+   "quoted_text": "Accordingly, Client will be the copyright author and owner of all of the Works. To the extent permissible, Developer hereby assigns and transfers to Client all copyright and other intellectual property ownership in the Works.",
+   "start": 11541,
+   "end": 11766
+  },
+  {
+   "category": "unlimited_revisions",
+   "risk_level": "high",
+   "quoted_text": "Should Developer reasonably fail to meet the requirements of Section 3. or Section 3.5 of this Agreement such that a Milestone Deliverable or Modified Deliverable does not satisfy Client's reasonable acceptance criteria within the time periods set forth in the same, Client will have the option of: (a) repeating the procedures set forth in Section 3.4 or Section 3.5 Above; or (b) terminating this Agreement pursuant to Section 8 of this agreement.",
+   "start": 4985,
+   "end": 5434
+  },
+  {
+   "category": "scope_creep",
+   "risk_level": "low",
+   "quoted_text": "Client will notify Developer in writing of any failure of a Milestone Deliverable to comply with the Specifications, or of any other objections, corrections, changes or amendments required (a Change Request), within ten (10) days of such Milestone's Acceptance Test Date.",
+   "start": 3476,
+   "end": 3747
+  }
+ ],
+ "email": true,
+ "seconds": 87.0,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 16623,
+   "prompt_tokens": 8696,
+   "output_tokens": 7927,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 81.64,
+   "content": {
+    "findings": [
+     {
+      "category": "ip_transfer_before_payment",
+      "risk_level": "high",
+      "quoted_text": "Accordingly, Client will be the copyright author and owner of all of the Works. To the extent permissible, Developer hereby assigns and transfers to Client all copyright and other intellectual property ownership in the Works.",
+      "explanation": "This makes the Client the owner of everything you create from the moment it is created (work made for hire plus an immediate assignment), with no condition that the Client has paid you. If fees are late, disputed, or never paid, the Client can still claim ownership of the code, and the later sentence promising a grant \"upon payment in full\" does not change when ownership passes.",
+      "suggested_change": "All right, title and interest in and to the Works will vest in the Client only upon the Developer's receipt of payment in full of all Fees due in respect of those Works, and until such payment is received the Developer retains ownership of the Works and grants the Client a non-exclusive license to use them for the purposes of this Agreement."
+     },
+     {
+      "category": "unlimited_revisions",
+      "risk_level": "high",
+      "quoted_text": "Should Developer reasonably fail to meet the requirements of Section 3. or Section 3.5 of this Agreement such that a Milestone Deliverable or Modified Deliverable does not satisfy Client's reasonable acceptance criteria within the time periods set forth in the same, Client will have the option of: (a) repeating the procedures set forth in Section 3.4 or Section 3.5 Above; or (b) terminating this Agreement pursuant to Section 8 of this agreement.",
+      "explanation": "The Client can start the correction process again and again, and nothing caps the number of rounds, so the same deliverable can come back for repeated fix cycles at no extra fee. Section 3.7 allows the same open-ended repeat for the final Subject Program.",
+      "suggested_change": "If a Milestone Deliverable or Modified Deliverable does not conform to the Specifications after the Developer has completed two rounds of correction, the Client may terminate the applicable SOW and the Developer will be paid all Fees for Services and Deliverables performed up to the date of termination, and any further changes requested by the Client will be handled as a Change Order under Section 4."
+     },
+     {
+      "category": "scope_creep",
+      "risk_level": "low",
+      "quoted_text": "Client will notify Developer in writing of any failure of a Milestone Deliverable to comply with the Specifications, or of any other objections, corrections, changes or amendments required (a Change Request), within ten (10) days of such Milestone's Acceptance Test Date.",
+      "explanation": "The review window lets the Client raise \"any other ... changes or amendments\", not just defects measured against the Specifications, and Section 3.5 then requires you to build those changes within 20 days with no additional fee mentioned. That gives the Client a route around the priced Change Order process in Section 4.",
+      "suggested_change": "Client will notify Developer in writing of any failure of a Milestone Deliverable to comply with the Specifications within ten (10) days of such Milestone's Acceptance Test Date, and any other change, addition or amendment requested by the Client will be submitted as a Change Order under Section 4 and performed only once the Parties have agreed the additional fee for it."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "client_email",
+   "tokens": 1331,
+   "prompt_tokens": 816,
+   "output_tokens": 515,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 5.33,
+   "content": {
+    "subject": "Proposed changes to the agreement",
+    "body": "Hello, thank you for sending the agreement over. I have read through it and it looks good overall. Before signing, I would like to raise two points and suggest wording for each:\n\n- In the relevant clause, ownership of all work passes to the client as soon as it is created, regardless of whether fees have actually been paid. In practice, if an invoice is delayed or disputed, the client would still hold ownership of the work. I would suggest that all right, title and interest in the work vests in the client only upon my receipt of payment in full of all fees due for those works, and that until payment is received I retain ownership and grant the client a non-exclusive license to use the works for the purposes of the agreement.\n\n- The acceptance clause allows the correction process to be restarted without any limit, so the same deliverable could come back for repeated fix cycles at no additional fee, and the same open-ended option applies to the final program as well. I would suggest that if a milestone or modified deliverable still does not conform to the specifications after two rounds of correction, the client may terminate the applicable statement of work, with all fees for services and deliverables performed up to the termination date payable, and any further changes handled as a change order under the agreement.\n\nBoth points are about keeping the terms consistent for both sides, and I am happy to discuss them by call if that is easier. Thanks very much, and I look forward to your thoughts."
+   }
+  }
+ ],
+ "dropped": []
+}

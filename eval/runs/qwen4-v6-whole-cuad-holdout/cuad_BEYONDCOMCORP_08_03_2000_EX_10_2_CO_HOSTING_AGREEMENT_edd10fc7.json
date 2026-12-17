@@ -1,0 +1,65 @@
+{
+ "id": "cuad:BEYONDCOMCORP_08_03_2000-EX-10.2-CO-HOSTING AGREEMENT",
+ "chars": 58300,
+ "findings": [
+  {
+   "category": "unfavorable_payment_terms",
+   "risk_level": "medium",
+   "quoted_text": "(a)  A non-refundable initial payment of Two Million Five Hundred Thousand           Dollars ($2,500,000) payable as follows: $2,000,000 on or before\n\n\n\n\n\n       September 30, 1998, and the balance within sixty (60) days of the           execution of this Agreement.",
+   "start": 31842,
+   "end": 32108
+  },
+  {
+   "category": "unfavorable_payment_terms",
+   "risk_level": "high",
+   "quoted_text": "(ii) if the Minimum Revenue           Target (as defined in Part 2 of this Exhibit \"A\") for the first year           of the Term is not achieved by the first anniversary of the Effective           Date, in which case no quarterly payments are payable until such time           as the Minimum Revenue Target for the first year of the Term is           achieved at which point Co-Host will resume making future quarterly           payments on the schedule and in the amount set forth above for the           duration of the Term",
+   "start": 32595,
+   "end": 33121
+  }
+ ],
+ "email": true,
+ "seconds": 19.8,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 13869,
+   "prompt_tokens": 13366,
+   "output_tokens": 503,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 13.34,
+   "content": {
+    "findings": [
+     {
+      "category": "unfavorable_payment_terms",
+      "risk_level": "medium",
+      "quoted_text": "(a)  A non-refundable initial payment of Two Million Five Hundred Thousand           Dollars ($2,500,000) payable as follows: $2,000,000 on or before\n\nSeptember 30, 1998, and the balance within sixty (60) days of the           execution of this Agreement.",
+      "explanation": "Part of the Co-Hosting Fee is only payable 60 days after the contract is signed, which is beyond the 30-day window and delays money you have earned. You are out of pocket for that balance for a longer period than usual.",
+      "suggested_change": "\"(a) A non-refundable initial payment of Two Million Five Hundred Thousand Dollars ($2,500,000) payable as follows: $2,000,000 on or before September 30, 1998, and the balance within thirty (30) days of the execution of this Agreement.\""
+     },
+     {
+      "category": "unfavorable_payment_terms",
+      "risk_level": "high",
+      "quoted_text": "(ii) if the Minimum Revenue Target (as defined in Part 2 of this Exhibit \"A\") for the first year\nof the Term is not achieved by the first anniversary of the Effective Date, in which case no quarterly payments are payable until such time\nas the Minimum Revenue Target for the first year of the Term is achieved at which point Co-Host will resume making future quarterly\npayments on the schedule and in the amount set forth above for the duration of the Term",
+      "explanation": "Your quarterly fee payments can be switched off and held back until sales targets that you do not control are met, so the money may never become payable or may become payable only at an unknown future date. This makes your main income stream conditional rather than due on a fixed schedule.",
+      "suggested_change": "\"Quarterly payments of $312,500 each shall be due on each December 15, March 15, June 15 and September 15 during the Term and shall not be suspended, reduced or deferred by reason of any revenue level or revenue target; if the Agreement is terminated in accordance with Section 6 prior to a payment date, no quarterly payment shall be due for any period after the effective date of termination.\""
+     }
+    ]
+   }
+  },
+  {
+   "schema": "client_email",
+   "tokens": 1404,
+   "prompt_tokens": 854,
+   "output_tokens": 550,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 6.38,
+   "content": {
+    "subject": "Proposed changes to the agreement",
+    "body": "Hi,\n\nThank you for sending the agreement through. It reads well overall, and I'd be glad to sign once two small points in the relevant clauses are settled.\n\n- The relevant clause provides for part of the initial payment to fall due sixty days after execution, which is longer than the usual thirty-day window and means part of the fee earned is delayed. Could we revise it so that the balance is payable within thirty (30) days of execution, with the first instalment remaining as drafted?\n\n- The relevant clause allows the quarterly payments to be suspended until a first-year revenue target is reached. As that target depends on factors outside my control, the fee could be held back indefinitely or become payable at an unknown date, rather than on a fixed schedule. Could we revise it so the quarterly payments fall due on the stated dates during the Term regardless of any revenue level or target, and so that no payment is due for any period following termination?\n\nHappy to discuss either point by phone if that's easier. Thanks for considering these.\n\nBest regards"
+   }
+  }
+ ],
+ "dropped": []
+}

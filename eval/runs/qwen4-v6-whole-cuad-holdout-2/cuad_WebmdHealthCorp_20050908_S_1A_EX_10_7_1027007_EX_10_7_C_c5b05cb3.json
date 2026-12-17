@@ -1,0 +1,51 @@
+{
+ "id": "cuad:WebmdHealthCorp_20050908_S-1A_EX-10.7_1027007_EX-10.7_Content License Agreement",
+ "chars": 14993,
+ "findings": [
+  {
+   "category": "scope_creep",
+   "risk_level": "medium",
+   "quoted_text": "(c) Updates. If WebMD should reprint, issue a new edition, change or modify the edition, or otherwise enhance or edit the Content Emdeon has licensed (collectively, \"Updates\"), Emdeon has the option, at no additional cost, to receive the most recent Update. WebMD shall promptly notify Emdeon when a new Update is available.",
+   "start": 2455,
+   "end": 2779
+  }
+ ],
+ "email": true,
+ "seconds": 47.3,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 8728,
+   "prompt_tokens": 5380,
+   "output_tokens": 3348,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 39.01,
+   "content": {
+    "findings": [
+     {
+      "category": "scope_creep",
+      "risk_level": "medium",
+      "quoted_text": "(c) Updates. If [PARTY_A] should reprint, issue a new edition, change or modify the edition, or otherwise enhance or edit the Content [PARTY_B] has licensed (collectively, \"Updates\"), [PARTY_B] has the option, at no additional cost, to receive the most recent Update. [PARTY_A] shall promptly notify [PARTY_B] when a new Update is available.",
+      "explanation": "Only the original set of drawings on Exhibit A is priced ($5,000 per year, plus $150 per new drawing). If you reprint, revise, enhance or edit the Content during the term, the client can simply take the new version at no extra charge, so you end up doing new work without additional pay.",
+      "suggested_change": "Any Update shall be supplied to the Client only upon the parties' written agreement as to any additional fee payable to the Contractor for that Update."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "client_email",
+   "tokens": 1285,
+   "prompt_tokens": 564,
+   "output_tokens": 721,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 8.31,
+   "content": {
+    "subject": "Proposed changes to the agreement",
+    "body": "Hi there,\n\nThanks for sending the agreement over — it looks good overall, and I'm keen to move ahead. Before signing, there's one point I'd like to raise:\n\n- The clause on updates provides that if the drawings are reprinted, reissued, changed, modified, enhanced or edited, the newer version can be supplied at no additional cost. As written, the agreed pricing covers only the original set of drawings described on the exhibit (the annual fee, plus the per-drawing rate for genuinely new drawings), so any revised or enhanced version produced during the term would be extra work for me without corresponding compensation. I'd suggest the clause read that any update is supplied only once both parties have agreed in writing on the additional fee for that update.\n\nI think that keeps things clear and fair for both sides. Happy to hop on a call if that's easier — thanks so much, and I look forward to hearing from you."
+   }
+  }
+ ],
+ "dropped": []
+}
