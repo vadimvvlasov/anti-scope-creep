@@ -197,3 +197,12 @@ def test_fixture_contracts(path):
         assert value in text, value
     assert restore(text, mapping) == (source, [])
     assert len(mapping) > 0
+
+
+def test_title_case_text_is_processed_in_linear_time():
+    import time
+
+    text = " ".join(["Alpha Beta Gamma Delta"] * 3_000)[:60_000]
+    started = time.monotonic()
+    pseudonymize(text)
+    assert time.monotonic() - started < 1.0

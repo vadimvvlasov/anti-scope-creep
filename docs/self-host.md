@@ -608,6 +608,8 @@ Dev first; prod after a day on dev without failed analyses. In the environment's
 ANALYZER=local
 LOCAL_API_URL=http://llama:8080/v1/chat/completions
 # One slot, minutes per contract, and the model may be asleep: a queued analysis must not be marked stale.
+# It must exceed LOCAL_TIMEOUT + 60 s (default 900 + 60): the backend refuses to start otherwise, because
+# no LLM call may outlive the stale limit (it stops starting new attempts LOCAL_TIMEOUT + 60 s before it).
 ANALYSIS_STALE_AFTER_SECONDS=1800
 # Optional: LOCAL_MODEL (default bonsai-2-27b), LOCAL_TIMEOUT (seconds per request, default 900),
 # LOCAL_MAX_OUTPUT_TOKENS (default 16000), LOCAL_API_KEY (only with llama-server --api-key).

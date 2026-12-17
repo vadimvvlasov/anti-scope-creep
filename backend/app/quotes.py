@@ -18,6 +18,7 @@ _ELLIPSIS = re.compile(r"\s*(?:\.\s*\.\s*\.|…)\s*")
 _WORD = re.compile(r"\w+(?:['’]\w+)*")
 _MIN_WORDS = 8  # shorter quotes must match after normalization only
 _MIN_PART_WORDS = 4  # each part of a quote with an ellipsis
+_MAX_FUZZY_WORDS = 200  # longer quotes must match exactly or after normalization: fuzzy matching is ~quartic
 _MIN_RATIO = 0.9
 _MAX_OMITTED = 2  # words of the contract the quote may leave out
 _NUMBER_WORDS = (
@@ -95,7 +96,7 @@ def _locate_with_ellipsis(source_text: str, quoted_text: str) -> tuple[int, int]
 def _locate_by_words(source_text: str, quoted_text: str) -> tuple[int, int] | None:
     """The window of words most similar to the quote, if it only adds a few harmless words to it."""
     quote = [word.lower() for word in _WORD.findall(quoted_text)]
-    if len(quote) < _MIN_WORDS:
+    if not _MIN_WORDS <= len(quote) <= _MAX_FUZZY_WORDS:
         return None
     spans = [(m.group().lower(), m.start(), m.end()) for m in _WORD.finditer(source_text)]
     words = [word for word, _, _ in spans]

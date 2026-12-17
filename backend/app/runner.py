@@ -13,7 +13,7 @@ from uuid import UUID, uuid4
 from fastapi import BackgroundTasks
 from starlette.concurrency import run_in_threadpool
 
-from app.analyzer import AnalysisResult, FindingDraft
+from app.analyzer import AnalysisResult, FindingDraft, RunSuperseded
 from app.context import AppContext
 from app.models import EmailDraftRecord, FindingRecord
 from app.quotes import locate_quote
@@ -89,9 +89,12 @@ def _run_analysis(context: AppContext, contract_id: UUID, run_id: UUID) -> str:
         logger.info("Analysis run %s for contract %s is no longer current", run_id, contract_id)
         return "superseded"
     try:
-        raw = context.analyzer.analyze(contract.source_text)
+        raw = context.analyzer.analyze(contract.source_text, lambda: store.is_current_run(contract_id, run_id))
         # Re-validate: an analyzer may build its result without validation.
         result = AnalysisResult.model_validate(raw.model_dump())
+    except RunSuperseded:
+        logger.info("Analysis run %s for contract %s stopped: no longer current", run_id, contract_id)
+        return "superseded"
     except Exception:
         logger.exception("Analysis failed for contract %s", contract_id, extra={"code": "analysis_failed"})
         store.fail_analysis(contract_id, run_id, context.clock())

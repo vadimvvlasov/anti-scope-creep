@@ -14,7 +14,7 @@ class OrderRecordingAnalyzer(StubAnalyzer):
     def __init__(self) -> None:
         self.texts: list[str] = []
 
-    def analyze(self, source_text: str):
+    def analyze(self, source_text: str, is_current=None):
         self.texts.append(source_text)
         return super().analyze(source_text)
 

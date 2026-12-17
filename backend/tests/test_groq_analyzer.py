@@ -233,3 +233,23 @@ def test_bracketed_tokens_already_in_the_contract_do_not_drop_findings():
     sent = client.sent_text()
     assert "[CLIENT_NAME]" in sent and "[PARTY_A] is a template field" in sent
     assert "Northwind" not in sent  # the real party got another placeholder
+
+
+def test_analyzer_stops_before_the_next_chunk_when_the_run_is_no_longer_current():
+    from app.analyzer import RunSuperseded
+
+    client = FakeClient(lambda text: [])
+    answers = iter([True, False])
+    with pytest.raises(RunSuperseded):
+        GroqAnalyzer(client, max_chunk_chars=200).analyze(CONTRACT, lambda: next(answers))
+    assert len(client.calls) == 1
+
+
+def test_analyzer_stops_before_the_email_when_the_run_is_no_longer_current():
+    from app.analyzer import RunSuperseded
+
+    client = FakeClient(lambda text: [finding("[PARTY_A] may request unlimited revisions until fully satisfied.")])
+    answers = iter([True, False])  # the chunk passes, the email does not
+    with pytest.raises(RunSuperseded):
+        GroqAnalyzer(client).analyze(CONTRACT, lambda: next(answers))
+    assert [name for name, _ in client.calls] == ["contract_findings"]

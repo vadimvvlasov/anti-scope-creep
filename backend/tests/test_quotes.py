@@ -148,3 +148,21 @@ def test_a_replaced_or_added_word_does_not_match():
 def test_more_than_two_omitted_words_do_not_match():
     quote = "Client shall pay each milestone within days after Client's final acceptance of the Software."
     assert locate_quote(_M7.replace("ninety (90) ", "the agreed "), quote) == (None, None)
+
+
+def test_long_near_miss_quote_is_bounded_and_fast():
+    import time
+
+    words = [f"word{i % 97}" for i in range(12_000)]
+    text = " ".join(words)
+    quote = " ".join(words[100:700]).replace("word5 ", "WORDX ", 1)  # 600 words, one word differs
+    started = time.monotonic()
+    assert locate_quote(text, quote) == (None, None)
+    assert time.monotonic() - started < 1.0
+
+
+def test_quote_at_the_word_limit_still_matches_with_a_dropped_word():
+    words = ["term" + "".join(chr(97 + int(d)) for d in str(i)) for i in range(200)]  # no digits: a dropped number is refused
+    text = " ".join(words)
+    quote = " ".join(words[:100] + words[101:])  # 199 words, one omitted
+    assert locate_quote(text, quote) == (0, len(text))

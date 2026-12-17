@@ -80,7 +80,7 @@ def test_local_key_is_not_in_repr():
 
 
 def test_local_analyzer_runs_a_full_analysis_on_the_fake_server(fake_server):
-    analyzer = build_analyzer(Settings(jwt_secret="x", analyzer="local", local_api_url=fake_server))
+    analyzer = build_analyzer(Settings(jwt_secret="x", analyzer="local", analysis_stale_after_seconds=1800, local_api_url=fake_server))
     assert isinstance(analyzer, GroqAnalyzer)
     result = analyzer.analyze(CONTRACT)
     assert [(f.category.value, f.risk_level.value, f.quoted_text) for f in result.findings] == [
@@ -96,13 +96,13 @@ def test_local_analyzer_runs_a_full_analysis_on_the_fake_server(fake_server):
 
 
 def test_local_api_key_is_sent_when_set(fake_server):
-    settings = Settings(jwt_secret="x", analyzer="local", local_api_url=fake_server, local_api_key="k")
+    settings = Settings(jwt_secret="x", analyzer="local", analysis_stale_after_seconds=1800, local_api_url=fake_server, local_api_key="k")
     build_analyzer(settings).analyze(CONTRACT)
     assert {r["auth"] for r in _FakeLlamaServer.requests} == {"Bearer k"}
 
 
 def test_local_client_fails_fast_instead_of_waiting_for_retries():
-    settings = Settings(jwt_secret="x", analyzer="local", local_api_url="http://llm", local_timeout_seconds=600)
+    settings = Settings(jwt_secret="x", analyzer="local", local_api_url="http://llm", local_timeout_seconds=600, analysis_stale_after_seconds=1800)
     client = build_analyzer(settings)._client
     assert client._retry_read_timeouts is False
     timeout = client._http.timeout

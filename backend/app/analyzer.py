@@ -1,5 +1,6 @@
 """Contract analyzers: the interface, the validated result, and the MVP stub."""
 
+from collections.abc import Callable
 from typing import TYPE_CHECKING, Protocol
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
@@ -52,9 +53,17 @@ class AnalysisResult(BaseModel):
         return self
 
 
+class RunSuperseded(Exception):
+    """The run is no longer current (contract deleted, retried or marked stale): stop, write nothing."""
+
+
 class Analyzer(Protocol):
-    def analyze(self, source_text: str) -> AnalysisResult:
-        """Analyze contract text. Raise on failure; nothing is committed then."""
+    def analyze(self, source_text: str, is_current: Callable[[], bool] | None = None) -> AnalysisResult:
+        """Analyze contract text. Raise on failure; nothing is committed then.
+
+        `is_current` tells whether the run is still wanted; an analyzer that makes several
+        slow calls checks it before each one and raises RunSuperseded when it is false.
+        """
         ...
 
 
@@ -122,7 +131,7 @@ class StubAnalyzer:
     Offsets are not the analyzer's job: they are set when the result is committed.
     """
 
-    def analyze(self, source_text: str) -> AnalysisResult:
+    def analyze(self, source_text: str, is_current: Callable[[], bool] | None = None) -> AnalysisResult:
         return AnalysisResult(findings=list(STUB_FINDINGS), email_draft=STUB_EMAIL)
 
 
@@ -137,8 +146,12 @@ def build_analyzer(settings: "Settings") -> Analyzer:
         from app.ratelimit import TokenBucketLimiter
 
         limiter = TokenBucketLimiter(settings.groq_tokens_per_minute, settings.groq_requests_per_minute)
+        from app.groq_client import GROQ_TIMEOUT_SECONDS, call_budget_for
+
         client = GroqClient(settings.groq_api_key, limiter, settings.groq_model,
-                            reasoning_effort=settings.groq_reasoning_effort)
+                            reasoning_effort=settings.groq_reasoning_effort,
+                            call_budget_seconds=call_budget_for(settings.analysis_stale_after_seconds,
+                                                                GROQ_TIMEOUT_SECONDS))
         return GroqAnalyzer(client)
     if settings.analyzer == "local":
         return _local_analyzer(settings)
@@ -160,7 +173,7 @@ def _local_analyzer(settings: "Settings") -> Analyzer:
     import httpx
 
     from app.groq_analyzer import GroqAnalyzer
-    from app.groq_client import GroqClient
+    from app.groq_client import GroqClient, call_budget_for
     from app.ratelimit import TokenBucketLimiter
 
     limiter = TokenBucketLimiter(LOCAL_TOKENS_PER_MINUTE, LOCAL_REQUESTS_PER_MINUTE)
@@ -169,5 +182,7 @@ def _local_analyzer(settings: "Settings") -> Analyzer:
                                                                 connect=LOCAL_CONNECT_TIMEOUT_SECONDS)),
                         max_completion_tokens=settings.local_max_output_tokens,
                         api_url=settings.local_api_url, reasoning_effort="medium",
-                        retry_read_timeouts=False)
+                        retry_read_timeouts=False,
+                        call_budget_seconds=call_budget_for(settings.analysis_stale_after_seconds,
+                                                            settings.local_timeout_seconds))
     return GroqAnalyzer(client)

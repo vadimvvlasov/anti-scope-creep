@@ -59,6 +59,8 @@ class Store(Protocol):
 
     def get_contract_for_analysis(self, contract_id: UUID, run_id: UUID) -> ContractRecord | None: ...
 
+    def is_current_run(self, contract_id: UUID, run_id: UUID) -> bool: ...
+
     def list_contracts(
         self, user_id: UUID, offset: int, limit: int
     ) -> tuple[list[ContractRecord], int]: ...
@@ -157,6 +159,11 @@ class SqlStore:
         with self._engine.connect() as conn:
             row = conn.execute(select(contracts).where(*_current_run(contract_id, run_id))).first()
         return _contract(row) if row else None
+
+    def is_current_run(self, contract_id: UUID, run_id: UUID) -> bool:
+        """Whether the contract is still `analyzing` under this run (cheap: no contract text read)."""
+        with self._engine.connect() as conn:
+            return conn.execute(select(contracts.c.id).where(*_current_run(contract_id, run_id))).first() is not None
 
     def list_contracts(
         self, user_id: UUID, offset: int, limit: int
