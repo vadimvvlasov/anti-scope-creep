@@ -15,7 +15,7 @@ on:
         required: true
         type: string
       image:
-        description: Backend image, ghcr.io/...:sha-<short-sha>
+        description: Backend image by digest, ghcr.io/...@sha256:<digest>
         required: true
         type: string
       ref:
@@ -84,8 +84,8 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           echo "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
-          docker buildx imagetools create --tag "${IMAGE%:*}:$ENV_TAG" "$IMAGE"
-          echo "Moved \`$ENV_TAG\` to \`${IMAGE##*:}\`" >> "$GITHUB_STEP_SUMMARY"
+          docker buildx imagetools create --tag "${IMAGE%@*}:$ENV_TAG" "$IMAGE"
+          echo "Moved \`$ENV_TAG\` to \`$IMAGE\`" >> "$GITHUB_STEP_SUMMARY"
 
       # The server's timer runs every 5 minutes; the pull and the health check add a minute or two.
       # Network and TLS errors while the backend restarts count as "not yet".
@@ -114,7 +114,7 @@ jobs:
       - name: Build and deploy the frontend
         working-directory: frontend
         env:
-          IMAGE: ${{ inputs.image }}
+          REF: ${{ inputs.ref }}
           VITE_API_URL: ${{ vars.BACKEND_URL }}
           VITE_USE_MOCK: "false"
           VITE_ANALYZER: ${{ vars.ANALYZER || 'stub' }}
@@ -130,7 +130,7 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
         run: |
-          export VITE_APP_VERSION="${IMAGE##*:}"
+          export VITE_APP_VERSION="sha-${REF::7}"
           npm ci
           npm run build
           npx --yes wrangler@4.147.0 deploy ${WRANGLER_ENV:+--env "$WRANGLER_ENV"}
@@ -139,6 +139,7 @@ jobs:
         env:
           VERSION: ${{ steps.version.outputs.version }}
           IMAGE: ${{ inputs.image }}
+          REF: ${{ inputs.ref }}
           ENVIRONMENT: ${{ inputs.environment }}
           # The local model runs one analysis at a time and may have to load first: the smoke analysis can
           # wait behind a user's (minutes), so it gets 20 minutes there instead of 2 (docs/self-host.md, 8).
@@ -150,4 +151,4 @@ jobs:
             echo "::notice::$IMAGE has no APP_VERSION; version check skipped"
             python3 scripts/smoke.py "$BACKEND_URL" --timeout "$SMOKE_TIMEOUT"
           fi
-          echo "Deployed \`${IMAGE##*:}\` to **$ENVIRONMENT**: $BACKEND_URL" >> "$GITHUB_STEP_SUMMARY"
+          echo "Deployed \`sha-${REF::7}\` to **$ENVIRONMENT**: $BACKEND_URL" >> "$GITHUB_STEP_SUMMARY"

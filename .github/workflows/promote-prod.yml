@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       image_tag:
-        description: Backend image tag already deployed to dev (sha-<7 hex>). Empty = the last successful dev deploy
+        description: Backend image tag already deployed to dev (sha-<7 hex> or the full 40-hex SHA). Empty = the last successful dev deploy
         required: false
         type: string
 
@@ -43,8 +43,8 @@ jobs:
             TAG="sha-${dev_sha::7}"
             echo "image_tag is empty; using the last dev deploy: $TAG"
           fi
-          if [[ ! "$TAG" =~ ^sha-[0-9a-f]{7}$ ]]; then
-            echo "image_tag must look like sha-<7 hex>, got: $TAG" >&2; exit 1
+          if [[ ! "$TAG" =~ ^(sha-[0-9a-f]{7}|[0-9a-f]{40})$ ]]; then
+            echo "image_tag must look like sha-<7 hex> or a full 40-hex SHA, got: $TAG" >&2; exit 1
           fi
           sha=$(gh api "repos/$GITHUB_REPOSITORY/commits/${TAG#sha-}" --jq .sha)
           # Only commits that are on main: "ahead" means main has the commit plus newer ones.
@@ -52,12 +52,20 @@ jobs:
           if [[ "$status" != identical && "$status" != ahead ]]; then
             echo "Commit $sha is not on main (compare status: $status)" >&2; exit 1
           fi
-          image="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/anti-scope-creep-backend:$TAG"
-          if ! docker manifest inspect "$image" > /dev/null; then
-            echo "Image $image is not in ghcr; deploy that commit to dev first" >&2; exit 1
+          repo="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/anti-scope-creep-backend"
+          # The full-SHA tag, then its digest: a tag can move, a digest cannot.
+          if ! docker buildx imagetools inspect "$repo:$sha" > /dev/null; then
+            echo "Image $repo:$sha is not in ghcr; deploy that commit to dev first" >&2; exit 1
+          fi
+          digest=$(docker buildx imagetools inspect "$repo:$sha" --format '{{json .Manifest.Digest}}' | tr -d '"')
+          image="$repo@$digest"
+          docker pull --quiet "$image" > /dev/null
+          revision=$(docker image inspect "$image" --format '{{index .Config.Labels "org.opencontainers.image.revision"}}')
+          if [[ "$revision" != "$sha" ]]; then
+            echo "Image revision label is '$revision', not $sha; refusing to promote" >&2; exit 1
           fi
           echo "Promoting $image ($sha)"
-          echo "Promoting \`$TAG\` ($sha) to prod" >> "$GITHUB_STEP_SUMMARY"
+          echo "Promoting \`$image\` ($sha) to prod" >> "$GITHUB_STEP_SUMMARY"
           echo "image=$image" >> "$GITHUB_OUTPUT"
           echo "sha=$sha" >> "$GITHUB_OUTPUT"
 

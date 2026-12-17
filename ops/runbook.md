@@ -172,7 +172,8 @@ The agent (`.github/workflows/on-call.yml`) answers an alert with one of two thi
 - `gh run view <id> --log-failed` shows the failed step.
 - **`promote-prod.yml`, job `resolve`:** it validates before anyone approves. Leave
   `image_tag` empty to promote the last successful dev deploy; a typed tag must match
-  `sha-<7 hex>`, be on `main` and exist in ghcr. A failure here changed nothing in prod.
+  `sha-<7 hex>` or a full SHA, be on `main`, exist in ghcr and carry that commit in its
+  `org.opencontainers.image.revision` label. A failure here changed nothing in prod.
 - **`deploy.yml`, "Check the settings":** the `BACKEND_URL` variable of the environment is
   empty or not `https://<host>`.
 - **`deploy.yml`, "Wait for the server to run the image":** the tag moved, but in 10 minutes

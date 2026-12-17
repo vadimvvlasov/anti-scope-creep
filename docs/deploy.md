@@ -14,7 +14,7 @@ with Funnel. Nothing from GitHub connects to the server. A deploy moves an image
 and the server picks it up:
 
 1. The workflow migrates the Neon branch from the runner, with the new image.
-2. It points `:dev` (or `:prod`) at the image `sha-<7 hex>`, without a rebuild
+2. It points `:dev` (or `:prod`) at the image **digest**, without a rebuild
    (`docker buildx imagetools create`).
 3. On the server, `asc-pull.timer` runs every 5 minutes: `docker compose pull`, `up -d --wait`.
 4. The workflow polls `GET /version` on the environment's public URL until it reports the new
@@ -30,16 +30,17 @@ services, deployed from the workflows with OIDC roles; [`architecture.md`](archi
 | Workflow | Trigger | What it does |
 |---|---|---|
 | `ci.yml` | pull requests, pushes to `main` | backend, frontend, mcp-server, e2e, scripts, Semgrep (report only), Docker build, a check of `compose.server.yaml` |
-| `deploy-dev.yml` | CI passed on `main`, or by hand | builds the backend image once (`ghcr.io/vadimvvlasov/anti-scope-creep-backend:sha-<short-sha>`) and deploys it to dev |
+| `deploy-dev.yml` | CI passed on `main`, or by hand | builds the backend image once, only from `main` (`ghcr.io/vadimvvlasov/anti-scope-creep-backend:<full 40-hex SHA>`, plus the alias `sha-<7 hex>` written once) and deploys it by digest to dev |
 | `promote-prod.yml` | by hand, optionally with an image tag | deploys an image that already ran in dev to prod, without a rebuild, after approval |
 | `deploy.yml` | called by the two above | migrates, moves the environment tag, waits for the server, builds and deploys the frontend, runs a smoke test |
 
 ## Promote to prod
 
-1. Wait until `deploy-dev` is green for the commit you want. Its image tag is
-   `sha-` plus the first 7 characters of the commit; the dev site shows it in the footer.
+1. Wait until `deploy-dev` is green for the commit you want. Its image is tagged with the full
+   commit SHA, and with the alias `sha-` plus the first 7 characters (the same as `APP_VERSION`); the dev site shows it in the footer.
 2. Actions → **Promote to prod** → Run workflow. Leave the tag empty to promote what the
-   last successful `deploy-dev` deployed, or enter one (for example `sha-ce88559`).
+   last successful `deploy-dev` deployed, or enter one (`sha-ce88559` or the full SHA). Promote checks that the image's
+   `org.opencontainers.image.revision` label equals the full commit SHA and deploys that digest.
    Or: `gh workflow run promote-prod.yml` (`-f image_tag=sha-ce88559` for a specific tag).
 3. The first job checks that the tag belongs to a commit on `main` and that the image
    exists, and writes the tag to the run summary. Then the run waits for approval:
