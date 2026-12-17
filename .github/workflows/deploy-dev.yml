@@ -20,12 +20,14 @@ jobs:
   image:
     # `branches: [main]` above matches the head branch *name*, so a fork's pull request from a branch
     # called main also passes it. Deploy only a CI run of a push to this repository's own main.
+    # A dispatch from another branch would build that branch's code, so it is refused: images come from main only.
     if: >-
-      github.event_name == 'workflow_dispatch' ||
-      (github.event.workflow_run.conclusion == 'success' &&
-       github.event.workflow_run.event == 'push' &&
-       github.event.workflow_run.head_branch == 'main' &&
-       github.event.workflow_run.head_repository.full_name == github.repository)
+      github.ref == 'refs/heads/main' &&
+      (github.event_name == 'workflow_dispatch' ||
+       (github.event.workflow_run.conclusion == 'success' &&
+        github.event.workflow_run.event == 'push' &&
+        github.event.workflow_run.head_branch == 'main' &&
+        github.event.workflow_run.head_repository.full_name == github.repository))
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -45,8 +47,10 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          image="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/anti-scope-creep-backend:sha-${SHA::7}"
-          cache="${image%:*}:buildcache"
+          repo="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/anti-scope-creep-backend"
+          image="$repo:$SHA"
+          alias="$repo:sha-${SHA::7}"
+          cache="$repo:buildcache"
           echo "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
           # A build cache in ghcr: the venv layer is rebuilt, and pulled by the server, only when uv.lock
           # changes; a code change ships a layer of under a megabyte (backend/Dockerfile).
@@ -55,8 +59,13 @@ jobs:
             --label "org.opencontainers.image.source=https://github.com/$GITHUB_REPOSITORY" \
             --label "org.opencontainers.image.revision=$SHA" \
             --cache-from "type=registry,ref=$cache" --cache-to "type=registry,ref=$cache,mode=max" \
-            --push backend/
-          echo "image=$image" >> "$GITHUB_OUTPUT"
+            --metadata-file "$RUNNER_TEMP/meta.json" --push backend/
+          digest=$(jq -r '."containerimage.digest"' "$RUNNER_TEMP/meta.json")
+          # The short tag is a readable alias, written once: a rerun never moves it.
+          if ! docker buildx imagetools inspect "$alias" >/dev/null 2>&1; then
+            docker buildx imagetools create --tag "$alias" "$repo@$digest"
+          fi
+          echo "image=$repo@$digest" >> "$GITHUB_OUTPUT"
           echo "sha=$SHA" >> "$GITHUB_OUTPUT"
 
   deploy:

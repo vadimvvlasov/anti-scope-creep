@@ -286,7 +286,7 @@ All workflows use GitHub-hosted runners, which are free for public repositories.
    - end-to-end: Playwright against backend + Postgres + built frontend (integration-testing criterion);
    - Semgrep scan, with results saved as a workflow artifact.
 2. **`deploy-dev.yml`** (after CI passes on `main`):
-   - build the image once, tag it `sha-<short-sha>` (also baked in as `APP_VERSION`), and push it to `ghcr.io`;
+   - build the image once, only on `main`: tag it with the full commit SHA (the alias `sha-<short-sha>` is written once; `sha-<short-sha>` is also baked in as `APP_VERSION`), push it to `ghcr.io` and pass its digest on;
    - `alembic upgrade head` on the Neon `dev` branch (direct endpoint), run with the same image;
    - point the `:dev` tag at that image (`docker buildx imagetools create`, no rebuild); the server's timer pulls it within 5 minutes, and the workflow polls `GET /version` on `BACKEND_URL` until it reports the new tag (`scripts/wait_version.py`, up to 10 minutes);
    - build the frontend with `BACKEND_URL` as `VITE_API_URL` and deploy it to the Cloudflare Worker `anti-scope-creep-dev` (`wrangler deploy --env dev`);
@@ -298,7 +298,7 @@ All workflows use GitHub-hosted runners, which are free for public repositories.
    - builds the frontend with the prod `BACKEND_URL` as `VITE_API_URL` (the frontend is rebuilt per environment because Vite inlines env vars at build time) and deploys it to the Cloudflare Worker `anti-scope-creep` (`wrangler deploy`);
    - smoke test.
 
-   Before the approval gate, a job checks that the tag is `sha-<short-sha>` of a commit on `main` and that the image exists in ghcr. Both deploy workflows share the steps after the image build through the reusable workflow **`deploy.yml`** (migrate, move the tag, wait, frontend Worker, smoke test).
+   Before the approval gate, a job checks that the tag is `sha-<short-sha>` or a full SHA of a commit on `main`, that the image exists in ghcr and that its revision label equals the full SHA; the deploy then uses the image digest. Both deploy workflows share the steps after the image build through the reusable workflow **`deploy.yml`** (migrate, move the tag, wait, frontend Worker, smoke test).
 4. **`on-call.yml`** (`repository_dispatch` from Grafana): see [On-call agent](#on-call-agent).
 
 Migrations run **before** the new revision takes traffic, so they must be backward-compatible with the running revision (add columns first, remove them in a later release).
