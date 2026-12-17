@@ -33,7 +33,9 @@ _ADDRESS_WORDS = {
     "avenue", "ave", "boulevard", "blvd", "drive", "floor", "highway", "lane", "road", "square",
     "street", "st", "suite", "way",
 }
-_NAME = r"[A-Z][\w&.'-]*(?:[ \t]+(?:[A-Z][\w&.'-]*|&|of|and|de|van|von|der|z|o\.o\.))*"
+# At most _MAX_NAME_WORDS more words after the first: unbounded, Title Case text costs quadratic time.
+_MAX_NAME_WORDS = 7
+_NAME = rf"[A-Z][\w&.'-]*(?:[ \t]+(?:[A-Z][\w&.'-]*|&|of|and|de|van|von|der|z|o\.o\.)){{0,{_MAX_NAME_WORDS}}}"
 _ROLE = "(?:" + "|".join(_ROLES) + ")"
 
 # 'Acme Corp. ("Client")', 'Jane Doe (the “Contractor”)'

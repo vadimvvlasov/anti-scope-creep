@@ -9,14 +9,14 @@ applies the normal failure rule ("keep until success").
 import json
 import logging
 import re
-from collections.abc import Iterable
+from collections.abc import Callable, Iterable
 from dataclasses import dataclass
 from typing import Any, Protocol
 
 from pydantic import BaseModel, ValidationError
 
 from app import telemetry
-from app.analyzer import NO_INPUT_IN_ERRORS, AnalysisResult, EmailDraftContent, FindingDraft
+from app.analyzer import NO_INPUT_IN_ERRORS, AnalysisResult, EmailDraftContent, FindingDraft, RunSuperseded
 from app.chunking import DEFAULT_MAX_CHARS, chunk_text
 from app.groq_client import GroqResult, strict_json_schema
 from app.models import RiskCategory, RiskLevel
@@ -64,12 +64,14 @@ class GroqAnalyzer:
         self._max_chunk_chars = max_chunk_chars
         self._findings_prompt = findings_prompt  # the eval swaps in other prompt versions
 
-    def analyze(self, source_text: str) -> AnalysisResult:
+    def analyze(self, source_text: str, is_current: Callable[[], bool] | None = None) -> AnalysisResult:
+        guard = _Guard(is_current)
         with telemetry.span("analysis.pseudonymize", **{"source.chars": len(source_text)}):
             text, mapping = pseudonymize(source_text)
         chunks = chunk_text(text, self._max_chunk_chars)
         drafts = []
         for index, chunk in enumerate(chunks):
+            guard()
             with telemetry.span("analysis.chunk", **{"chunk.index": index, "chunk.total": len(chunks), "chunk.chars": len(chunk)}):
                 drafts += self._findings(chunk, index, len(chunks))
         with telemetry.span("analysis.verify_quotes", **{"findings.returned": len(drafts)}) as verifying:
@@ -78,7 +80,7 @@ class GroqAnalyzer:
         serious = [v for v in verified if v.finding.risk_level != RiskLevel.LOW]
         if serious:
             with telemetry.span("analysis.email", **{"findings.serious": len(serious)}):
-                email = self._email(serious, mapping)
+                email = self._email(serious, mapping, guard)
         else:
             email = None
         logger.info(
@@ -96,7 +98,8 @@ class GroqAnalyzer:
         result = self._client.complete_json(messages, "contract_findings", FINDINGS_SCHEMA)
         return _valid_drafts(_RawFindings.model_validate(result.content).findings)
 
-    def _email(self, serious: list[VerifiedFinding], mapping: PlaceholderMap) -> EmailDraftContent:
+    def _email(self, serious: list[VerifiedFinding], mapping: PlaceholderMap,
+               guard: Callable[[], None]) -> EmailDraftContent:
         issues = [
             {
                 "clause": v.sent.quoted_text,
@@ -110,6 +113,7 @@ class GroqAnalyzer:
             {"role": "user", "content": json.dumps(issues, ensure_ascii=False, indent=2)},
         ]
         for attempt in (1, 2):  # the model sometimes invents a placeholder; one more answer usually fixes it
+            guard()
             result = self._client.complete_json(messages, "client_email", EMAIL_SCHEMA)
             email = EmailDraftContent.model_validate(result.content)
             subject, unknown_subject = restore(email.subject, mapping)
@@ -119,6 +123,17 @@ class GroqAnalyzer:
                 return EmailDraftContent(subject=subject, body=body)
             logger.warning("Email attempt %d: unknown placeholders %s", attempt, sorted(set(unknown)))
         raise ValueError("The email contains placeholders that cannot be restored")
+
+
+class _Guard:
+    """Raises RunSuperseded when the run is no longer current; without a check it never does."""
+
+    def __init__(self, is_current: Callable[[], bool] | None):
+        self._is_current = is_current
+
+    def __call__(self) -> None:
+        if self._is_current is not None and not self._is_current():
+            raise RunSuperseded()
 
 
 _CONTRACT_TAG = re.compile(r"<\s*/?\s*contract\s*>", re.IGNORECASE)

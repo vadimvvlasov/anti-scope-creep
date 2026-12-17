@@ -310,3 +310,27 @@ def test_connection_errors_are_still_retried_without_read_timeout_retries():
     script = Script(httpx.ConnectError("down"), ok())
     groq, _ = client(script, retry_read_timeouts=False)
     assert groq.complete_json(MESSAGES, "hi", SCHEMA).content == {"text": "hi"}
+
+
+def test_call_budget_stops_new_attempts_but_not_the_first():
+    clock = iter([0.0, 0.0, 5.0, 5.0])
+    script = Script(httpx.Response(503), httpx.Response(503), ok())
+    import app.groq_client as module
+
+    original = module.time.monotonic
+    module.time.monotonic = lambda: next(clock, 99.0)
+    try:
+        groq, _ = client(script, call_budget_seconds=1.0)
+        with pytest.raises(GroqError, match="time budget"):
+            groq.complete_json([{"role": "user", "content": "x"}], "s", {})
+    finally:
+        module.time.monotonic = original
+    assert len(script.requests) == 1
+
+
+def test_call_budget_must_leave_room_for_one_request():
+    from app.groq_client import call_budget_for
+
+    assert call_budget_for(600, 60) == 480
+    with pytest.raises(ValueError, match="ANALYSIS_STALE_AFTER_SECONDS"):
+        call_budget_for(100, 60)

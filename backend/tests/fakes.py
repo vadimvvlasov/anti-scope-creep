@@ -26,5 +26,5 @@ class RecordingRunner:
 
 
 class FailingAnalyzer:
-    def analyze(self, source_text: str):
+    def analyze(self, source_text: str, is_current=None):
         raise RuntimeError("analyzer exploded")

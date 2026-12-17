@@ -49,6 +49,9 @@ _UNSUPPORTED_KEYWORDS = frozenset(
 )
 
 
+GROQ_TIMEOUT_SECONDS = 60.0
+
+
 class GroqError(Exception):
     """The provider did not return a valid JSON object; the analysis fails."""
 
@@ -106,13 +109,14 @@ class GroqClient:
         temperature: float | None = None,
         reasoning_effort: str = "low",
         retry_read_timeouts: bool = True,
+        call_budget_seconds: float | None = None,
     ):
         if not api_key:
             raise ValueError("GROQ_API_KEY is not set")
         self._headers = {"Authorization": f"Bearer {api_key}"}
         self._limiter = limiter
         self._model = model
-        self._http = http or httpx.Client(timeout=60.0)
+        self._http = http or httpx.Client(timeout=GROQ_TIMEOUT_SECONDS)
         self._sleep = sleep
         self._max_attempts = max_attempts
         self._base_delay = base_delay
@@ -122,6 +126,9 @@ class GroqClient:
         self._reasoning_effort = reasoning_effort
         # A local server keeps generating after the client gives up, so asking again only lengthens its queue.
         self._retry_read_timeouts = retry_read_timeouts
+        # No new attempt starts after this many seconds since the call began (None: no limit), so one
+        # call ends within the budget plus one request timeout (see `call_budget_for`).
+        self._call_budget = call_budget_seconds
 
     def __repr__(self) -> str:
         return f"GroqClient(model={self._model!r})"
@@ -131,7 +138,8 @@ class GroqClient:
         non-retryable status, when the content is not a JSON object, or when the output is
         cut at the token cap twice."""
         with telemetry.span("llm.complete_json", **{"llm.model": self._model, "llm.schema": schema_name}) as current:
-            result = self._complete(messages, schema_name, schema)
+            deadline = None if self._call_budget is None else time.monotonic() + self._call_budget
+            result = self._complete(messages, schema_name, schema, deadline)
             current.set_attribute("llm.finish_reason", str(result.finish_reason))
             if result.prompt_tokens is not None:
                 current.set_attribute("llm.prompt_tokens", result.prompt_tokens)
@@ -139,9 +147,10 @@ class GroqClient:
                 current.set_attribute("llm.completion_tokens", result.completion_tokens)
             return result
 
-    def _complete(self, messages: list[dict[str, str]], schema_name: str, schema: dict[str, Any]) -> GroqResult:
+    def _complete(self, messages: list[dict[str, str]], schema_name: str, schema: dict[str, Any],
+                  deadline: float | None) -> GroqResult:
         budget = self._max_completion_tokens
-        result = self._request(messages, schema_name, schema, budget)
+        result = self._request(messages, schema_name, schema, budget, deadline)
         if result.finish_reason != TRUNCATED:
             return result
         retry_budget = max(budget, min(budget * 2, MAX_RETRY_COMPLETION_TOKENS))
@@ -151,14 +160,14 @@ class GroqClient:
         telemetry.record_output_truncated(self._model, retried=True)  # a retry follows
         logger.warning("Groq %s output was cut at max_completion_tokens=%d; retrying with %d",
                        self._model, budget, retry_budget)
-        result = self._request(messages, schema_name, schema, retry_budget)
+        result = self._request(messages, schema_name, schema, retry_budget, deadline)
         if result.finish_reason == TRUNCATED:
             telemetry.record_output_truncated(self._model, retried=False)  # failed after its retry
             raise GroqError(f"Groq output was cut at max_completion_tokens={retry_budget}")
         return result
 
     def _request(self, messages: list[dict[str, str]], schema_name: str, schema: dict[str, Any],
-                 budget: int) -> GroqResult:
+                 budget: int, deadline: float | None = None) -> GroqResult:
         """One request with retries on 429, 5xx and network errors, and one more try after
         a generation that failed JSON validation."""
         body = {
@@ -177,6 +186,8 @@ class GroqClient:
         last = "no attempt"
         invalid_json_retried = False
         for attempt in range(1, self._max_attempts + 1):
+            if deadline is not None and time.monotonic() >= deadline:
+                raise GroqError(f"Groq call ran out of its time budget before attempt {attempt} (last: {last})")
             self._limiter.acquire(estimate)
             started = time.monotonic()
             response, last = self._post(body)
@@ -281,3 +292,21 @@ def _error_message(response: httpx.Response) -> str:
     except (ValueError, KeyError, TypeError):
         return "no error message"
     return message[:200]
+
+
+# Slack for waiting on the rate limiter and the backoff sleep around the last request.
+CALL_BUDGET_MARGIN_SECONDS = 60.0
+
+
+def call_budget_for(stale_after_seconds: float, request_timeout_seconds: float) -> float:
+    """The time budget of one LLM call so that it ends before the stale limit.
+
+    The last attempt may start just before the budget ends and then run for a full request timeout.
+    """
+    budget = stale_after_seconds - request_timeout_seconds - CALL_BUDGET_MARGIN_SECONDS
+    if budget <= 0:
+        raise ValueError(
+            f"ANALYSIS_STALE_AFTER_SECONDS={stale_after_seconds:g} is too short for a request timeout of "
+            f"{request_timeout_seconds:g} s: it must exceed the timeout plus {CALL_BUDGET_MARGIN_SECONDS:g} s"
+        )
+    return budget

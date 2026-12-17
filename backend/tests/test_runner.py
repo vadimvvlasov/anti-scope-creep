@@ -18,7 +18,7 @@ USER_ID = uuid4()
 class InvalidResultAnalyzer:
     """Builds a result that skips validation: a medium finding without an email."""
 
-    def analyze(self, source_text: str) -> AnalysisResult:
+    def analyze(self, source_text: str, is_current=None) -> AnalysisResult:
         finding = FindingDraft(
             category="scope_creep", risk_level=RiskLevel.MEDIUM, quoted_text="q", explanation="e"
         )
@@ -109,3 +109,60 @@ def test_background_tasks_runner_schedules_the_job():
     task = tasks.tasks[0]
     assert task.func is run_analysis
     assert task.args == (context, contract_id, run_id)
+
+
+class DeletingAnalyzer:
+    """Deletes the contract while it works, then asks whether the run is still current."""
+
+    def __init__(self, context: AppContext):
+        self.context = context
+        self.contract_id = None
+        self.run_id = None
+        self.asked_after_delete = None
+
+    def analyze(self, source_text: str, is_current=None) -> AnalysisResult:
+        assert is_current() is True
+        # Marked stale meanwhile, then deleted by the user.
+        self.context.store.fail_analysis(self.contract_id, self.run_id, self.context.clock())
+        self.context.store.delete_contract(USER_ID, self.contract_id)
+        self.asked_after_delete = is_current()
+        from app.analyzer import RunSuperseded
+
+        raise RunSuperseded()
+
+
+def test_run_stops_without_writing_when_the_contract_is_stale_and_deleted_midway():
+    analyzer = DeletingAnalyzer(None)
+    context = make_context(analyzer)
+    analyzer.context = context
+    contract_id, run_id = start(context)
+    analyzer.contract_id, analyzer.run_id = contract_id, run_id
+
+    run_analysis(context, contract_id, run_id)
+
+    assert analyzer.asked_after_delete is False
+    assert context.store.get_contract(USER_ID, contract_id) is None
+    assert context.store.get_findings(contract_id) == []
+
+
+def test_superseded_analyzer_does_not_fail_a_retried_contract():
+    new_run = uuid4()
+
+    ids: dict = {}
+
+    class Retried:
+        def analyze(self, source_text: str, is_current=None):
+            contract_id, old_run = ids["contract"], ids["old"]
+            context.store.fail_analysis(contract_id, old_run, context.clock())
+            context.store.start_analysis(USER_ID, contract_id, new_run, context.clock())
+            assert is_current() is False
+            from app.analyzer import RunSuperseded
+
+            raise RunSuperseded()
+
+    context = make_context(Retried())
+    contract_id, old_run = start(context)
+    ids.update(contract=contract_id, old=old_run)
+    run_analysis(context, contract_id, old_run)
+
+    assert context.store.get_contract(USER_ID, contract_id).status == ContractStatus.ANALYZING
