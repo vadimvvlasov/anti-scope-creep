@@ -127,7 +127,7 @@ jobs:
       - name: Check the server compose files (docs/self-host.md)
         run: |
           docker compose -f compose.server.yaml --env-file .env.server.example config --quiet
-          docker compose -f compose.llm.yaml config --quiet
+          LLAMA_API_KEY=ci-placeholder docker compose -f compose.llm.yaml config --quiet
 
   semgrep:
     runs-on: ubuntu-latest

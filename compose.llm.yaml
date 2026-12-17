@@ -1,12 +1,13 @@
 # A local LLM on the server's GPU (docs/self-host.md, section 8): llama-server with Bonsai 2 27B, an
 # OpenAI-compatible API at http://127.0.0.1:8080/v1. Its own compose project, next to asc-prod and asc-dev:
 #
-#   docker network inspect llm-api >/dev/null 2>&1 || docker network create --internal llm-api
+#   for n in llm-asc-prod llm-asc-dev; do docker network inspect $n >/dev/null 2>&1 || docker network create --internal $n; done
+#   export LLAMA_API_KEY=<random value>   # the same value as LOCAL_API_KEY in both env files
 #   docker compose -f compose.llm.yaml up -d --wait
 #
 # Not public: the port binds to 127.0.0.1, for checks on the server and an SSH tunnel from a laptop (the eval).
-# The backends (ANALYZER=local) reach it as http://llama:8080 over the internal network llm-api, which
-# scripts/server-pull.sh also creates.
+# The backends (ANALYZER=local) reach it as http://llama:8080 over the internal networks llm-asc-prod and llm-asc-dev (one per
+# environment, so the backends do not see each other), which scripts/server-pull.sh also creates.
 
 name: llm
 
@@ -25,6 +26,8 @@ services:
     environment:
       # -hf downloads the model here on the first start (7.63 GB), then reuses it.
       LLAMA_CACHE: /models
+      # llama-server reads its API key from this variable; /health stays open for the healthcheck.
+      LLAMA_API_KEY: ${LLAMA_API_KEY:?set LLAMA_API_KEY, the same value as LOCAL_API_KEY in the env files}
     command:
       - --hf-repo
       - prism-ml/Ternary-Bonsai-2-27B-gguf
@@ -59,8 +62,8 @@ services:
       - "300"
     ports:
       - "127.0.0.1:8080:8080"
-    # default: the first start downloads the model from Hugging Face. llm-api: internal, the backends only.
-    networks: [default, llm-api]
+    # default: the first start downloads the model from Hugging Face. llm-asc-*: internal, one per backend environment.
+    networks: [default, llm-asc-prod, llm-asc-dev]
     volumes:
       - models:/models
     deploy:
@@ -89,8 +92,9 @@ services:
 
 networks:
   default: {}
-  llm-api:
-    name: llm-api
+  llm-asc-prod:
+    external: true
+  llm-asc-dev:
     external: true
 
 volumes:

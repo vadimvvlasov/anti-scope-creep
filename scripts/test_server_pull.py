@@ -157,22 +157,26 @@ class ServerPullTest(unittest.TestCase):
         self.assertEqual(code, 0, out)
         self.assertIn("Total reclaimed space: 90MB", out)
 
-    def test_existing_llm_network_is_left_alone(self):
+    def test_existing_llm_networks_are_left_alone(self):
         code, out = self.run_script(self.prod)
         self.assertEqual(code, 0, out)
-        self.assertEqual(self.calls()[0], "network inspect llm-api")
-        self.assertNotIn("network create --internal llm-api", self.calls())
+        self.assertEqual(self.calls()[:2], ["network inspect llm-asc-prod", "network inspect llm-asc-dev"])
+        self.assertFalse(any(call.startswith("network create") for call in self.calls()))
 
-    def test_missing_llm_network_is_created_internal_before_any_environment(self):
+    def test_missing_llm_networks_are_created_internal_before_any_environment(self):
         code, out = self.run_script(self.prod, FAKE_NETWORK="missing")
         self.assertEqual(code, 0, out)
-        self.assertIn("created network llm-api", out)
-        self.assertEqual(self.calls()[:2], ["network inspect llm-api", "network create --internal llm-api"])
+        self.assertIn("created network llm-asc-prod", out)
+        self.assertIn("created network llm-asc-dev", out)
+        self.assertEqual(self.calls()[:4], [
+            "network inspect llm-asc-prod", "network create --internal llm-asc-prod",
+            "network inspect llm-asc-dev", "network create --internal llm-asc-dev",
+        ])
 
     def test_llm_network_that_cannot_be_created_stops_the_run(self):
         code, out = self.run_script(self.prod, FAKE_NETWORK="missing", FAKE_FAIL="network-create")
         self.assertEqual(code, 1)
-        self.assertIn("cannot create network llm-api", out)
+        self.assertIn("cannot create network llm-asc-prod", out)
         self.assertFalse(any(call.startswith("compose") for call in self.calls()))
 
     def test_no_arguments_prints_usage(self):

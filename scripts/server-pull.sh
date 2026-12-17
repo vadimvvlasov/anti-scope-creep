@@ -70,16 +70,22 @@ update_environment() {
   fi
 }
 
-# The internal network shared by the backends and llama-server (compose.llm.yaml). compose.server.yaml needs it
-# to exist, also when ANALYZER is not local, so a missing one is created before any environment starts.
-ensure_llm_network() {
-  docker network inspect llm-api >/dev/null 2>&1 && return 0
-  if docker network create --internal llm-api >/dev/null; then
-    log "created network llm-api"
-  else
-    log "cannot create network llm-api"
-    return 1
-  fi
+# The internal networks between each backend and llama-server (compose.llm.yaml), one per environment so
+# prod and dev cannot reach each other. compose.server.yaml needs its own to exist, also when ANALYZER is not
+# local, so missing ones are created before any environment starts.
+llm_networks=(llm-asc-prod llm-asc-dev)
+
+ensure_llm_networks() {
+  local network
+  for network in "${llm_networks[@]}"; do
+    docker network inspect "$network" >/dev/null 2>&1 && continue
+    if docker network create --internal "$network" >/dev/null; then
+      log "created network $network"
+    else
+      log "cannot create network $network"
+      return 1
+    fi
+  done
 }
 
 prune_images() {
@@ -100,7 +106,7 @@ main() {
     return 1
   fi
   local status=0 env_file
-  ensure_llm_network || return 1
+  ensure_llm_networks || return 1
   for env_file in "$@"; do
     update_environment "$env_file" || status=1
   done

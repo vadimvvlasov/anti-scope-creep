@@ -9,6 +9,9 @@ from tests.database import memory_store
 from tests.fakes import FakeClock, RecordingRunner
 from tests.samples import ENGLISH_CONTRACT, TEST_JWT_SECRET
 
+# The test client connects from the trusted proxy, like the Tailscale sidecar in front of the real backend.
+PROXY_IP = "10.0.0.2"
+
 
 class Harness:
     """A test app plus handles on its collaborators."""
@@ -19,13 +22,13 @@ class Harness:
         self.settings = Settings(
             jwt_secret=TEST_JWT_SECRET, analysis_stale_after_seconds=stale_after, seed_demo_data=False,
             analysis_max_running_per_user=max_running, analysis_daily_limit_per_user=daily_limit,
-            analysis_max_resumes=max_resumes,
+            analysis_max_resumes=max_resumes, trusted_proxies=(PROXY_IP,),
         )
         self.store = memory_store()
         self.clock = FakeClock()
         self.analyzer = analyzer or StubAnalyzer()
         self.app = create_app(self.settings, self.store, self.analyzer, self.clock)
-        self.client = TestClient(self.app)
+        self.client = TestClient(self.app, client=(PROXY_IP, 50000))
 
     @property
     def context(self) -> AppContext:
