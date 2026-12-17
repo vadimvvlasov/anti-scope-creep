@@ -6,7 +6,6 @@ export const AUTHOR_NAME = "Vadim Vlasov";
 export const AUTHOR_BADGE = `Engineered by ${AUTHOR_NAME} | AI Engineer`;
 
 export const AUTHOR_LINKS = [
-  { label: "GitHub", href: "https://github.com/vadimvvlasov" },
   { label: "LinkedIn", href: "https://www.linkedin.com/in/vadim-vlasov-181503b6" },
 ] as const;
 
@@ -32,8 +31,8 @@ export const LLM_ANALYZER_ACTIVE = !STUB_ANALYZER_ACTIVE;
 export const STUB_ANALYZER_NOTICE =
   "This version uses a demonstration analyzer that returns the same sample findings for every contract. The rules below describe the analyzer that replaces it.";
 
-export const AI_DATA_POLICY_URL =
-  "https://github.com/vadimvvlasov/anti-scope-creep/blob/main/docs/ai-data-policy.md";
+/** The AI data policy page (docs/spec.md "7. AI data policy page"). */
+export const AI_DATA_POLICY_PATH = "/privacy";
 
 // Texts that change when the LLM analyzer is enabled (docs/spec.md "LLM analyzer (Groq)").
 export const QUOTE_VERIFICATION_TEXT =

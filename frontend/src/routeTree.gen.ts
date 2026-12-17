@@ -14,6 +14,7 @@ import { Route as HistoryRouteImport } from './routes/history'
 import { Route as HistorySearchRouteImport } from './routes/history-search'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as NewAnalysisRouteImport } from './routes/new-analysis'
+import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ContractsIdRouteImport } from './routes/contracts.$id'
 import { Route as SampleNameRouteImport } from './routes/sample.$name'
 
@@ -42,6 +43,11 @@ const NewAnalysisRoute = NewAnalysisRouteImport.update({
   path: '/new-analysis',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ContractsIdRoute = ContractsIdRouteImport.update({
   id: '/contracts/$id',
   path: '/contracts/$id',
@@ -59,6 +65,7 @@ export interface FileRoutesByFullPath {
   '/history-search': typeof HistorySearchRoute
   '/login': typeof LoginRoute
   '/new-analysis': typeof NewAnalysisRoute
+  '/privacy': typeof PrivacyRoute
   '/contracts/$id': typeof ContractsIdRoute
   '/sample/$name': typeof SampleNameRoute
 }
@@ -68,6 +75,7 @@ export interface FileRoutesByTo {
   '/history-search': typeof HistorySearchRoute
   '/login': typeof LoginRoute
   '/new-analysis': typeof NewAnalysisRoute
+  '/privacy': typeof PrivacyRoute
   '/contracts/$id': typeof ContractsIdRoute
   '/sample/$name': typeof SampleNameRoute
 }
@@ -78,6 +86,7 @@ export interface FileRoutesById {
   '/history-search': typeof HistorySearchRoute
   '/login': typeof LoginRoute
   '/new-analysis': typeof NewAnalysisRoute
+  '/privacy': typeof PrivacyRoute
   '/contracts/$id': typeof ContractsIdRoute
   '/sample/$name': typeof SampleNameRoute
 }
@@ -89,6 +98,7 @@ export interface FileRouteTypes {
     | '/history-search'
     | '/login'
     | '/new-analysis'
+    | '/privacy'
     | '/contracts/$id'
     | '/sample/$name'
   fileRoutesByTo: FileRoutesByTo
@@ -98,6 +108,7 @@ export interface FileRouteTypes {
     | '/history-search'
     | '/login'
     | '/new-analysis'
+    | '/privacy'
     | '/contracts/$id'
     | '/sample/$name'
   id:
@@ -107,6 +118,7 @@ export interface FileRouteTypes {
     | '/history-search'
     | '/login'
     | '/new-analysis'
+    | '/privacy'
     | '/contracts/$id'
     | '/sample/$name'
   fileRoutesById: FileRoutesById
@@ -117,6 +129,7 @@ export interface RootRouteChildren {
   HistorySearchRoute: typeof HistorySearchRoute
   LoginRoute: typeof LoginRoute
   NewAnalysisRoute: typeof NewAnalysisRoute
+  PrivacyRoute: typeof PrivacyRoute
   ContractsIdRoute: typeof ContractsIdRoute
   SampleNameRoute: typeof SampleNameRoute
 }
@@ -158,6 +171,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof NewAnalysisRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/contracts/$id': {
       id: '/contracts/$id'
       path: '/contracts/$id'
@@ -181,6 +201,7 @@ const rootRouteChildren: RootRouteChildren = {
   HistorySearchRoute: HistorySearchRoute,
   LoginRoute: LoginRoute,
   NewAnalysisRoute: NewAnalysisRoute,
+  PrivacyRoute: PrivacyRoute,
   ContractsIdRoute: ContractsIdRoute,
   SampleNameRoute: SampleNameRoute,
 }

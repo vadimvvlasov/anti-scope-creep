@@ -218,7 +218,7 @@ A user can permanently delete a contract they own when status is `done` or `fail
 The authenticated app has a top navigation bar with: **History**, **New Analysis**, **History Search**, the author badge, a **Methodology & Privacy** link, the user's email, and **Log out**.
 
 Every screen, including Login / Register, has:
-- the **author badge** in the header: `Engineered by Vadim Vlasov | AI Engineer`, with icon links to GitHub (`https://github.com/vadimvvlasov`) and LinkedIn (`https://www.linkedin.com/in/vadim-vlasov-181503b6`). Links open in a new tab (`rel="noopener noreferrer"`). On narrow screens it may shorten to `Vadim Vlasov`;
+- the **author badge** in the header: `Engineered by Vadim Vlasov | AI Engineer`, with an icon link to LinkedIn (`https://www.linkedin.com/in/vadim-vlasov-181503b6`). The shipped frontend links to no source repository. Links open in a new tab (`rel="noopener noreferrer"`). On narrow screens it may shorten to `Vadim Vlasov`;
 - a **footer** with the build version (`sha-<7 hex>` of the deployed commit, `local` in local builds) and a `Methodology & Privacy` link. Both links open the [Methodology & Privacy dialog](#6-methodology--privacy-dialog).
 
 ### 1. Login / Register
@@ -415,7 +415,7 @@ A modal dialog (a drawer on narrow screens) opened from the header and footer li
 
 > Anti-Scope Creep is designed and built by Vadim Vlasov, an ML engineer with five years of production computer vision at Agro Software (fieldstat.ai): field boundary segmentation on Sentinel-2 imagery across five countries, with pipeline stages running on Airflow and AWS. Before that, thirteen years of R&D in in-line inspection of gas pipelines. Now focused on LLM applications: RAG, agents, and evaluation.
 
-followed by the GitHub and LinkedIn links from the author badge.
+followed by the LinkedIn link from the author badge.
 
 **How the analysis works**
 
@@ -440,6 +440,16 @@ While the MVP stub analyzer is active, this section starts with:
 > - In this version, contract text is not sent to any third-party AI provider.
 
 The dialog must not claim that contract text is never stored, that it is anonymized, or that the analysis cannot be wrong. The texts that change when the LLM analyzer is enabled are listed in [LLM analyzer (Groq)](#llm-analyzer-groq) and [Local model analyzer](#local-model-analyzer).
+
+
+### 7. AI data policy page (`/privacy`)
+
+Purpose: the AI data policy, readable without signing in, so every `AI data policy` link (landing footer, Upload / Analyze, the Methodology & Privacy dialog) stays on the site.
+
+- Route `/privacy`, public, no API call. Header with the author badge and a `Log in` link, the footer with the build version.
+- The text is the user-facing part of `docs/ai-data-policy.md`, which stays the source; every line of the page is quoted verbatim from it, and a test checks that. It shows the sections for the active analyzer (`Groq`, the local model or the stub), the placeholder rules, what the application stores, and accuracy.
+- Links from the dialog close it and open the page.
+- Security headers (issue #189): the built site sends a `Content-Security-Policy` (`connect-src` limited to `'self'` and the backend origin, inline scripts only by hash), `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY` (and `frame-ancestors 'none'`) and `Referrer-Policy: strict-origin-when-cross-origin`, on Cloudflare (`_headers`) and in the compose frontend (nginx).
 
 ---
 
@@ -1410,7 +1420,7 @@ Issue #147 (audit T8), redesigned in #151 from a second Lovable draft. A static 
 - **How it works**, heading `How it works`, three steps: `Upload a PDF or paste the text of an English contract.`, `Wait a few minutes while the AI reads it.`, `Review the findings and send the email.`
 - **Privacy:** small label `Privacy`, heading `Your contract stays private`, then the [Privacy at upload](#privacy-at-upload) list for the active analyzer, verbatim, caveat included, and the Methodology & Privacy link.
 - **Closing call to action:** heading `Don't sign a contract you haven't checked.`, buttons `Try a free sample` (`/sample/net-90`) and `Analyze my contract` (`/login?tab=register`).
-- **Footer:** product name with the line `Contract review for freelancers and independent contractors.`; links `See a sample`, `Log in`, `Methodology & Privacy`, `AI data policy`; the [legal disclaimer](#legal-positioning); the version tag.
+- **Footer:** product name with the line `Contract review for freelancers and independent contractors.`; links `See a sample`, `Log in`, `Methodology & Privacy`, `AI data policy` (the `/privacy` page); the [legal disclaimer](#legal-positioning); the version tag.
 - **Not on the page:** accuracy percentages, testimonials, customer logos, the per-user limits, prices or Pro. Every claim describes what the app does today.
 - **Analytics:** no new events. The existing `pageview` of `/` carries the UTM parameters, and the funnel compares `/` → `signup_completed` per `utm_source` (`docs/analytics.md`).
 - Layout works from 390 px wide; the design follows the app (`frontend/src/styles.css`, shadcn/ui components).
