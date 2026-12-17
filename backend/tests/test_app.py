@@ -117,7 +117,7 @@ def test_settings_defaults_and_random_secret():
     first, second = Settings.from_env(env), Settings.from_env(env)
     assert first.jwt_secret and first.jwt_secret != second.jwt_secret
     assert first.analysis_stale_after_seconds == 600
-    assert first.seed_demo_data is True
+    assert first.seed_demo_data is False
 
 
 POOLED_URL = "postgresql+psycopg://u:p@ep-x-pooler.neon.tech/asc"

@@ -33,7 +33,7 @@ class Settings:
     auth_register_per_ip: int = 5
     analyzer: str = "stub"
     cors_origins: tuple[str, ...] = DEFAULT_CORS_ORIGINS
-    seed_demo_data: bool = True
+    seed_demo_data: bool = False
     version: str = DEFAULT_VERSION
     # Groq (docs/architecture.md, section 4). The key never appears in repr or logs.
     groq_api_key: str = field(default="", repr=False)
@@ -79,7 +79,7 @@ class Settings:
             auth_register_per_ip=int(env.get("AUTH_REGISTER_PER_IP", "5")),
             analyzer=analyzer,
             cors_origins=_split_origins(env.get("CORS_ORIGINS")),
-            seed_demo_data=_parse_bool(env.get("SEED_DEMO_DATA", "true")),
+            seed_demo_data=_parse_bool(env.get("SEED_DEMO_DATA", "false")),
             version=env.get("APP_VERSION", "").strip() or DEFAULT_VERSION,
             groq_api_key=env.get("GROQ_API_KEY", "").strip(),
             groq_model=env.get("GROQ_MODEL", "").strip() or "openai/gpt-oss-120b",

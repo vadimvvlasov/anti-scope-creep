@@ -21,6 +21,7 @@ logger = logging.getLogger(__name__)
 
 MAX_FILE_BYTES = 5_242_880
 MAX_TEXT_CHARS = 60_000
+MAX_PDF_PAGES = 50
 MAX_FILENAME_LENGTH = 255
 # Language detection thresholds: fewer letters than this cannot be classified reliably,
 # and the top language must reach this probability to count as "confidently detected".
@@ -138,7 +139,9 @@ def _extract_pdf(data: bytes) -> str:
         reader = PdfReader(io.BytesIO(data))
         if reader.is_encrypted:
             raise AppError(ErrorCode.ENCRYPTED_PDF_NOT_SUPPORTED)
-        text = "\n".join(page.extract_text() or "" for page in reader.pages)
+        if len(reader.pages) > MAX_PDF_PAGES:
+            raise AppError(ErrorCode.PDF_TOO_MANY_PAGES)
+        text = _page_texts(reader)
     except AppError:
         raise
     except Exception:
@@ -147,6 +150,18 @@ def _extract_pdf(data: bytes) -> str:
     if not text.strip():
         raise AppError(ErrorCode.PDF_TEXT_EXTRACTION_FAILED)
     return text
+
+
+def _page_texts(reader: PdfReader) -> str:
+    """Join page texts, stopping once the text is already over the limit (the caller then rejects it)."""
+    parts: list[str] = []
+    total = 0
+    for page in reader.pages:
+        parts.append(page.extract_text() or "")
+        total += len(parts[-1]) + 1
+        if total > MAX_TEXT_CHARS:
+            break
+    return "\n".join(parts)
 
 
 def normalize_text(text: str) -> str:

@@ -20,6 +20,8 @@ class ErrorCode(StrEnum):
     INVALID_CONTRACT_INPUT = "INVALID_CONTRACT_INPUT"
     INVALID_FILE_FORMAT = "INVALID_FILE_FORMAT"
     FILE_TOO_LARGE = "FILE_TOO_LARGE"
+    REQUEST_TOO_LARGE = "REQUEST_TOO_LARGE"
+    PDF_TOO_MANY_PAGES = "PDF_TOO_MANY_PAGES"
     CONTRACT_TOO_LARGE = "CONTRACT_TOO_LARGE"
     ENCRYPTED_PDF_NOT_SUPPORTED = "ENCRYPTED_PDF_NOT_SUPPORTED"
     UNPARSEABLE_PDF = "UNPARSEABLE_PDF"
@@ -48,6 +50,8 @@ _DEFAULTS: dict[ErrorCode, tuple[int, str]] = {
     ErrorCode.INVALID_CONTRACT_INPUT: (422, "Provide either a file or pasted text, not both."),
     ErrorCode.INVALID_FILE_FORMAT: (422, "Only PDF and TXT files are supported."),
     ErrorCode.FILE_TOO_LARGE: (422, "The file is larger than 5 MB."),
+    ErrorCode.REQUEST_TOO_LARGE: (413, "The request is too large."),
+    ErrorCode.PDF_TOO_MANY_PAGES: (422, "The PDF has more than 50 pages."),
     ErrorCode.CONTRACT_TOO_LARGE: (422, "The contract text is longer than 60,000 characters."),
     ErrorCode.ENCRYPTED_PDF_NOT_SUPPORTED: (422, "Password-protected PDFs are not supported."),
     ErrorCode.UNPARSEABLE_PDF: (422, "The PDF could not be read."),
@@ -144,7 +148,9 @@ async def _validation_error_handler(_: Request, exc: RequestValidationError) -> 
 async def _http_error_handler(_: Request, exc: StarletteHTTPException) -> JSONResponse:
     fallback = ErrorCode.INTERNAL_ERROR if exc.status_code >= 500 else ErrorCode.VALIDATION_ERROR
     code = _HTTP_STATUS_CODES.get(exc.status_code, fallback)
-    response = error_response(exc.status_code, code, _DEFAULTS[code][1])
+    # A multipart body with too many parts is a 400 in Starlette; the spec has no 400, it is a validation error.
+    status_code = 422 if exc.status_code == 400 else exc.status_code
+    response = error_response(status_code, code, _DEFAULTS[code][1])
     response.headers.update(exc.headers or {})
     return response
 

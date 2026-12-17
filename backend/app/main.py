@@ -11,8 +11,10 @@ from uuid import UUID
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from starlette.formparsers import MultiPartParser
+from starlette.requests import Request
 
 from app.auth_limits import AuthLimiter
+from app.body_limit import BodySizeLimitMiddleware
 from app.analyzer import Analyzer, build_analyzer
 from app.config import Settings
 from app.context import AppContext, Clock, utc_now
@@ -28,6 +30,8 @@ from app.store import SqlStore, Store
 # Keep uploads up to the size limit in memory instead of spooling them to a temp file:
 # the raw binary must never be written anywhere (docs/spec.md "Original uploaded binary").
 MultiPartParser.spool_max_size = MAX_FILE_BYTES + 1
+# POST /contracts takes one file and a few text fields (text, title, goal); Starlette allows 1000 of each.
+Request.form.__kwdefaults__.update(max_files=1, max_fields=5)
 
 
 async def _startup_analyses(context: AppContext, pending_runs: list[tuple[UUID, UUID]]) -> None:
@@ -81,6 +85,8 @@ def create_app(
         title="Anti-Scope Creep API", version="0.1.0", lifespan=_lifespan(context, pending_runs, stop_telemetry)
     )
     app.state.context = context
+    # Inside CORS (so the browser can read the 413) and outside routing and body parsing.
+    app.add_middleware(BodySizeLimitMiddleware)
     app.add_middleware(
         CORSMiddleware,
         allow_origins=list(settings.cors_origins),
