@@ -1,0 +1,78 @@
+{
+ "id": "cuad:XinhuaSportsEntertainmentLtd_20070221_F-1_EX-99.4_645553_EX-99.4_Content License Agreement",
+ "chars": 19128,
+ "findings": [
+  {
+   "category": "unfavorable_payment_terms",
+   "risk_level": "high",
+   "quoted_text": "The first instalment will be      effect on condition that XFN can raise at least US$1.1 million additional      funding in 2002.",
+   "start": 9574,
+   "end": 9703
+  },
+  {
+   "category": "one_sided_termination",
+   "risk_level": "low",
+   "quoted_text": "8.1  XFN may terminate this Agreement by giving thirty (30) days written notice      to the CEIS.",
+   "start": 13208,
+   "end": 13305
+  }
+ ],
+ "email": true,
+ "seconds": 58.3,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 6613,
+   "prompt_tokens": 4652,
+   "output_tokens": 1961,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 21.79,
+   "content": {
+    "findings": [
+     {
+      "category": "unfavorable_payment_terms",
+      "risk_level": "high",
+      "quoted_text": "The first instalment will be      effect on condition that [PARTY_C] can raise at least US$1.1 million additional      funding in 2002.",
+      "explanation": "Your right to the first instalment of US$220,000 depends on the other side raising extra funding, which is entirely within its control. If that funding never happens, you have no clear, unconditional right to be paid.",
+      "suggested_change": "The first instalment shall be payable on the date specified in this Clause 4 without any condition, and the Licensee's obligation to pay each instalment shall not depend on the raising of any financing or on any other event."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "contract_findings",
+   "tokens": 6320,
+   "prompt_tokens": 3410,
+   "output_tokens": 2910,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 31.75,
+   "content": {
+    "findings": [
+     {
+      "category": "one_sided_termination",
+      "risk_level": "low",
+      "quoted_text": "8.1  [PARTY_C] may terminate this Agreement by giving thirty (30) days written notice      to the CEIS.",
+      "explanation": "Only the client side (the party paying for the Content) can walk away from this 20-year deal without any reason, on 30 days' notice; you have no equivalent right, and your only security is the ability to keep fees for the time already elapsed (clause 8.3(b) even requires you to refund prepayments for the unexpired term plus interest).",
+      "suggested_change": "Either Party may terminate this Agreement by giving thirty (30) days written notice to the other Party, and in that event the Contractor shall retain all sums payable in respect of the period of the Agreement already performed up to the effective date of termination."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "client_email",
+   "tokens": 959,
+   "prompt_tokens": 513,
+   "output_tokens": 446,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 4.73,
+   "content": {
+    "subject": "Proposed changes to the agreement",
+    "body": "Thank you for sending the agreement through. I have read it carefully and it looks good overall, but I would like to raise one point before signing:\n\n- The relevant clause makes the first instalment (US$220,000) conditional on the other party raising at least US$1.1 million in additional funding. In plain terms, my right to that payment depends on something entirely outside my control, so if that funding does not go ahead I would have no firm, unconditional right to be paid for work already delivered. I would suggest wording it so that the first instalment is payable on the date specified in that clause without any condition, and so that the obligation to pay each instalment does not depend on the raising of any financing or on any other event.\n\nI hope that is an easy adjustment, and I am happy to discuss it if that is simpler. Thanks very much for your understanding."
+   }
+  }
+ ],
+ "dropped": []
+}

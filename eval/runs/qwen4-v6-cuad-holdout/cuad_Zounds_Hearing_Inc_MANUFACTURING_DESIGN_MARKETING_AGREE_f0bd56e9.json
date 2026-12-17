@@ -1,0 +1,70 @@
+{
+ "id": "cuad:Zounds Hearing, Inc. - MANUFACTURING DESIGN MARKETING AGREEMENT",
+ "chars": 47001,
+ "findings": [],
+ "email": false,
+ "seconds": 88.8,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 5253,
+   "prompt_tokens": 4250,
+   "output_tokens": 1003,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 12.13,
+   "content": {
+    "findings": []
+   }
+  },
+  {
+   "schema": "contract_findings",
+   "tokens": 6164,
+   "prompt_tokens": 3535,
+   "output_tokens": 2629,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 28.2,
+   "content": {
+    "findings": []
+   }
+  },
+  {
+   "schema": "contract_findings",
+   "tokens": 5935,
+   "prompt_tokens": 4267,
+   "output_tokens": 1668,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 19.29,
+   "content": {
+    "findings": []
+   }
+  },
+  {
+   "schema": "contract_findings",
+   "tokens": 6849,
+   "prompt_tokens": 4332,
+   "output_tokens": 2517,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 26.39,
+   "content": {
+    "findings": []
+   }
+  },
+  {
+   "schema": "contract_findings",
+   "tokens": 3045,
+   "prompt_tokens": 2926,
+   "output_tokens": 119,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 2.7,
+   "content": {
+    "findings": []
+   }
+  }
+ ],
+ "dropped": []
+}

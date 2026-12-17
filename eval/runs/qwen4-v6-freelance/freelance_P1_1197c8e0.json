@@ -1,0 +1,78 @@
+{
+ "id": "freelance:P1",
+ "chars": 19386,
+ "findings": [
+  {
+   "category": "unfavorable_payment_terms",
+   "risk_level": "high",
+   "quoted_text": "Invoices are payable Net 90.",
+   "start": 3810,
+   "end": 3838
+  },
+  {
+   "category": "unfavorable_payment_terms",
+   "risk_level": "high",
+   "quoted_text": "Payment period: Net 90",
+   "start": 13003,
+   "end": 13025
+  }
+ ],
+ "email": true,
+ "seconds": 20.9,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 6374,
+   "prompt_tokens": 4370,
+   "output_tokens": 2004,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 13.36,
+   "content": {
+    "findings": [
+     {
+      "category": "unfavorable_payment_terms",
+      "risk_level": "high",
+      "quoted_text": "Invoices are payable Net 90.",
+      "explanation": "You wait about three months after invoicing before the money is due, which ties up your cash for the whole project and pushes your pay well past the 30-day norm.",
+      "suggested_change": "Invoices are payable within 30 days of the invoice date."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "contract_findings",
+   "tokens": 4275,
+   "prompt_tokens": 3560,
+   "output_tokens": 715,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 5.26,
+   "content": {
+    "findings": [
+     {
+      "category": "unfavorable_payment_terms",
+      "risk_level": "high",
+      "quoted_text": "Payment period: Net 90",
+      "explanation": "You have to wait about three months after each invoice or milestone before being paid, which means you fund the work for a long period and carry the risk of non-payment. This is far beyond normal payment terms.",
+      "suggested_change": "Payment period: Net 30 from the date of the Contractor's invoice for each deposit or milestone."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "client_email",
+   "tokens": 860,
+   "prompt_tokens": 538,
+   "output_tokens": 322,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 2.28,
+   "content": {
+    "subject": "Proposed changes to the agreement",
+    "body": "Hi there,\n\nThank you for sending the agreement over — I'm glad we're close to wrapping things up. Before I sign, I'd like to raise two points from the relevant clauses and suggest some adjustments.\n\n- The relevant clause sets payment terms at Net 90. In plain terms, this means waiting roughly three months after an invoice is issued before the money is due, which ties up cash for the duration of the project. Could we change this to: \"Invoices are payable within 30 days of the invoice date.\"\n- A second clause in the agreement also states a payment period of Net 90, meaning each deposit or milestone would take about three months to be paid, so I would be funding the work for an extended period. I'd propose amending it to read: \"Payment period: Net 30 from the date of the Contractor's invoice for each deposit or milestone.\"\n\nBoth changes simply bring the terms in line with the 30-day period I normally work with, and I'm happy to discuss if another arrangement works better for you. Just let me know and I'll sign straight away.\n\nThanks so much, and looking forward to getting started!"
+   }
+  }
+ ],
+ "dropped": []
+}

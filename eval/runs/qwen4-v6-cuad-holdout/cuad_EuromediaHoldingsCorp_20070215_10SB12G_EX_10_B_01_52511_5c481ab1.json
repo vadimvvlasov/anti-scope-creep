@@ -1,0 +1,104 @@
+{
+ "id": "cuad:EuromediaHoldingsCorp_20070215_10SB12G_EX-10.B(01)_525118_EX-10.B(01)_Content License Agreement",
+ "chars": 30050,
+ "findings": [
+  {
+   "category": "scope_creep",
+   "risk_level": "low",
+   "quoted_text": "In carrying out its obligations hereunder, Licensor agrees to comply with Rogers' technical standards for materials, as specified by Rogers from time to time.",
+   "start": 9512,
+   "end": 9670
+  },
+  {
+   "category": "one_sided_termination",
+   "risk_level": "medium",
+   "quoted_text": "Notwithstanding any other provision of this Agreement, Rogers may terminate this Agreement, at any time, upon sixty (60) days' prior written notice to Licensor.",
+   "start": 16706,
+   "end": 16866
+  },
+  {
+   "category": "scope_creep",
+   "risk_level": "low",
+   "quoted_text": "Licensor, at its sole expense and on a timely basis, shall provide complete, accurate and informative listing and descriptive information in respect of each Licensed Program selected for distribution and exhibition by Rogers hereunder (including, without limitation, synopsis, theme, rating, closed captioning and such other information as may be appropriate or otherwise required by Rogers) to Rogers' graphic user interface (\"GUI\") or electronic programming guide provider (\"EPG\"), as the case may be, as designated by Rogers from time to time.",
+   "start": 11700,
+   "end": 12246
+  }
+ ],
+ "email": true,
+ "seconds": 109.6,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 10272,
+   "prompt_tokens": 4272,
+   "output_tokens": 6000,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 77.4,
+   "content": {
+    "findings": [
+     {
+      "category": "scope_creep",
+      "risk_level": "low",
+      "quoted_text": "In carrying out its obligations hereunder, Licensor agrees to comply with Rogers' technical standards for materials, as specified by Rogers from time to time.",
+      "explanation": "The Client can change its technical standards at any time and you must meet whatever is specified at your own cost, with no way to bill for re-encoding or re-doing work. The deliverables are otherwise described, so this is a contained but real exposure to unpaid extra work.",
+      "suggested_change": "In carrying out its obligations hereunder, the Contractor shall comply with the technical standards for materials specified by the Client in writing as of the Effective Date, and any later change to those standards shall apply only if the parties agree in writing on the additional costs and schedule that the change requires."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "contract_findings",
+   "tokens": 7806,
+   "prompt_tokens": 4235,
+   "output_tokens": 3571,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 23.54,
+   "content": {
+    "findings": [
+     {
+      "category": "one_sided_termination",
+      "risk_level": "medium",
+      "quoted_text": "Notwithstanding any other provision of this Agreement, Rogers may terminate this Agreement, at any time, upon sixty (60) days' prior written notice to Licensor.",
+      "explanation": "Only Rogers can walk away from the deal without any reason, on 60 days' notice, and nothing in this text pays you for work already done or costs you have already committed (your marketing allowance, production fund and encoding costs). Your only other exit rights are for the other side's breach or insolvency.",
+      "suggested_change": "Either party may terminate this Agreement without cause upon sixty (60) days' prior written notice to the other party, and upon any such termination the Client shall pay the Contractor all amounts earned for services performed and all costs irrevocably committed before the effective date of termination."
+     },
+     {
+      "category": "scope_creep",
+      "risk_level": "low",
+      "quoted_text": "Licensor, at its sole expense and on a timely basis, shall provide complete, accurate and informative listing and descriptive information in respect of each Licensed Program selected for distribution and exhibition by Rogers hereunder (including, without limitation, synopsis, theme, rating, closed captioning and such other information as may be appropriate or otherwise required by Rogers) to Rogers' graphic user interface (\"GUI\") or electronic programming guide provider (\"EPG\"), as the case may be, as designated by Rogers from time to time.",
+      "explanation": "Beyond the listed items, Rogers can ask for \"such other information\" it considers appropriate and you must supply it at your own cost, with no mechanism to charge for the extra work or to limit how much is asked of you.",
+      "suggested_change": "The Contractor shall, at its expense, provide the listing and descriptive information set out in this Section (synopsis, theme, rating, closed captioning and similar metadata) for each Licensed Program in the format and within the timeframes reasonably requested by the Client; any additional information or deliverables requested by the Client beyond the foregoing shall be supplied only upon a written change order signed by both parties setting out the additional fees and timing."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "contract_findings",
+   "tokens": 4493,
+   "prompt_tokens": 4012,
+   "output_tokens": 481,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 4.42,
+   "content": {
+    "findings": []
+   }
+  },
+  {
+   "schema": "client_email",
+   "tokens": 1167,
+   "prompt_tokens": 535,
+   "output_tokens": 632,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 4.17,
+   "content": {
+    "subject": "Proposed changes to the agreement",
+    "body": "Hi,\n\nThank you for sending the agreement through — I've read it over carefully and I'm very keen to move ahead. There is just one point I'd like to raise before signing:\n\n- The relevant clause currently gives only one party the right to end the agreement without giving any reason, on sixty days' notice, and it says nothing about what happens to work already carried out or costs already incurred. In practical terms, if the agreement were terminated, I could be left carrying expenses that were committed in advance of the work, such as marketing, production and encoding costs. I'd propose that the right be mutual, so that either party may terminate this agreement without cause upon sixty (60) days' prior written notice to the other party, and that upon any such termination the Client pays the Contractor all amounts earned for services performed and all costs irrevocably committed before the effective date of termination.\n\nThat's the only change I'd suggest, and I'm sure we can find wording that works well for both sides. Happy to get on a quick call if that's easier than going back and forth by email.\n\nThanks so much for considering it.\n\nKind regards,"
+   }
+  }
+ ],
+ "dropped": []
+}

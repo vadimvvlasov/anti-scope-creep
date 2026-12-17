@@ -1,0 +1,78 @@
+{
+ "id": "cuad:VgrabCommunicationsInc_20200129_10-K_EX-10.33_11958828_EX-10.33_Development Agreement",
+ "chars": 14822,
+ "findings": [
+  {
+   "category": "ip_transfer_before_payment",
+   "risk_level": "high",
+   "quoted_text": "All Intellectual Property during the project is owned by VAL, and will be turned over to VAL at the conclusion of the project by Developer and after the fulfillment of all commercial obligations by the VAL. All rights and title to Duesey Coffee Intellectual Property created pursuant to the Project shall belong to VAL and shall be subject to the terms and conditions of this Agreement.",
+   "start": 8849,
+   "end": 9235
+  },
+  {
+   "category": "ip_transfer_before_payment",
+   "risk_level": "high",
+   "quoted_text": "In case Developer terminates the agreement, it shall handover the entire project related IPR, work done till date to VAL.",
+   "start": 11417,
+   "end": 11538
+  }
+ ],
+ "email": true,
+ "seconds": 76.5,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 8065,
+   "prompt_tokens": 4259,
+   "output_tokens": 3806,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 37.55,
+   "content": {
+    "findings": [
+     {
+      "category": "ip_transfer_before_payment",
+      "risk_level": "high",
+      "quoted_text": "All Intellectual Property during the project is owned by VAL, and will be turned over to VAL at the conclusion of the project by Developer and after the fulfillment of all commercial obligations by the VAL. All rights and title to Duesey Coffee Intellectual Property created pursuant to the Project shall belong to VAL and shall be subject to the terms and conditions of this Agreement.",
+      "explanation": "This says the IP is the client's property while the project is still running and that everything you create under the project belongs to the client, so ownership passes as you build rather than when you are paid. The later promise to hand over only after all commercial obligations are met does not fix this, because the client already owns the work during the project, including if payment never happens.",
+      "suggested_change": "All Intellectual Property created by the Contractor pursuant to the Project shall vest in the Client upon the Contractor's receipt of full payment of all amounts due under this Agreement, and the Contractor shall deliver the completed work product to the Client upon such full payment; until full payment is received, the Contractor retains all rights and title in the work product."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "contract_findings",
+   "tokens": 5948,
+   "prompt_tokens": 3214,
+   "output_tokens": 2734,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 27.26,
+   "content": {
+    "findings": [
+     {
+      "category": "ip_transfer_before_payment",
+      "risk_level": "high",
+      "quoted_text": "In case Developer terminates the agreement, it shall handover the entire project related IPR, work done till date to VAL.",
+      "explanation": "If you end the agreement, you must give up all project intellectual property and everything you have built, and this clause never says you get paid for that work. Only the client's own termination clause promises you a pro-rata fee, so you could hand over your work product with no payment guaranteed.",
+      "suggested_change": "If the Developer terminates this Agreement, the Developer shall hand over the project intellectual property and all work completed to that date only after the Client has paid in full all fees due for the work performed up to the date of termination."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "client_email",
+   "tokens": 1530,
+   "prompt_tokens": 752,
+   "output_tokens": 778,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 11.65,
+   "content": {
+    "subject": "Proposed changes to the agreement",
+    "body": "Hi,\n\nThanks for sending the agreement over — I've read through it and I'm happy to move ahead. There are two points I'd like to raise before signing, each with a suggested revision.\n\n- The relevant clause says all intellectual property is owned by the client during the project and that everything created under the project belongs to the client, with handover only after commercial obligations are met. As written, ownership appears to pass as the work is created rather than when payment is made, so the later handover promise doesn't fix that. I'd suggest revising it so that intellectual property created under the project vests in the client upon my receipt of full payment of all amounts due under the agreement, with the completed work product delivered at that point, and that until full payment is received I retain all rights and title in the work product.\n\n- The relevant clause provides that if I terminate the agreement, I hand over all project-related intellectual property and all work completed to date, but it doesn't mention payment for that work. I'd suggest adding that any handover of intellectual property and completed work on termination takes place only after all fees due for work performed up to the date of termination have been paid in full.\n\nNeither point is meant to be a hurdle — I think they simply make the link between payment and ownership clearer for both sides. Happy to talk it through if that's easier.\n\nThanks again, and I look forward to your thoughts."
+   }
+  }
+ ],
+ "dropped": []
+}

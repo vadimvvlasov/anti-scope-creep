@@ -1,0 +1,92 @@
+{
+ "id": "freelance:I2",
+ "chars": 19552,
+ "findings": [
+  {
+   "category": "unfavorable_payment_terms",
+   "risk_level": "high",
+   "quoted_text": "Invoices are payable Net 90.",
+   "start": 3976,
+   "end": 4004
+  },
+  {
+   "category": "scope_creep",
+   "risk_level": "low",
+   "quoted_text": "Any material change to scope, assumptions, dependencies, technical requirements, or delivery sequence should be documented in writing. A change request may describe additional fees, revised dates, or other effects before the changed work begins.",
+   "start": 2021,
+   "end": 2266
+  },
+  {
+   "category": "unfavorable_payment_terms",
+   "risk_level": "high",
+   "quoted_text": "Payment period: Net 90",
+   "start": 13169,
+   "end": 13191
+  }
+ ],
+ "email": true,
+ "seconds": 106.1,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 14157,
+   "prompt_tokens": 4405,
+   "output_tokens": 9752,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 91.18,
+   "content": {
+    "findings": [
+     {
+      "category": "unfavorable_payment_terms",
+      "risk_level": "high",
+      "quoted_text": "Invoices are payable Net 90.",
+      "explanation": "Payment is due 90 days after the invoice, which is much later than 30 days and creates a long credit period for the Client.",
+      "suggested_change": "Invoices are payable within 30 days after the Client's receipt of a correct invoice."
+     },
+     {
+      "category": "scope_creep",
+      "risk_level": "low",
+      "quoted_text": "Any material change to scope, assumptions, dependencies, technical requirements, or delivery sequence should be documented in writing. A change request may describe additional fees, revised dates, or other effects before the changed work begins.",
+      "explanation": "This only says changes should be documented and that a change request may include extra fees, so the Client could request changed work without agreeing to pay for it.",
+      "suggested_change": "Any material change to scope, assumptions, dependencies, technical requirements, or delivery sequence must be documented in a written change order signed by both parties, and the Client will pay the additional fees stated in the change order before the changed work begins."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "contract_findings",
+   "tokens": 4368,
+   "prompt_tokens": 3560,
+   "output_tokens": 808,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 8.44,
+   "content": {
+    "findings": [
+     {
+      "category": "unfavorable_payment_terms",
+      "risk_level": "high",
+      "quoted_text": "Payment period: Net 90",
+      "explanation": "Each invoice (including the deposit and the milestones) is payable only within 90 days, which is far beyond the usual 30 days. You would be financing the project for about three months per payment, and Section 22 confirms this figure stays in place even if timetables are revised.",
+      "suggested_change": "Payment period: Net 30 from the date the Client receives a correct invoice for each milestone."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "client_email",
+   "tokens": 1250,
+   "prompt_tokens": 556,
+   "output_tokens": 694,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 6.39,
+   "content": {
+    "subject": "Proposed changes to the agreement",
+    "body": "Thank you for sending the agreement through. I've read it carefully and I'm glad to move ahead; before I sign, there are two points about payment timing I'd like to raise.\n\n- The relevant clause states that invoices are payable Net 90. In plain terms, payment would arrive 90 days after each invoice, which is well beyond the 30 days I normally work to, and it means I would be covering the cost of each payment for about three months. I'd propose the wording: \"Invoices are payable within 30 days after the Client's receipt of a correct invoice.\"\n\n- The relevant clause also sets the payment period as Net 90 for every invoice, including the deposit and each milestone, and a separate section confirms that this 90-day term still applies even if the project timetable is revised. That would mean financing the project for roughly three months on each payment, including at the outset. I'd propose the wording: \"Payment period: Net 30 from the date the Client receives a correct invoice for each milestone.\"\n\nNeither change is intended to slow things down; I just want the payment timing to work for both sides. I'm happy to talk it through if that's easier, and I can sign as soon as these points are agreed. Many thanks for your understanding."
+   }
+  }
+ ],
+ "dropped": []
+}

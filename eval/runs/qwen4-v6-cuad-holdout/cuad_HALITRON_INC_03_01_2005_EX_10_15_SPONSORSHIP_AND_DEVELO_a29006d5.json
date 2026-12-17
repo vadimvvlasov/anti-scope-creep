@@ -1,0 +1,119 @@
+{
+ "id": "cuad:HALITRON,INC_03_01_2005-EX-10.15-SPONSORSHIP AND DEVELOPMENT AGREEMENT",
+ "chars": 30102,
+ "findings": [
+  {
+   "category": "scope_creep",
+   "risk_level": "medium",
+   "quoted_text": "Smith agrees to cooperate, consult with and aid TDA in connection with the development of TDA's \"Golf Instruction Related Product\" (hereinafter defined) and the advertising, marketing and publicity thereof. As used herein, the term \"Golf Instruction Related Product\" shall mean any interactive entertainment software product related to golf instruction which is produced and released during the \"Term\" (hereinafter defined in Section 5.1) and which may be published in multiple versions (e.g., versions for play on handheld mobile devices (including cell phones), for sale in any and all territories.",
+   "start": 876,
+   "end": 1476
+  },
+  {
+   "category": "unfavorable_payment_terms",
+   "risk_level": "medium",
+   "quoted_text": "Payments shall be made 15 days from the end of each\n\n                                       2\n\nquarter.",
+   "start": 7929,
+   "end": 8032
+  },
+  {
+   "category": "ip_transfer_before_payment",
+   "risk_level": "high",
+   "quoted_text": "All right, title and interest in and to the Results and Proceeds and to the Advertising Materials (as defined below) shall be and remain the absolute property of TDA forever (but which may only be used during the Term and, subject to the limitations and conditions set forth in this Agreement, thereafter).",
+   "start": 16228,
+   "end": 16534
+  },
+  {
+   "category": "unfavorable_payment_terms",
+   "risk_level": "medium",
+   "quoted_text": "Payments shall be made 15 days from the end of each quarter.",
+   "start": 28847,
+   "end": 28907
+  }
+ ],
+ "email": true,
+ "seconds": 188.5,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 10528,
+   "prompt_tokens": 4613,
+   "output_tokens": 5915,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 59.34,
+   "content": {
+    "findings": [
+     {
+      "category": "scope_creep",
+      "risk_level": "medium",
+      "quoted_text": "Smith agrees to cooperate, consult with and aid TDA in connection with the development of TDA's \"Golf Instruction Related Product\" (hereinafter defined) and the advertising, marketing and publicity thereof. As used herein, the term \"Golf Instruction Related Product\" shall mean any interactive entertainment software product related to golf instruction which is produced and released during the \"Term\" (hereinafter defined in Section 5.1) and which may be published in multiple versions (e.g., versions for play on handheld mobile devices (including cell phones), for sale in any and all territories.",
+      "explanation": "Your duty to cooperate, consult and help automatically grows to cover every golf-related software product TDA releases during the three-year term, in every version and in every territory, with no extra fee and no way to say no to the added work. There is no change-order process, so the client can keep adding products, versions or markets and expect the same cooperation from you for the same fixed package.",
+      "suggested_change": "The Contractor agrees to cooperate, consult with and assist the Client in connection with the development, marketing and publicity of the products identified in a schedule agreed by both parties, and any additional product, version or territory added after the Effective Date shall require a written change order signed by both parties describing the additional services and the additional fee payable for them."
+     },
+     {
+      "category": "unfavorable_payment_terms",
+      "risk_level": "medium",
+      "quoted_text": "Payments shall be made 15 days from the end of each\n\n2\n\nquarter.",
+      "explanation": "Money owed is held until the quarter ends and is then paid 15 days later, so amounts earned at the start of a quarter can sit unpaid for roughly four months, far beyond 30 days.",
+      "suggested_change": "All payments due under this Agreement shall be made within thirty (30) days after the end of the calendar month in which the related sales occurred."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "contract_findings",
+   "tokens": 12343,
+   "prompt_tokens": 4367,
+   "output_tokens": 7976,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 77.85,
+   "content": {
+    "findings": [
+     {
+      "category": "ip_transfer_before_payment",
+      "risk_level": "high",
+      "quoted_text": "All right, title and interest in and to the Results and Proceeds and to the Advertising Materials (as defined below) shall be and remain the absolute property of TDA forever (but which may only be used during the Term and, subject to the limitations and conditions set forth in this Agreement, thereafter).",
+      "explanation": "This says the Results, Proceeds and Advertising Materials are TDA's absolute property forever, with no condition that you be paid in full. That means your work product can become the client's property before you have received payment.",
+      "suggested_change": "All right, title and interest in and to the Results and Proceeds and to the Advertising Materials shall transfer to the Client only upon the Client's payment in full of all amounts due to the Contractor under this Agreement."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "contract_findings",
+   "tokens": 7058,
+   "prompt_tokens": 3122,
+   "output_tokens": 3936,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 42.34,
+   "content": {
+    "findings": [
+     {
+      "category": "unfavorable_payment_terms",
+      "risk_level": "medium",
+      "quoted_text": "Payments shall be made 15 days from the end of each quarter.",
+      "explanation": "You are not paid until the quarter in which the money was earned has closed, plus 15 more days, so payment for work done early in a quarter can arrive nearly four months later. That is a deferral well beyond a normal 30-day payment window and leaves you financing the client's billing cycle.",
+      "suggested_change": "All amounts due shall be invoiced monthly and paid by the Client within thirty (30) days of the date of the applicable invoice."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "client_email",
+   "tokens": 1976,
+   "prompt_tokens": 1079,
+   "output_tokens": 897,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 8.93,
+   "content": {
+    "subject": "Proposed changes to the agreement",
+    "body": "Hello,\n\nThank you for sending the agreement through. I have read it carefully and have a few points I would like to raise before signing. In each case I have suggested wording that I hope we can settle on:\n\n- The relevant clause on cooperation currently extends to any golf-related software product released during the term, in every version and in every territory, for the same fee and with no way to decline the additional work. I would suggest limiting the duty to the products listed in a schedule agreed by both parties, with any product, version or territory added after the effective date requiring a written change order signed by both parties that sets out the additional services and the additional fee.\n\n- The relevant clause on payment states that amounts are paid 15 days after the end of each quarter, so money earned early in a quarter can remain unpaid for close to four months. I would suggest that all amounts due be paid within thirty days after the end of the calendar month in which the related sales occurred.\n\n- The relevant clause on ownership describes the results, proceeds and advertising materials as the client's absolute property, with no link to payment being received. I would suggest that the transfer of those rights take effect only once the client has paid in full all amounts due under the agreement.\n\n- The relevant clause on payment timing has the same effect of deferring payment until the quarter closes plus 15 days, which is well outside a normal 30-day window. I would suggest invoicing monthly and paying within thirty days of the date of the applicable invoice.\n\nNone of these points changes the scope or value of the work I have agreed to take on, and I am happy to discuss any of them by call if that is easier. Thank you for considering the changes, and I look forward to getting started.\n\nBest regards,"
+   }
+  }
+ ],
+ "dropped": []
+}

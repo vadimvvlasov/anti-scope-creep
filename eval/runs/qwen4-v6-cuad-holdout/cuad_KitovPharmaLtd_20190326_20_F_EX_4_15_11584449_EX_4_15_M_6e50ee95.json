@@ -1,0 +1,82 @@
+{
+ "id": "cuad:KitovPharmaLtd_20190326_20-F_EX-4.15_11584449_EX-4.15_Manufacturing Agreement",
+ "chars": 57436,
+ "findings": [],
+ "email": false,
+ "seconds": 71.2,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 5552,
+   "prompt_tokens": 4737,
+   "output_tokens": 815,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 7.47,
+   "content": {
+    "findings": []
+   }
+  },
+  {
+   "schema": "contract_findings",
+   "tokens": 5165,
+   "prompt_tokens": 4140,
+   "output_tokens": 1025,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 8.76,
+   "content": {
+    "findings": []
+   }
+  },
+  {
+   "schema": "contract_findings",
+   "tokens": 9127,
+   "prompt_tokens": 4111,
+   "output_tokens": 5016,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 36.78,
+   "content": {
+    "findings": []
+   }
+  },
+  {
+   "schema": "contract_findings",
+   "tokens": 4148,
+   "prompt_tokens": 3911,
+   "output_tokens": 237,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 3.3,
+   "content": {
+    "findings": []
+   }
+  },
+  {
+   "schema": "contract_findings",
+   "tokens": 5681,
+   "prompt_tokens": 4302,
+   "output_tokens": 1379,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 11.25,
+   "content": {
+    "findings": []
+   }
+  },
+  {
+   "schema": "contract_findings",
+   "tokens": 3643,
+   "prompt_tokens": 3369,
+   "output_tokens": 274,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 3.54,
+   "content": {
+    "findings": []
+   }
+  }
+ ],
+ "dropped": []
+}

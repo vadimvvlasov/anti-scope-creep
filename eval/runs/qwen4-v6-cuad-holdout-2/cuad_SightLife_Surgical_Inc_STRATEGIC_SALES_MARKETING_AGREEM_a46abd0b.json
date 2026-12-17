@@ -1,0 +1,103 @@
+{
+ "id": "cuad:SightLife Surgical, Inc. - STRATEGIC SALES _ MARKETING AGREEMENT",
+ "chars": 23895,
+ "findings": [
+  {
+   "category": "ip_transfer_before_payment",
+   "risk_level": "high",
+   "quoted_text": "Surgical agrees that all Work Product shall be the sole and exclusive property of Imprimis.",
+   "start": 4498,
+   "end": 4589
+  },
+  {
+   "category": "unfavorable_payment_terms",
+   "risk_level": "medium",
+   "quoted_text": "Within sixty (60) days after the end of each calendar quarter during the Term, Imprimis shall deliver to Surgical a report setting forth for such calendar quarter the calculation of the applicable Sales Commission due under this Agreement for the sale of the Product (as defined in the SOW). Imprimis shall remit the total Sales Commission payments due for the sale of Product during such calendar quarter at the time such report is made.",
+   "start": 3246,
+   "end": 3684
+  },
+  {
+   "category": "one_sided_termination",
+   "risk_level": "low",
+   "quoted_text": "Surgical shall immediately cease to provide any further Services under this Agreement and/or any applicable SOW upon receipt of notice from Imprimis that Imprimis is terminating this Agreement and/or such SOW. Upon termination of this Agreement and/or such SOW, Surgical shall be entitled to payment for Services completed prior to such termination. Thereafter, Imprimis shall owe Surgical no further amounts or obligations in law or equity.",
+   "start": 2468,
+   "end": 2909
+  }
+ ],
+ "email": true,
+ "seconds": 68.9,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 6774,
+   "prompt_tokens": 3992,
+   "output_tokens": 2782,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 27.09,
+   "content": {
+    "findings": [
+     {
+      "category": "ip_transfer_before_payment",
+      "risk_level": "high",
+      "quoted_text": "Surgical agrees that all Work Product shall be the sole and exclusive property of Imprimis.",
+      "explanation": "Anything you make, discover or develop that falls under this definition becomes the client's property as it is created, with no link to whether you have been paid. The later promises to hand over files do not change this, so the client owns your work even if commissions are never paid.",
+      "suggested_change": "All Work Product shall be the sole and exclusive property of the Client, provided that ownership of each item of Work Product shall transfer to the Client only upon the Client's payment in full of all amounts due to the Contractor in respect of the Services relating to that item."
+     },
+     {
+      "category": "unfavorable_payment_terms",
+      "risk_level": "medium",
+      "quoted_text": "Within sixty (60) days after the end of each calendar quarter during the Term, Imprimis shall deliver to Surgical a report setting forth for such calendar quarter the calculation of the applicable Sales Commission due under this Agreement for the sale of the Product (as defined in the SOW). Imprimis shall remit the total Sales Commission payments due for the sale of Product during such calendar quarter at the time such report is made.",
+      "explanation": "Your money is only counted and paid once the quarter closes plus a further sixty days, so a sale made early in a quarter is not paid for up to about five months. That is a long wait to fund your sales staff and expenses.",
+      "suggested_change": "Within thirty (30) days after the end of each calendar month during the Term, the Client shall deliver to the Contractor a report setting forth the calculation of the Sales Commissions due for that calendar month, and shall remit the total Sales Commissions due no later than thirty (30) days after the end of that calendar month."
+     },
+     {
+      "category": "one_sided_termination",
+      "risk_level": "low",
+      "quoted_text": "Surgical shall immediately cease to provide any further Services under this Agreement and/or any applicable SOW upon receipt of notice from Imprimis that Imprimis is terminating this Agreement and/or such SOW. Upon termination of this Agreement and/or such SOW, Surgical shall be entitled to payment for Services completed prior to such termination. Thereafter, Imprimis shall owe Surgical no further amounts or obligations in law or equity.",
+      "explanation": "Only the client can walk away, at any time on notice, and you must stop work immediately. You are paid for work already finished, but expenses you have already committed for the sales effort are not covered and the client owes you nothing else.",
+      "suggested_change": "Either party may terminate this Agreement or any SOW for convenience upon thirty (30) days' prior written notice to the other party, and upon termination the Client shall pay the Contractor for all Services performed and all non-cancellable expenses committed before the effective date of termination."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "contract_findings",
+   "tokens": 5453,
+   "prompt_tokens": 4063,
+   "output_tokens": 1390,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 15.97,
+   "content": {
+    "findings": []
+   }
+  },
+  {
+   "schema": "contract_findings",
+   "tokens": 4590,
+   "prompt_tokens": 3028,
+   "output_tokens": 1562,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 18.03,
+   "content": {
+    "findings": []
+   }
+  },
+  {
+   "schema": "client_email",
+   "tokens": 1489,
+   "prompt_tokens": 739,
+   "output_tokens": 750,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 7.76,
+   "content": {
+    "subject": "Proposed changes to the agreement",
+    "body": "Hello,\n\nThank you for sending the agreement over. I've read through it and it looks good overall. Before signing, I have two points I'd like to raise, each with a suggested amendment:\n\n- Ownership of work product: the relevant clause states that everything created under the agreement is the client's sole and exclusive property from the moment it is made, with no connection to payment. As written, that would mean the client would own the deliverables even if the related fees were never paid. I'd suggest linking ownership to payment: all work product becomes the client's sole and exclusive property, provided that ownership of each item transfers only once the client has paid in full the amounts due for the services relating to that item.\n\n- Commission reporting and payment: the relevant clause provides for a report once a quarter, with payment made at the time the report is delivered. That means a sale made early in the quarter could take around five months to be paid, which is a long wait when covering sales costs and expenses along the way. I'd suggest a monthly cycle instead: a report within thirty days after the end of each calendar month, with the commissions due for that month remitted no later than thirty days after the month ends.\n\nNeither point changes the substance of what we've agreed, and I'm happy to talk either through on a call if that's easier. Thanks again, and I look forward to getting started.\n\nBest regards"
+   }
+  }
+ ],
+ "dropped": []
+}

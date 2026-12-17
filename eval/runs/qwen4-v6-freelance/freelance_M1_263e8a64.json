@@ -1,0 +1,106 @@
+{
+ "id": "freelance:M1",
+ "chars": 19216,
+ "findings": [
+  {
+   "category": "scope_creep",
+   "risk_level": "high",
+   "quoted_text": "2.3 Contractor shall also perform any additional services Client reasonably requests during the Term at no additional charge.",
+   "start": 1997,
+   "end": 2122
+  },
+  {
+   "category": "scope_creep",
+   "risk_level": "high",
+   "quoted_text": "Requests that introduce new functionality, new content, or a materially different design are performed as part of the Services.",
+   "start": 4683,
+   "end": 4810
+  },
+  {
+   "category": "unlimited_revisions",
+   "risk_level": "high",
+   "quoted_text": "5.4 Client may request unlimited revisions until Client is fully satisfied with each Deliverable.",
+   "start": 4812,
+   "end": 4909
+  },
+  {
+   "category": "unlimited_revisions",
+   "risk_level": "high",
+   "quoted_text": "Revision allowance: unlimited",
+   "start": 12865,
+   "end": 12894
+  }
+ ],
+ "email": true,
+ "seconds": 20.1,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 5969,
+   "prompt_tokens": 4459,
+   "output_tokens": 1510,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 10.93,
+   "content": {
+    "findings": [
+     {
+      "category": "scope_creep",
+      "risk_level": "high",
+      "quoted_text": "2.3 Contractor shall also perform any additional services Client reasonably requests during the Term at no additional charge.",
+      "explanation": "This obliges you to do any extra work the Client asks for during the whole term for free, with no change order and no way to bill for it. Your fee estimate is fixed even though the workload can grow without limit.",
+      "suggested_change": "Any additional services requested by the Client shall be performed only after the parties sign a written change order describing the additional work and the additional fee and schedule impact, and such work shall be paid in addition to the fees under this Agreement."
+     },
+     {
+      "category": "scope_creep",
+      "risk_level": "high",
+      "quoted_text": "Requests that introduce new functionality, new content, or a materially different design are performed as part of the Services.",
+      "explanation": "New features, new content or a different design are not defects, yet this clause makes them part of the agreed Services, so you must build them without extra pay. Only genuine defects are supposed to be your responsibility.",
+      "suggested_change": "Contractor will correct confirmed defects that materially depart from the agreed specifications; requests that introduce new functionality, new content, or a materially different design shall be treated as additional services performed under a written change order with a separate fee agreed by both parties."
+     },
+     {
+      "category": "unlimited_revisions",
+      "risk_level": "high",
+      "quoted_text": "5.4 Client may request unlimited revisions until Client is fully satisfied with each Deliverable.",
+      "explanation": "The Client can keep asking for changes forever and you must keep working until it is \"fully satisfied\", with no round limit and no extra payment. This leaves your effort on each Deliverable open-ended.",
+      "suggested_change": "Client may request up to three rounds of revisions to each Deliverable, and any revisions beyond that number shall be performed only under a written change order setting an additional fee."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "contract_findings",
+   "tokens": 3555,
+   "prompt_tokens": 3423,
+   "output_tokens": 132,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 2.03,
+   "content": {
+    "findings": [
+     {
+      "category": "unlimited_revisions",
+      "risk_level": "high",
+      "quoted_text": "Revision allowance: unlimited",
+      "explanation": "The commercial schedule gives the Client an unlimited number of revision rounds, so you could be asked to keep reworking the deliverables with no end point and no extra fee. There is nothing in this text that stops the Client from asking for changes indefinitely.",
+      "suggested_change": "Revision allowance: up to two rounds of revisions per Deliverable included in the fee; any additional revisions, or any revision that changes the agreed scope, shall be quoted and carried out under a written change request at the agreed hourly rate."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "client_email",
+   "tokens": 2037,
+   "prompt_tokens": 883,
+   "output_tokens": 1154,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 7.14,
+   "content": {
+    "subject": "Proposed changes to the agreement",
+    "body": "Hello,\n\nThank you for sending the agreement over. I've read through it and would like to suggest a few changes before I sign. The points below are all about scope and how extra work is handled:\n\n- The relevant clause says I must also perform any additional services the Client reasonably requests during the term at no additional charge. In plain terms, that allows extra work to be requested at any time, with no change order and no way to bill for it, even though the fee estimate is fixed and the workload could keep growing. I'd like to amend it so that any additional services are carried out only after both parties sign a written change order describing the extra work and the additional fee and schedule impact, and that such work is paid in addition to the fees under the agreement.\n\n- Another clause treats requests that introduce new functionality, new content, or a materially different design as part of the Services. These aren't defects, so as written I would have to build them without extra pay, when only genuine defects should fall to me. I'd suggest the relevant clause be changed so that I correct confirmed defects that materially depart from the agreed specifications, while requests for new functionality, new content, or a materially different design are treated as additional services under a written change order with a separate fee agreed by both parties.\n\n- The relevant clause states that the Client may request unlimited revisions until fully satisfied with each Deliverable. That leaves my effort on every Deliverable open-ended, with no limit on the number of rounds and no extra payment. I'd propose up to three rounds of revisions per Deliverable, with any revisions beyond that number carried out under a written change order at an additional fee.\n\n- Finally, the commercial schedule lists the revision allowance as unlimited. Nothing in that wording sets an end point, so revision requests could continue indefinitely without any additional fee. I'd suggest it read: up to two rounds of revisions per Deliverable included in the fee; any additional revisions, or any revision that changes the agreed scope, to be quoted and carried out under a written change request at the agreed hourly rate.\n\nNone of these are meant to be dealbreakers — I just want the scope and the way extra work is billed to be clear for both sides. Happy to jump on a quick call if that's easier. Thanks again, and I look forward to hearing your thoughts."
+   }
+  }
+ ],
+ "dropped": []
+}

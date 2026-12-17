@@ -1,0 +1,127 @@
+{
+ "set": "freelance",
+ "contracts": 19,
+ "missing": [],
+ "metrics": {
+  "ip_transfer_before_payment": {
+   "tp": 8,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "severity_accuracy": 1.0
+  },
+  "one_sided_termination": {
+   "tp": 5,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "severity_accuracy": 1.0
+  },
+  "scope_creep": {
+   "tp": 3,
+   "fp": 6,
+   "fn": 0,
+   "precision": 0.333,
+   "recall": 1.0,
+   "severity_accuracy": 1.0
+  },
+  "uncapped_liability": {
+   "tp": 2,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "severity_accuracy": 1.0
+  },
+  "unfavorable_payment_terms": {
+   "tp": 6,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "severity_accuracy": 1.0
+  },
+  "unlimited_revisions": {
+   "tp": 3,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "severity_accuracy": 1.0
+  },
+  "all": {
+   "tp": 27,
+   "fp": 6,
+   "fn": 0,
+   "precision": 0.818,
+   "recall": 1.0,
+   "severity_accuracy": 1.0
+  }
+ },
+ "run": {
+  "failed": 0,
+  "invalid_output": 0,
+  "findings_returned": 42,
+  "findings_kept": 42,
+  "dropped": {},
+  "quote_not_found_rate": 0.0,
+  "tokens_mean": 11036,
+  "tokens_max": 19775,
+  "seconds_mean": 28.7,
+  "seconds_max": 106.1
+ },
+ "false_positives": [
+  {
+   "category": "scope_creep",
+   "risk_level": "high",
+   "quote": "Requests that introduce new functionality, new content, or a materially different design are performed as part of the Services.",
+   "on_no_finding": false,
+   "gold_category_here": null,
+   "id": "freelance:M1"
+  },
+  {
+   "category": "scope_creep",
+   "risk_level": "low",
+   "quote": "Any material change to scope, assumptions, dependencies, technical requirements, or delivery sequence should be documented in writing. A change request may describe additional fees, revised dates, or other effects before the changed work begins.",
+   "on_no_finding": false,
+   "gold_category_here": null,
+   "id": "freelance:M2"
+  },
+  {
+   "category": "scope_creep",
+   "risk_level": "low",
+   "quote": "2.3 Any material change to scope, assumptions, dependencies, technical requirements, or delivery sequence should be documented in writing. A change request may describe additional fees, revised dates, or other effects before the changed work begins.",
+   "on_no_finding": false,
+   "gold_category_here": null,
+   "id": "freelance:I1"
+  },
+  {
+   "category": "scope_creep",
+   "risk_level": "low",
+   "quote": "Any material change to scope, assumptions, dependencies, technical requirements, or delivery sequence should be documented in writing. A change request may describe additional fees, revised dates, or other effects before the changed work begins.",
+   "on_no_finding": false,
+   "gold_category_here": null,
+   "id": "freelance:I2"
+  },
+  {
+   "category": "scope_creep",
+   "risk_level": "low",
+   "quote": "Any material change to scope, assumptions, dependencies, technical requirements, or delivery sequence should be documented in writing. A change request may describe additional fees, revised dates, or other effects before the changed work begins.",
+   "on_no_finding": false,
+   "gold_category_here": null,
+   "id": "freelance:I3"
+  },
+  {
+   "category": "scope_creep",
+   "risk_level": "medium",
+   "quote": "Contractor will correct confirmed defects that materially depart from the agreed specifications. Requests that introduce new functionality, new content, or a materially different design are performed as part of the Services.",
+   "on_no_finding": false,
+   "gold_category_here": null,
+   "id": "freelance:B1"
+  }
+ ],
+ "false_negatives": [],
+ "severity_misses": []
+}

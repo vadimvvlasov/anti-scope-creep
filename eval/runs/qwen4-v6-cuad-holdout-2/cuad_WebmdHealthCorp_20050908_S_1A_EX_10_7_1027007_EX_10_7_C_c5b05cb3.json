@@ -1,0 +1,63 @@
+{
+ "id": "cuad:WebmdHealthCorp_20050908_S-1A_EX-10.7_1027007_EX-10.7_Content License Agreement",
+ "chars": 14993,
+ "findings": [
+  {
+   "category": "scope_creep",
+   "risk_level": "medium",
+   "quoted_text": "If WebMD should reprint, issue a new edition, change or modify the edition, or otherwise enhance or edit the Content Emdeon has licensed (collectively, \"Updates\"), Emdeon has the option, at no additional cost, to receive the most recent Update.",
+   "start": 2468,
+   "end": 2712
+  }
+ ],
+ "email": true,
+ "seconds": 79.0,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 10971,
+   "prompt_tokens": 4706,
+   "output_tokens": 6265,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 67.71,
+   "content": {
+    "findings": [
+     {
+      "category": "scope_creep",
+      "risk_level": "medium",
+      "quoted_text": "If [PARTY_A] should reprint, issue a new edition, change or modify the edition, or otherwise enhance or edit the Content [PARTY_B] has licensed (collectively, \"Updates\"), [PARTY_B] has the option, at no additional cost, to receive the most recent Update.",
+      "explanation": "Every new edition, revision or enhancement you produce during the term must be handed over to the client free of charge, with no change-order process or cap on how much extra work this generates. The fixed fee of $5,000 per year therefore covers ongoing new versions of your content that you never agreed to produce for free.",
+      "suggested_change": "If the Contractor reprints, issues a new edition of, or materially enhances the Content, the Contractor will notify the Client, and the Client may license any Update only upon payment of a separate fee for that Update agreed by the parties in writing before it is provided."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "contract_findings",
+   "tokens": 3061,
+   "prompt_tokens": 2713,
+   "output_tokens": 348,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 5.3,
+   "content": {
+    "findings": []
+   }
+  },
+  {
+   "schema": "client_email",
+   "tokens": 1109,
+   "prompt_tokens": 564,
+   "output_tokens": 545,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 5.92,
+   "content": {
+    "subject": "Proposed changes to the agreement",
+    "body": "Hello,\n\nThank you for sending the agreement over — I've read through it and it looks good overall. Before signing, there is one point in the relevant clause I'd like to raise:\n\n- The relevant clause provides that any reprint, new edition, revision, modification or enhancement of the licensed content must be supplied to the client at no additional cost. In plain terms, this means any new version produced during the term would fall under the fixed annual fee, with no limit on the additional work this could involve and no way to agree the scope in advance. I'd suggest rewording it so that if the content is reprinted, a new edition is issued, or it is materially enhanced, I notify you, and any update may then be licensed against a separate fee that we agree in writing before it is provided.\n\nPlease let me know if that works for you, or if it would be easier to go through it on a quick call. Happy to make further adjustments where needed.\n\nThanks again,\n"
+   }
+  }
+ ],
+ "dropped": []
+}

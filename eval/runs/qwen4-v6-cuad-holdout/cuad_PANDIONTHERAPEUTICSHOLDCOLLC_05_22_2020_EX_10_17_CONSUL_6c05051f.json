@@ -1,0 +1,92 @@
+{
+ "id": "cuad:PANDIONTHERAPEUTICSHOLDCOLLC_05_22_2020-EX-10.17-CONSULTING AGREEMENT",
+ "chars": 22730,
+ "findings": [
+  {
+   "category": "scope_creep",
+   "risk_level": "high",
+   "quoted_text": "The Consultant agrees to perform such consulting, advisory and related services to and for the Company as may be reasonably requested from time to time by the Company, including, but not limited to, the services specified on Schedule A to this Agreement. The Consultant also agrees to provide the Company with related services that may be requested from time to time by the Company.",
+   "start": 681,
+   "end": 1063
+  },
+  {
+   "category": "ip_transfer_before_payment",
+   "risk_level": "high",
+   "quoted_text": "All inventions, ideas, creations, discoveries, computer programs, works of authorship, data, developments, technology, designs, innovations and improvements (whether or not patentable and whether or not copyrightable) which are made, conceived, reduced to practice, created, written, designed or developed by the Consultant, solely or jointly with others or under Consultant's direction and whether during normal business hours or otherwise, (i) during the Consultation Period if related to the business of the Company or (ii) during or after the Consultation Period if resulting or directly derived from Proprietary Information (as defined above) (collectively under clauses (i) and (ii), \"Inventions\"), shall be the sole property of the Company.",
+   "start": 9795,
+   "end": 10542
+  },
+  {
+   "category": "ip_transfer_before_payment",
+   "risk_level": "medium",
+   "quoted_text": "The Consultant agrees that if, in the course of performing the Services, the Consultant incorporates into any Invention developed under this Agreement any preexisting invention, improvement, development, concept, discovery or other proprietary information owned by the Consultant or in which the Consultant has an interest (\"Prior Inventions\"), (i) the Consultant will inform the Company, in writing before incorporating such Prior Inventions into any Invention, and (ii) the Company is hereby granted a nonexclusive, royalty-free, perpetual, irrevocable, transferable worldwide license with the right to grant and authorize sublicenses, to make, have made, modify, use, import, offer for sale, sell, reproduce, distribute, modify, adapt, prepare derivative works of, display, perform, and otherwise exploit such Prior Inventions, without restriction, including, without limitation, as part of or in connection with such Invention, and to practice any method related thereto.",
+   "start": 11716,
+   "end": 12691
+  }
+ ],
+ "email": true,
+ "seconds": 99.7,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 7192,
+   "prompt_tokens": 4316,
+   "output_tokens": 2876,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 27.7,
+   "content": {
+    "findings": [
+     {
+      "category": "scope_creep",
+      "risk_level": "high",
+      "quoted_text": "The Consultant agrees to perform such consulting, advisory and related services to and for the Company as may be reasonably requested from time to time by the Company, including, but not limited to, the services specified on Schedule A to this Agreement. The Consultant also agrees to provide the Company with related services that may be requested from time to time by the Company.",
+      "explanation": "You have committed to do whatever consulting and \"related services\" the Company reasonably asks for over a four-year term, on top of whatever Schedule A lists, with no way to require a written change order or extra pay before taking on the extra work. Since your compensation here is shares you buy rather than a fee, the Company can keep expanding your workload at no additional cost to itself.",
+      "suggested_change": "The Consultant will perform the services described in Schedule A. Any additional or different services requested by the Company shall be performed only after the parties agree in a written change order, signed by both parties, describing the additional services and the additional compensation payable for them; services outside Schedule A performed without such a change order shall be paid at the Consultant's standard hourly rate."
+     },
+     {
+      "category": "ip_transfer_before_payment",
+      "risk_level": "high",
+      "quoted_text": "All inventions, ideas, creations, discoveries, computer programs, works of authorship, data, developments, technology, designs, innovations and improvements (whether or not patentable and whether or not copyrightable) which are made, conceived, reduced to practice, created, written, designed or developed by the Consultant, solely or jointly with others or under Consultant's direction and whether during normal business hours or otherwise, (i) during the Consultation Period if related to the business of the Company or (ii) during or after the Consultation Period if resulting or directly derived from Proprietary Information (as defined above) (collectively under clauses (i) and (ii), \"Inventions\"), shall be the sole property of the Company.",
+      "explanation": "Everything you create during the engagement, and even work made after it ends that is derived from the Company's information, automatically becomes the Company's property as soon as you create it — the same clause also declares your copyrightable work a \"work made for hire\" and includes a present assignment. Nothing conditions this on you being paid, so you would lose ownership of your work even if the Company never delivers the shares or any other value to you.",
+      "suggested_change": "Each Invention created by the Consultant under this Agreement shall be the sole property of the Company effective upon the Company's payment or delivery of all consideration due to the Consultant under this Agreement and the Restricted Stock Agreement; the Consultant assigns each Invention to the Company on that date, and ownership of any Invention does not pass to the Company before that payment or delivery is complete."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "contract_findings",
+   "tokens": 10668,
+   "prompt_tokens": 4193,
+   "output_tokens": 6475,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 61.26,
+   "content": {
+    "findings": [
+     {
+      "category": "ip_transfer_before_payment",
+      "risk_level": "medium",
+      "quoted_text": "The Consultant agrees that if, in the course of performing the Services, the Consultant incorporates into any Invention developed under this Agreement any preexisting invention, improvement, development, concept, discovery or other proprietary information owned by the Consultant or in which the Consultant has an interest (\"Prior Inventions\"), (i) the Consultant will inform the Company, in writing before incorporating such Prior Inventions into any Invention, and (ii) the Company is hereby granted a nonexclusive, royalty-free, perpetual, irrevocable, transferable worldwide license with the right to grant and authorize sublicenses, to make, have made, modify, use, import, offer for sale, sell, reproduce, distribute, modify, adapt, prepare derivative works of, display, perform, and otherwise exploit such Prior Inventions, without restriction, including, without limitation, as part of or in connection with such Invention, and to practice any method related thereto.",
+      "explanation": "As soon as you fold your own pre-existing inventions into the work, the Company gets an immediate, permanent, royalty-free licence to use and sublicense them, with no link to you being paid. You can lose control of your background technology even if the engagement ends or the invoices are never paid.",
+      "suggested_change": "Before incorporating any preexisting invention, improvement, development, concept, discovery or other proprietary information owned by the Consultant or in which the Consultant has an interest (\"Prior Inventions\") into any Invention, the Consultant will inform the Company in writing, and the Company is granted a nonexclusive, non-transferable licence to use such Prior Inventions solely as incorporated in the Inventions and solely for the purposes of this Agreement, which licence takes effect upon the Company's payment in full of all fees due for the Services and terminates if the Company fails to pay."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "client_email",
+   "tokens": 2442,
+   "prompt_tokens": 1329,
+   "output_tokens": 1113,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 10.69,
+   "content": {
+    "subject": "Proposed changes to the agreement",
+    "body": "Hello,\n\nThank you for sending the agreement over — I've read through it and it looks good overall. Before signing, there are three points I'd like to raise and suggest a small adjustment for each:\n\n- The relevant clause on services asks for any consulting or \"related services\" that may be reasonably requested from time to time, on top of the services listed in Schedule A, for the whole term. In plain terms, that could allow the scope of work to grow without any written agreement or extra compensation, which is difficult to manage since compensation here is not a fee-based arrangement. I'd suggest keeping the obligation limited to the services described in Schedule A, with any additional or different services undertaken only after both parties sign a written change order describing those services and the additional compensation payable for them, and with any work outside Schedule A performed without a change order being paid at my standard hourly rate.\n\n- The relevant clause on ownership passes all inventions and other work automatically to the other party as soon as they are created — including work created after the engagement that is derived from proprietary information — and it does so by way of a work-made-for-hire provision and a present assignment. As drafted, nothing ties the transfer of ownership to payment, so ownership would pass even if the agreed consideration is never delivered. I'd suggest that each invention becomes the property of the other party effective upon payment or delivery of all consideration due under the agreement and the related agreement, with the assignment taking effect on that date and ownership not passing before that payment or delivery is complete.\n\n- The relevant clause on preexisting inventions grants an immediate, perpetual, royalty-free and sublicensable licence to any of my earlier work that is incorporated into the deliverables, again with no link to payment, which would mean losing control of background material even if the engagement ends or payment isn't received. I'd suggest keeping the written notice before incorporating anything, but limiting the licence to a non-exclusive, non-transferable right to use those materials solely as incorporated in the deliverables and solely for the purposes of the agreement, taking effect upon payment in full of all fees for the services and ending if payment is not made.\n\nNone of these are intended to change the substance of the arrangement — they mainly make the timing and scope explicit. I'm happy to jump on a quick call if that's easier. Thanks very much for your understanding.\n\nBest regards"
+   }
+  }
+ ],
+ "dropped": []
+}

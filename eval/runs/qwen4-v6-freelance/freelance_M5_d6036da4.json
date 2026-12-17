@@ -1,0 +1,91 @@
+{
+ "id": "freelance:M5",
+ "chars": 19432,
+ "findings": [
+  {
+   "category": "ip_transfer_before_payment",
+   "risk_level": "medium",
+   "quoted_text": "Upon payment of the first milestone invoice, Client owns all rights in all Deliverables, including Deliverables delivered after that payment.",
+   "start": 5121,
+   "end": 5262
+  },
+  {
+   "category": "one_sided_termination",
+   "risk_level": "medium",
+   "quoted_text": "Client may terminate for convenience upon 20 days' written notice. Contractor may not terminate for convenience. Fees for Services in progress at the effective termination date are not payable.",
+   "start": 9030,
+   "end": 9223
+  },
+  {
+   "category": "uncapped_liability",
+   "risk_level": "medium",
+   "quoted_text": "The aggregate liability of either party arising from this Agreement is capped at USD 35,000, except that Contractor's indemnification obligations under Section 11 are not subject to this cap.",
+   "start": 8103,
+   "end": 8294
+  }
+ ],
+ "email": true,
+ "seconds": 19.0,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 5756,
+   "prompt_tokens": 4378,
+   "output_tokens": 1378,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 10.33,
+   "content": {
+    "findings": [
+     {
+      "category": "ip_transfer_before_payment",
+      "risk_level": "medium",
+      "quoted_text": "Upon payment of the first milestone invoice, Client owns all rights in all Deliverables, including Deliverables delivered after that payment.",
+      "explanation": "Ownership of everything you create passes to the Client as soon as the first milestone invoice is paid, even though most of the work and most of the money come later. If the Client stops paying after that first milestone, it already owns the remaining Deliverables it never paid for.",
+      "suggested_change": "Upon payment in full of the fees payable in respect of a Deliverable, Client owns all rights in that Deliverable, and Contractor retains ownership of any Deliverable until the fees payable in respect of it have been paid in full."
+     },
+     {
+      "category": "one_sided_termination",
+      "risk_level": "medium",
+      "quoted_text": "Client may terminate for convenience upon 20 days' written notice. Contractor may not terminate for convenience. Fees for Services in progress at the effective termination date are not payable.",
+      "explanation": "Only the Client can walk away without a reason, and you are not paid for work already in progress or for costs you have already committed. That leaves you doing unpaid work during the 20-day notice period with no recovery for committed expenses.",
+      "suggested_change": "Either party may terminate this Agreement for convenience upon 20 days' written notice, and the Client shall pay the Contractor for all Services performed and costs irrevocably committed up to the effective termination date."
+     },
+     {
+      "category": "uncapped_liability",
+      "risk_level": "medium",
+      "quoted_text": "The aggregate liability of either party arising from this Agreement is capped at USD 35,000, except that Contractor's indemnification obligations under Section 11 are not subject to this cap.",
+      "explanation": "Your overall liability is capped at USD 35,000, but your indemnity obligations for third-party claims sit outside that cap with no limit of their own. A single third-party claim could expose you to far more than the agreed ceiling.",
+      "suggested_change": "The aggregate liability of either party arising from this Agreement is capped at USD 35,000, and each party's indemnification obligations under Section 11 are subject to the same cap."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "contract_findings",
+   "tokens": 3864,
+   "prompt_tokens": 3550,
+   "output_tokens": 314,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 3.45,
+   "content": {
+    "findings": []
+   }
+  },
+  {
+   "schema": "client_email",
+   "tokens": 1537,
+   "prompt_tokens": 820,
+   "output_tokens": 717,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 5.15,
+   "content": {
+    "subject": "Proposed changes to the agreement",
+    "body": "Hi,\n\nThank you for sending the agreement over. I have read through it and would like to raise three points before signing.\n\n- The relevant clause passes ownership of all deliverables to the client as soon as the first milestone invoice is paid, including deliverables produced later, even though most of the work and most of the fees come afterwards. If payment were to stop after that first milestone, the client would already own deliverables it has not paid for. I suggest that ownership of each deliverable passes once the fees payable for that deliverable have been paid in full, with ownership otherwise remaining with me until then.\n- The relevant clause allows only the client to terminate for convenience and provides that fees for services in progress are not payable. This means work carried out during the 20-day notice period, and costs already committed, would not be recovered. I suggest that either party may terminate for convenience on 20 days' written notice, and that the client pays for all services performed and costs irrevocably committed up to the effective termination date.\n- The relevant clause caps each party's liability at USD 35,000, but excludes the indemnification obligations from that cap, leaving them without any limit. A single third-party claim could then exceed the agreed ceiling. I suggest that the indemnification obligations be subject to the same USD 35,000 cap.\n\nNone of these changes are intended to slow things down, and I am happy to discuss any of them on a call if that is easier. Once we have agreed the wording, I will sign right away.\n\nThanks very much,\n"
+   }
+  }
+ ],
+ "dropped": []
+}

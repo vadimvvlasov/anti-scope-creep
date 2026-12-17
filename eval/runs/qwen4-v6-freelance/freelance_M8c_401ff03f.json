@@ -1,0 +1,63 @@
+{
+ "id": "freelance:M8c",
+ "chars": 19492,
+ "findings": [
+  {
+   "category": "ip_transfer_before_payment",
+   "risk_level": "high",
+   "quoted_text": "Work Product created in the course of the project is the property of Client throughout. Contractor will transfer the Work Product to Client upon completion of the project, once Client has met all of its commercial obligations under this Agreement.",
+   "start": 5121,
+   "end": 5368
+  }
+ ],
+ "email": true,
+ "seconds": 23.0,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 6083,
+   "prompt_tokens": 4385,
+   "output_tokens": 1698,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 15.52,
+   "content": {
+    "findings": [
+     {
+      "category": "ip_transfer_before_payment",
+      "risk_level": "high",
+      "quoted_text": "Work Product created in the course of the project is the property of Client throughout. Contractor will transfer the Work Product to Client upon completion of the project, once Client has met all of its commercial obligations under this Agreement.",
+      "explanation": "This says the work you create belongs to the Client from the moment it exists, even before any invoice is paid. The later promise to hand the work over after payment does not help, because ownership has already passed to the Client during the project, leaving you to chase payment for work the Client already owns.",
+      "suggested_change": "Each Deliverable comprising the Work Product will become the property of the Client only upon the Client's payment in full of all fees invoiced for that Deliverable; until such payment, the Work Product remains the property of the Contractor and the Client has a limited license to use it solely for internal review and approval purposes."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "contract_findings",
+   "tokens": 4046,
+   "prompt_tokens": 3550,
+   "output_tokens": 496,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 4.83,
+   "content": {
+    "findings": []
+   }
+  },
+  {
+   "schema": "client_email",
+   "tokens": 828,
+   "prompt_tokens": 548,
+   "output_tokens": 280,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 2.62,
+   "content": {
+    "subject": "Proposed changes to the agreement",
+    "body": "Hello,\n\nThank you for sending the agreement over. I have read through it and would like to raise one point before signing.\n\n- The relevant clause states that the Work Product is the Client's property throughout the project, with the handover of the work happening only after payment. In plain terms, ownership would pass to the Client as the work is created, even before any invoice has been settled, so the later delivery promise would not protect my position and I would be left chasing payment for material the Client already owns. I would suggest that each deliverable becomes the Client's property only once all fees invoiced for that deliverable have been paid in full, and that until then the Work Product remains my property with the Client holding a limited licence to use it solely for internal review and approval purposes.\n\nI hope that is workable, and I am happy to discuss if anything is unclear. Thanks very much for your understanding.\n\nBest regards"
+   }
+  }
+ ],
+ "dropped": []
+}

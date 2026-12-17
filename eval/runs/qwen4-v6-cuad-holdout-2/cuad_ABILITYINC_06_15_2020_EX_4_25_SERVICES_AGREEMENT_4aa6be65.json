@@ -1,0 +1,89 @@
+{
+ "id": "cuad:ABILITYINC_06_15_2020-EX-4.25-SERVICES AGREEMENT",
+ "chars": 26346,
+ "findings": [
+  {
+   "category": "ip_transfer_before_payment",
+   "risk_level": "high",
+   "quoted_text": "Recipient shall own, and Provider hereby irrevocably assigns to the Recipient, all rights, title, and interest in any invention, technique, process, device, discovery, improvement, or know-how, whether patentable or not and all other proprietary rights, industrial rights and any other similar rights, in each case on a worldwide basis, and all copies and tangible embodiments thereof, or any part thereof, in whatever form or medium hereafter made or conceived solely or jointly by Provider while working for or on behalf of the Recipient, which relate to, is suggested by, or results from the Services.",
+   "start": 5161,
+   "end": 5765
+  },
+  {
+   "category": "ip_transfer_before_payment",
+   "risk_level": "high",
+   "quoted_text": "All writings or works of authorship, including, without limitation, program codes or documentation, produced or authored by Provider in the course of performing services for the Recipient, together with any associated copyrights, are works made for hire and the exclusive property of the Recipient.",
+   "start": 6181,
+   "end": 6479
+  }
+ ],
+ "email": true,
+ "seconds": 53.2,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 6214,
+   "prompt_tokens": 3881,
+   "output_tokens": 2333,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 24.28,
+   "content": {
+    "findings": [
+     {
+      "category": "ip_transfer_before_payment",
+      "risk_level": "high",
+      "quoted_text": "Recipient shall own, and Provider hereby irrevocably assigns to the Recipient, all rights, title, and interest in any invention, technique, process, device, discovery, improvement, or know-how, whether patentable or not and all other proprietary rights, industrial rights and any other similar rights, in each case on a worldwide basis, and all copies and tangible embodiments thereof, or any part thereof, in whatever form or medium hereafter made or conceived solely or jointly by Provider while working for or on behalf of the Recipient, which relate to, is suggested by, or results from the Services.",
+      "explanation": "Ownership of everything you create for the Recipient passes to it automatically as it is made, with no link to payment. If the Recipient stops paying or disputes an invoice, it still owns the work, and this clause also sweeps in broad improvements and know-how.",
+      "suggested_change": "The Contractor assigns to the Client all rights, title, and interest in any invention, technique, process, device, discovery, improvement, or know-how made solely or jointly by the Contractor in performing the Services, provided that such assignment takes effect only upon the Client's payment in full of all amounts due for the Services in which the assigned rights were created, and provided further that the Contractor retains all rights in its pre-existing materials, tools and know-how."
+     },
+     {
+      "category": "ip_transfer_before_payment",
+      "risk_level": "high",
+      "quoted_text": "All writings or works of authorship, including, without limitation, program codes or documentation, produced or authored by Provider in the course of performing services for the Recipient, together with any associated copyrights, are works made for hire and the exclusive property of the Recipient.",
+      "explanation": "Every deliverable you produce is declared the Recipient's property from the moment it is created, regardless of whether you have been paid. You would have no leverage to collect unpaid fees, since the work is already theirs.",
+      "suggested_change": "All writings or works of authorship, including, without limitation, program codes or documentation, produced or authored by the Contractor in performing the Services shall become the exclusive property of the Client, together with all associated copyrights, upon the Client's payment in full of all fees for the Services in which such works were created; until such payment the Contractor retains ownership and grants the Client a license to use the works for the purpose for which they were created."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "contract_findings",
+   "tokens": 5101,
+   "prompt_tokens": 4028,
+   "output_tokens": 1073,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 13.04,
+   "content": {
+    "findings": []
+   }
+  },
+  {
+   "schema": "contract_findings",
+   "tokens": 4062,
+   "prompt_tokens": 3545,
+   "output_tokens": 517,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 7.22,
+   "content": {
+    "findings": []
+   }
+  },
+  {
+   "schema": "client_email",
+   "tokens": 1654,
+   "prompt_tokens": 861,
+   "output_tokens": 793,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 8.61,
+   "content": {
+    "subject": "Proposed changes to the agreement",
+    "body": "Hello,\n\nThank you for sending the agreement across — I'm glad to move ahead. Before signing, I'd like to ask for two adjustments:\n\n- The relevant clause on inventions assigns me all rights in anything I create for the Recipient automatically as it is made, including improvements and know-how, and it isn't connected to payment. That means ownership would pass even if an invoice were disputed or unpaid. I'd suggest rewording it so that the assignment covers inventions made in performing the Services and takes effect only once the fees for the related work have been paid in full, while my pre-existing materials, tools and know-how remain mine.\n\n- The relevant clause on works of authorship treats every deliverable, such as program code or documentation, as the exclusive property of the Recipient from the moment it is created, again regardless of whether I have been paid. I'd suggest that ownership of the works and the associated copyrights transfer once the fees for the Services in which they were created have been paid in full, and that until then I retain ownership and grant a licence to use the works for the purpose for which they were created.\n\nNeither change is meant to alter the scope of the work — both simply link transfer of ownership to payment. I'm happy to talk either point through.\n\nThanks for considering these, and I look forward to getting started.\n\nBest regards,"
+   }
+  }
+ ],
+ "dropped": []
+}

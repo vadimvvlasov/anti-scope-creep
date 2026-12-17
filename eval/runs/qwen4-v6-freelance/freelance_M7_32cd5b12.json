@@ -1,0 +1,65 @@
+{
+ "id": "freelance:M7",
+ "chars": 3042,
+ "findings": [
+  {
+   "category": "unfavorable_payment_terms",
+   "risk_level": "high",
+   "quoted_text": "Client shall pay each milestone amount within ninety (90) days after Client's final acceptance of the complete Software.",
+   "start": 921,
+   "end": 1041
+  },
+  {
+   "category": "ip_transfer_before_payment",
+   "risk_level": "high",
+   "quoted_text": "Upon delivery of each Milestone, Developer assigns to Client all right, title, and interest, including copyrights and patent rights, in and to the custom software code, database schemas, and visual assets developed under this Agreement.",
+   "start": 1928,
+   "end": 2164
+  }
+ ],
+ "email": true,
+ "seconds": 14.9,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 3858,
+   "prompt_tokens": 2843,
+   "output_tokens": 1015,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 8.93,
+   "content": {
+    "findings": [
+     {
+      "category": "unfavorable_payment_terms",
+      "risk_level": "high",
+      "quoted_text": "Client shall pay each milestone amount within ninety (90) days after Client's final acceptance of the complete Software.",
+      "explanation": "Even though the work is split into four milestones, you only get paid 90 days after the Client gives final acceptance of the whole finished Software. That means you wait months and your payment depends on an approval step the Client controls, so you are financing the whole project.",
+      "suggested_change": "Client shall pay each milestone amount within thirty (30) days after acceptance of that Milestone under Section 3."
+     },
+     {
+      "category": "ip_transfer_before_payment",
+      "risk_level": "high",
+      "quoted_text": "Upon delivery of each Milestone, Developer assigns to Client all right, title, and interest, including copyrights and patent rights, in and to the custom software code, database schemas, and visual assets developed under this Agreement.",
+      "explanation": "Ownership of each milestone passes to the Client the moment you deliver it, with no condition that you have been paid, and payment only falls due much later. You lose all rights to the code and designs before you receive any money for them, which removes your main leverage to collect.",
+      "suggested_change": "Developer assigns to Client all right, title, and interest, including copyrights and patent rights, in and to the custom software code, database schemas, and visual assets developed under this Agreement, effective only upon Client's payment in full of the fees invoiced for that Milestone."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "client_email",
+   "tokens": 1432,
+   "prompt_tokens": 665,
+   "output_tokens": 767,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 5.95,
+   "content": {
+    "subject": "Proposed changes to the agreement",
+    "body": "Hello,\n\nThank you for sending the agreement over. I've read through it and it looks largely fine, but I'd like to raise two points on the relevant clauses before I sign. Both are about timing rather than scope, and I hope they're easy to resolve.\n\n- In the relevant clause, payment for every milestone is tied to a payment window of ninety (90) days after final acceptance of the complete software. Although the work is split into four milestones, this means I would be waiting a long time for any payment, and the trigger sits on your side of the table, so I would effectively be financing the project. I would suggest the relevant clause instead read: \"Client shall pay each milestone amount within thirty (30) days after acceptance of that Milestone under Section 3.\"\n\n- In the other relevant clause, all rights, title and interest in the custom software code, database schemas and visual assets pass on delivery of each milestone, with no link to payment, while payment only falls due later. As drafted, the rights would transfer before I have received anything for that work. I would suggest the relevant clause read: \"Developer assigns to Client all right, title, and interest, including copyrights and patent rights, in and to the custom software code, database schemas, and visual assets developed under this Agreement, effective only upon Client's payment in full of the fees invoiced for that Milestone.\"\n\nNeither point changes the deliverables or the schedule, and I'm happy to talk either through by phone or a short call if that's easier. Thanks very much for considering this.\n\nKind regards,"
+   }
+  }
+ ],
+ "dropped": []
+}

@@ -1,0 +1,63 @@
+{
+ "id": "freelance:M8",
+ "chars": 19554,
+ "findings": [
+  {
+   "category": "ip_transfer_before_payment",
+   "risk_level": "high",
+   "quoted_text": "All intellectual property rights in the Deliverables belong to Client from the moment they are created during the project.",
+   "start": 5121,
+   "end": 5243
+  }
+ ],
+ "email": true,
+ "seconds": 44.7,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 6770,
+   "prompt_tokens": 4395,
+   "output_tokens": 2375,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 20.7,
+   "content": {
+    "findings": [
+     {
+      "category": "ip_transfer_before_payment",
+      "risk_level": "high",
+      "quoted_text": "All intellectual property rights in the Deliverables belong to Client from the moment they are created during the project.",
+      "explanation": "This gives the Client ownership of your work as soon as you create it, with no condition that you have been paid. The later promise to hand over files only after payment does not help, because the Client already owns the work during the project and could keep and use it without paying you.",
+      "suggested_change": "All intellectual property rights in each Deliverable will transfer to the Client upon the Client's payment in full of the fees for that Deliverable, and the Contractor will hand over the related source files and final assets to the Client at the conclusion of the project, after the Client has fulfilled all of its commercial obligations under this Agreement."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "contract_findings",
+   "tokens": 5698,
+   "prompt_tokens": 3550,
+   "output_tokens": 2148,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 18.73,
+   "content": {
+    "findings": []
+   }
+  },
+  {
+   "schema": "client_email",
+   "tokens": 1149,
+   "prompt_tokens": 525,
+   "output_tokens": 624,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 5.28,
+   "content": {
+    "subject": "Proposed changes to the agreement",
+    "body": "Hello,\n\nThank you for sending the agreement over — I'm looking forward to working together. Before I sign, there is one point in the relevant clause I'd like to raise and adjust:\n\n- The agreement currently provides that all intellectual property rights in the deliverables belong to the Client from the moment they are created, which means ownership would pass over before any payment has been made. The later commitment to hand over the files after payment doesn't fully balance this out, since the Client would already own the work during the project. I'd suggest wording it so that intellectual property rights in each deliverable transfer to the Client once the fees for that deliverable have been paid in full, and so that the related source files and final assets are handed over at the conclusion of the project, once all commercial obligations under the agreement have been met.\n\nI'm very happy to discuss this by phone or email if that's easier, and I don't expect it to hold up the start of the work.\n\nThanks again, and I look forward to your thoughts."
+   }
+  }
+ ],
+ "dropped": []
+}
