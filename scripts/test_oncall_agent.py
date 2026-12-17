@@ -58,6 +58,35 @@ class DefaultRunnerEnvTests(unittest.TestCase):
         self.assertIn("PATH=", output)
 
 
+class TestSandboxTests(unittest.TestCase):
+    def test_without_a_sandbox_the_tests_run_in_place(self):
+        with mock.patch.dict(os.environ, {"ONCALL_TEST_IMAGE": "", "ONCALL_TEST_VENV": ""}):
+            self.assertEqual(oncall_agent.pytest_command(Path("/repo"), ["-q"]), ["uv", "run", "pytest", "-q"])
+
+    def test_in_the_workflow_the_tests_run_in_an_isolated_container(self):
+        with mock.patch.dict(os.environ, {"ONCALL_TEST_IMAGE": "img@sha256:1", "ONCALL_TEST_VENV": "venv",
+                                          "GEMINI_API_KEY": "gem-secret"}):
+            command = oncall_agent.pytest_command(Path("/work/target"), ["-q", "-x", "tests/test_a.py"])
+        self.assertEqual(command[:3], ["docker", "run", "--rm"])
+        joined = " ".join(command)
+        for flag in ("--network none", "--read-only", "--cap-drop ALL", "no-new-privileges",
+                     "-v /work/target:/repo:ro", "-v venv:/venv:ro"):
+            self.assertIn(flag, joined)
+        self.assertNotIn("gem-secret", joined)
+        self.assertNotIn("--env-file", joined)
+        self.assertEqual([part for part in command if part == "-e"], ["-e"])  # only PYTHONDONTWRITEBYTECODE
+        self.assertEqual(command[-3:], ["-q", "-x", "tests/test_a.py"])
+
+
+class CheckPathsTests(unittest.TestCase):
+    def test_the_publish_job_accepts_only_allowed_paths(self):
+        self.assertEqual(oncall_agent.check_paths(["backend/app/runner.py", "backend/tests/test_new.py"]), 0)
+        for bad in (["backend/app/prompts.py"], [".github/scripts/oncall-publish.sh"], ["scripts/oncall_agent.py"],
+                    ["backend/app/../../.github/x"], ["backend/app/.git/hooks/pre-commit"], [], ["", "  "]):
+            with self.subTest(bad=bad), mock.patch("sys.stderr", io.StringIO()):
+                self.assertEqual(oncall_agent.check_paths(bad), 1)
+
+
 def tool_call(name: str, call_id: str, **arguments) -> dict:
     return {"id": call_id, "type": "function", "function": {"name": name, "arguments": json.dumps(arguments)}}
 

@@ -1,8 +1,8 @@
 """The on-call agent: a small tool-calling loop on Gemini (docs/architecture.md, section 5).
 
 The model gets the context from oncall_gather.py, reads and searches the repository, edits files
-under a few allowed paths and runs backend tests. It has no network besides the model API and never
-sees a GitHub token: `verify` checks what it changed and runs the whole backend suite, and the
+under a few allowed paths and runs backend tests (in the workflow, in a container with no network and
+no credentials). It never sees a GitHub token: `verify` checks what it changed and runs the whole backend suite, and the
 workflow publishes the result (a pull request or an issue) from fixed templates
 (.github/scripts/oncall-publish.sh). The agent ends with `finish` and one of three verdicts:
 
@@ -102,6 +102,28 @@ def scrubbed_env() -> dict[str, str]:
     return {name: value for name, value in os.environ.items() if not name.startswith(SECRET_ENV_PREFIXES)}
 
 
+def pytest_command(root: Path, args: list[str]) -> list[str]:
+    """The command that runs the backend tests of `root`, which may include tests the model wrote.
+
+    In the workflow (ONCALL_TEST_IMAGE and ONCALL_TEST_VENV set) they run in a throwaway container with
+    no network, no credentials, no capabilities and the repository mounted read-only, so they cannot read
+    this process's environment or change the tree outside what the agent wrote. Without the variables
+    (local runs, the tests) they run in place with `uv run`.
+    """
+    image, venv = os.environ.get("ONCALL_TEST_IMAGE", ""), os.environ.get("ONCALL_TEST_VENV", "")
+    if not image or not venv:
+        return ["uv", "run", "pytest", *args]
+    return ["docker", "run", "--rm", "--network", "none", "--read-only", "--tmpfs", "/tmp",
+            "--cap-drop", "ALL", "--security-opt", "no-new-privileges", "-e", "PYTHONDONTWRITEBYTECODE=1",
+            "-v", f"{root}:/repo:ro", "-v", f"{venv}:/venv:ro", "-w", "/repo/backend", image,
+            "/venv/bin/python", "-m", "pytest", "-p", "no:cacheprovider", *args]
+
+
+def outside_allowed(paths: list[str]) -> list[str]:
+    return [path for path in paths if not path.startswith(WRITE_ALLOWED) or path in WRITE_DENIED
+            or any(part in ("", ".", "..", ".git", ".github") for part in path.split("/"))]
+
+
 def default_runner(args: list[str], cwd: Path, timeout: int) -> tuple[int, str]:
     try:
         done = subprocess.run(args, cwd=cwd, capture_output=True, text=True, timeout=timeout, env=scrubbed_env())
@@ -170,7 +192,7 @@ class Workspace:
     def run_tests(self, target: str) -> str:
         if not TEST_TARGET.match(target.strip()):
             return "error: the target must be a path under tests/, optionally with ::test_name"
-        code, output = self.runner(["uv", "run", "pytest", "-q", "-x", target.strip()], self.root / "backend", 600)
+        code, output = self.runner(pytest_command(self.root, ["-q", "-x", target.strip()]), self.root / "backend", 600)
         tail = "\n".join(output.splitlines()[-80:])
         return f"exit code {code}\n{tail}"
 
@@ -292,15 +314,25 @@ def verify(result: dict[str, Any], workspace: Workspace) -> dict[str, Any]:
     checked = dict(result, changed_files=changed, decision="issue")
     if result.get("verdict") != "fix":
         return checked
-    outside = [path for path in changed if not path.startswith(WRITE_ALLOWED) or path in WRITE_DENIED]
+    outside = outside_allowed(changed)
     if not changed or outside:
         reason = "no file was changed" if not changed else "files outside the allowed paths changed: " + ", ".join(outside)
         return dict(checked, verdict="needs_human", check=f"The fix was not published: {reason}.")
-    code, output = workspace.runner(["uv", "run", "pytest", "-q"], workspace.root / "backend", 900)
+    code, output = workspace.runner(pytest_command(workspace.root, ["-q"]), workspace.root / "backend", 900)
     if code != 0:
         tail = "\n".join(output.splitlines()[-15:])
         return dict(checked, verdict="needs_human", check=f"The fix was not published: the backend suite fails.\n{tail}")
     return dict(checked, decision="pr", check="The whole backend suite passes with the change.")
+
+
+def check_paths(paths: list[str]) -> int:
+    """The publish job checks the patch it is about to commit again, with this script from main."""
+    paths = [path for path in paths if path.strip()]
+    outside = outside_allowed(paths)
+    if not paths or outside:
+        print("refused: " + (", ".join(outside) if outside else "the change is empty"), file=sys.stderr)
+        return 1
+    return 0
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -313,7 +345,10 @@ def main(argv: list[str] | None = None) -> int:
     run.add_argument("--alert", help="alert JSON, to carry the alert name into the result")
     check = sub.add_parser("verify")
     check.add_argument("--result", required=True)
+    sub.add_parser("check-paths", help="read changed paths from stdin; fail if any is outside the allowed paths")
     args = parser.parse_args(argv)
+    if args.command == "check-paths":
+        return check_paths(sys.stdin.read().splitlines())
     workspace = Workspace(Path.cwd())
     if args.command == "run":
         key = os.environ.get("GEMINI_API_KEY", "")
