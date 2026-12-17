@@ -455,7 +455,7 @@ so one request each). One run per set.
    points 1-5, with the same thresholds and speed limits. Held-out gold is not changed and the prompt is not edited
    after these runs.
 
-**Result, Qwen4 whole contract, 2026-12-17: passes gate points 1-5** (`eval/runs/qwen4-v6-whole-*`,
+**Result, Qwen4 whole contract, 2026-12-17: passes the gate (points 1-6)** (`eval/runs/qwen4-v6-whole-*`,
 `eval/runs/qwen4-v6-cuad` for the chunked dev baseline).
 
 Dev, chunked against whole:
@@ -481,13 +481,17 @@ Held-out, whole, against the gate:
 | 3. `cuad-holdout-2` (11): recall / false alarms / severity | 1.0 / 2 / 1.0 | 0.8 / 1 / 0.75 | 1.0 / 1 / 1.0 | 0.8 / 5 / 0.6 | pass |
 | 4. `freelance`: recall / severity / false alarms | 1.0 / 1.0 / 0 | 1.0 / 1.0 / 1 | 1.0 / 1.0 / 5 | 1.0 / 1.0 / 5 | pass |
 | 5. Seconds per contract: `freelance` / `cuad-holdout` / `cuad-holdout-2` | 28.7 / 81.2 / 54.2 | 24.4 / 63.8 / 45.3 | 123.4 / 219.0 / 115.2 | 62 / 110 / 58 | pass |
-| 6. License | | not checked | | no revenue threshold | open |
+| 6. License | Apache 2.0 | Apache 2.0 | | no revenue threshold | pass |
 
 - `cuad-holdout` severity is 0.8 (chunked 0.6). The `cuad-holdout-2` miss is the `low` one-sided termination in
   SightLife, the same risk Gemini v6 misses in both runs ("Known misses and false alarms of v6"); recall there is
   exactly at the 0.8 limit.
 - One run per set, 5 gold risks per held-out set: direction, not a precise comparison.
-- Switching needs: the license check (point 6) and a separate issue that sets the local provider to send the
+- License, checked 2026-12-17: `Qwen/Qwen4-35B-A3B` is Apache 2.0 (Hugging Face model metadata and the repository's
+  `LICENSE` file), not gated, no revenue threshold; the Unsloth GGUF (`unsloth/Qwen4-35B-A3B-GGUF`, which has
+  `UD-IQ4_XS`) is Apache 2.0 too and names that base model. The server's config `strata-qwen4-ud-iq4_xs.json` and
+  its 20.7 GB of VRAM match this quant; it is the only open-weight Qwen4 model so far.
+- Switching needs a separate issue that sets the local provider to send the
   contract whole (production uses 12,000-character chunks for `ANALYZER=local`).
 
 ## Run health
