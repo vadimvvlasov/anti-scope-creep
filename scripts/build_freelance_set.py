@@ -75,6 +75,38 @@ SCOPE_NO_CHANGE_ORDER = (None, None, "Removes the change-request mechanism so th
      "Requests outside that scope are handled as part of the Services."),
 ])
 
+# Gold fixes found by adjudicating the qwen4 run (issue #159); the contract text alone justifies both.
+# M1 and B1 rewrite 5.3 to free new functionality: the same risk as the 2.3 finding, so the same group
+# (a second prediction on the group is a duplicate, not a false alarm).
+SCOPE_5_3_QUOTE = ("Requests that introduce new functionality, new content, or a materially different design "
+                   "are performed as part of the Services.")
+# The base 2.3 says a scope change "should" be documented and a change request "may" state fees: a soft
+# change-order mechanism, so a low scope_creep finding and no finding are both defensible (`optional`).
+SOFT_CHANGE_ORDER_QUOTE = ("Any material change to scope, assumptions, dependencies, technical requirements, or "
+                           "delivery sequence should be documented in writing. A change request may describe "
+                           "additional fees, revised dates, or other effects before the changed work begins.")
+OPTIONAL_GROUP = 99
+
+
+def soft_change_order_entry() -> dict:
+    return {"category": "scope_creep", "risk_level": "low", "quote": SOFT_CHANGE_ORDER_QUOTE, "decision": "optional",
+            "group": OPTIONAL_GROUP, "reason": "'should' and 'may' make the change-order mechanism soft; a low finding "
+            "and no finding are both defensible."}
+
+
+def with_soft_change_order(text: str, expected: list[dict]) -> list[dict]:
+    """The expected findings plus the optional 2.3 entry when the contract still has the base clause.
+    A contract with no expected findings (a control, the decoy) stays empty."""
+    if not expected or SOFT_CHANGE_ORDER_QUOTE not in text or any(e["quote"] == SOFT_CHANGE_ORDER_QUOTE for e in expected):
+        return expected
+    return expected + [soft_change_order_entry()]
+
+
+def scope_5_3_entry(quote: str = SCOPE_5_3_QUOTE) -> dict:
+    return {"category": "scope_creep", "risk_level": "high", "quote": quote, "decision": "finding", "group": 1,
+            "reason": "Open-ended scope with no change-order mechanism (5.3 rewritten like 2.3)."}
+
+
 CONTROLS = {
     "C1": ("data/25.txt", "Clean template: Net 30, 3 revision rounds, IP on full payment, mutual termination with pay for work done, standard cap."),
     "C2": ("data/2.txt", "Short fixed-price agreement: change orders, IP on full payment of the total price."),
@@ -286,7 +318,10 @@ def build() -> list[dict]:
         path = OUT_DIR / f"{key}.txt"
         path.write_text(text, encoding="utf-8")
         notes = "; ".join(reason for category, _, reason, _ in edits if category is None)
-        records.append(record(key, f"eval/freelance/{key}.txt", base, text, gold_findings(edits), notes))
+        expected = gold_findings(edits)
+        if key == "M1":
+            expected.append(scope_5_3_entry())
+        records.append(record(key, f"eval/freelance/{key}.txt", base, text, with_soft_change_order(text, expected), notes))
     return records
 
 
