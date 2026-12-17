@@ -1,0 +1,124 @@
+{
+ "set": "cuad-holdout",
+ "contracts": 20,
+ "missing": [],
+ "metrics": {
+  "ip_transfer_before_payment": {
+   "tp": 3,
+   "fp": 3,
+   "fn": 0,
+   "precision": 0.5,
+   "recall": 1.0,
+   "severity_accuracy": 1.0
+  },
+  "one_sided_termination": {
+   "tp": 2,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "severity_accuracy": 0.0
+  },
+  "uncapped_liability": {
+   "tp": 0,
+   "fp": 4,
+   "fn": 0,
+   "precision": 0.0,
+   "recall": null,
+   "severity_accuracy": null
+  },
+  "all": {
+   "tp": 5,
+   "fp": 7,
+   "fn": 0,
+   "precision": 0.417,
+   "recall": 1.0,
+   "severity_accuracy": 0.6
+  }
+ },
+ "run": {
+  "failed": 0,
+  "invalid_output": 0,
+  "findings_returned": 33,
+  "findings_kept": 33,
+  "dropped": {},
+  "quote_not_found_rate": 0.0,
+  "tokens_mean": 23720,
+  "tokens_max": 33486,
+  "seconds_mean": 81.2,
+  "seconds_max": 188.5
+ },
+ "false_positives": [
+  {
+   "category": "ip_transfer_before_payment",
+   "risk_level": "high",
+   "quote": "LEA and T&B shall jointly own all jointly-created work product including, but not limited to, ideas, any and all concepts, designs, Customer Data (including client lists) generated through the conduct of the Business, programs, software, reports, or other intellectual property and tangible work product, produced for the Business , regardless of whether such were incorporated into or used by the Business (collectively \"Work Product\"), shall be and remain the joint property of LEA and T&B when produced",
+   "on_no_finding": false,
+   "gold_category_here": null,
+   "id": "cuad:LegacyEducationAllianceInc_20200330_10-K_EX-10.18_12090678_EX-10.18_Development Agreement"
+  },
+  {
+   "category": "uncapped_liability",
+   "risk_level": "medium",
+   "quote": "Each party shall defend, indemnify and hold harmless the other party and their respective Affiliates and their respective officers, directors, agents, contractors, employees, successor, and assigns from and against all claims, demands or causes of action, as well as any and all damages, expenses, costs, interest and reasonable legal fees, including such fees incurred on appeal, in any way related to, arising out of or connected with a breach of the indemnifying party's representations, warranties or covenants under this Agreement.",
+   "on_no_finding": false,
+   "gold_category_here": null,
+   "id": "cuad:LegacyEducationAllianceInc_20200330_10-K_EX-10.18_12090678_EX-10.18_Development Agreement"
+  },
+  {
+   "category": "uncapped_liability",
+   "risk_level": "medium",
+   "quote": "LEA shall, for a period of six (6) months (\"Sell-Off Period\") following the effective date of termination of the license granted by T&B hereunder, have the right to fulfill commitments made to customers during the Term.",
+   "on_no_finding": false,
+   "gold_category_here": null,
+   "id": "cuad:LegacyEducationAllianceInc_20200330_10-K_EX-10.18_12090678_EX-10.18_Development Agreement"
+  },
+  {
+   "category": "uncapped_liability",
+   "risk_level": "medium",
+   "quote": "EXCEPT FOR CLAIMS UNDER SECTION 9 HEREOF, THE      LIABILITY OF A PARTY TO THE OTHER FOR DIRECT DAMAGES SHALL NOT EXCEED      FIFTEEN MILLION DOLLARS.",
+   "on_no_finding": true,
+   "gold_category_here": null,
+   "id": "cuad:BEYONDCOMCORP_08_03_2000-EX-10.2-CO-HOSTING AGREEMENT"
+  },
+  {
+   "category": "uncapped_liability",
+   "risk_level": "medium",
+   "quote": "NAI           will pay any resulting costs, damages and attorneys' fees finally           awarded by a court, or agreed to in settlement by NAI, with respect to           any such claims to the extent of the compensation received under this           Agreement.",
+   "on_no_finding": false,
+   "gold_category_here": null,
+   "id": "cuad:BEYONDCOMCORP_08_03_2000-EX-10.2-CO-HOSTING AGREEMENT"
+  },
+  {
+   "category": "ip_transfer_before_payment",
+   "risk_level": "high",
+   "quote": "Upon delivery or the placement of an invoice by Contractor, whichever is earlier, Risk of loss and title will pass to Customer.",
+   "on_no_finding": false,
+   "gold_category_here": null,
+   "id": "cuad:InmodeLtd_20190729_F-1A_EX-10.9_11743243_EX-10.9_Manufacturing Agreement"
+  },
+  {
+   "category": "ip_transfer_before_payment",
+   "risk_level": "medium",
+   "quote": "The Consultant agrees that if, in the course of performing the Services, the Consultant incorporates into any Invention developed under this Agreement any preexisting invention, improvement, development, concept, discovery or other proprietary information owned by the Consultant or in which the Consultant has an interest (\"Prior Inventions\"), (i) the Consultant will inform the Company, in writing before incorporating such Prior Inventions into any Invention, and (ii) the Company is hereby granted a nonexclusive, royalty-free, perpetual, irrevocable, transferable worldwide license with the right to grant and authorize sublicenses, to make, have made, modify, use, import, offer for sale, sell, reproduce, distribute, modify, adapt, prepare derivative works of, display, perform, and otherwise exploit such Prior Inventions, without restriction, including, without limitation, as part of or in connection with such Invention, and to practice any method related thereto.",
+   "on_no_finding": false,
+   "gold_category_here": null,
+   "id": "cuad:PANDIONTHERAPEUTICSHOLDCOLLC_05_22_2020-EX-10.17-CONSULTING AGREEMENT"
+  }
+ ],
+ "false_negatives": [],
+ "severity_misses": [
+  {
+   "id": "cuad:EuromediaHoldingsCorp_20070215_10SB12G_EX-10.B(01)_525118_EX-10.B(01)_Content License Agreement",
+   "category": "one_sided_termination",
+   "gold": "low",
+   "predicted": "medium"
+  },
+  {
+   "id": "cuad:DRAGONSYSTEMSINC_01_08_1999-EX-10.17-OUTSOURCING AGREEMENT",
+   "category": "one_sided_termination",
+   "gold": "medium",
+   "predicted": "low"
+  }
+ ]
+}

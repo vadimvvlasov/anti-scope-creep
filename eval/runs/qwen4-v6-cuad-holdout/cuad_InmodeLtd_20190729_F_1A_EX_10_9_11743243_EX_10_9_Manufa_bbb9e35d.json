@@ -1,0 +1,87 @@
+{
+ "id": "cuad:InmodeLtd_20190729_F-1A_EX-10.9_11743243_EX-10.9_Manufacturing Agreement",
+ "chars": 39588,
+ "findings": [
+  {
+   "category": "ip_transfer_before_payment",
+   "risk_level": "high",
+   "quoted_text": "Upon delivery or the placement of an invoice by Contractor, whichever is earlier, Risk of loss and title will pass to Customer.",
+   "start": 19406,
+   "end": 19533
+  }
+ ],
+ "email": true,
+ "seconds": 100.3,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 6343,
+   "prompt_tokens": 4093,
+   "output_tokens": 2250,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 22.37,
+   "content": {
+    "findings": []
+   }
+  },
+  {
+   "schema": "contract_findings",
+   "tokens": 8967,
+   "prompt_tokens": 4005,
+   "output_tokens": 4962,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 45.82,
+   "content": {
+    "findings": [
+     {
+      "category": "ip_transfer_before_payment",
+      "risk_level": "high",
+      "quoted_text": "Upon delivery or the placement of an invoice by Contractor, whichever is earlier, Risk of loss and title will pass to Customer.",
+      "explanation": "Ownership of the Products you make passes to the Customer as soon as they are delivered or invoiced, even though you may not have been paid yet. If the Customer later withholds payment, your work is already theirs and your only recourse is to chase the money instead of keeping the goods.",
+      "suggested_change": "Risk of loss and title to the Products shall pass to the Client upon delivery of the Products and payment in full by the Client for those Products."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "contract_findings",
+   "tokens": 7143,
+   "prompt_tokens": 4475,
+   "output_tokens": 2668,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 25.83,
+   "content": {
+    "findings": []
+   }
+  },
+  {
+   "schema": "contract_findings",
+   "tokens": 4074,
+   "prompt_tokens": 3858,
+   "output_tokens": 216,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 3.91,
+   "content": {
+    "findings": []
+   }
+  },
+  {
+   "schema": "client_email",
+   "tokens": 754,
+   "prompt_tokens": 493,
+   "output_tokens": 261,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 2.38,
+   "content": {
+    "subject": "Proposed changes to the agreement",
+    "body": "Hi,\n\nThank you for sending the agreement over. I've reviewed it and would like to suggest one change before I sign:\n\n- The relevant clause states that risk of loss and title pass to the client as soon as the work is delivered or an invoice is issued, whichever comes first. In plain terms, that means the work would belong to the client before payment has been received, so if payment were delayed or withheld, the work would already be theirs and the only option would be to pursue the money. I'd propose that risk of loss and title pass to the client on delivery of the work and on payment in full for those items, which keeps ownership and payment aligned.\n\nI'm happy to talk it through if that's easier, and everything else looks fine to me on my side. Thanks for considering it.\n\nBest regards,"
+   }
+  }
+ ],
+ "dropped": []
+}

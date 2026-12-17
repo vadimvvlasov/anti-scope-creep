@@ -1,0 +1,46 @@
+{
+ "id": "cuad:TALCOTTRESOLUTIONLIFEINSURANCECO-SEPARATEACCOUNTTWELVE_04_30_2020-EX-99.8(L)-SERVICE AGREEMENT",
+ "chars": 29797,
+ "findings": [],
+ "email": false,
+ "seconds": 37.8,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 4614,
+   "prompt_tokens": 4018,
+   "output_tokens": 596,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 7.17,
+   "content": {
+    "findings": []
+   }
+  },
+  {
+   "schema": "contract_findings",
+   "tokens": 5035,
+   "prompt_tokens": 4026,
+   "output_tokens": 1009,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 10.76,
+   "content": {
+    "findings": []
+   }
+  },
+  {
+   "schema": "contract_findings",
+   "tokens": 5760,
+   "prompt_tokens": 3884,
+   "output_tokens": 1876,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 19.87,
+   "content": {
+    "findings": []
+   }
+  }
+ ],
+ "dropped": []
+}

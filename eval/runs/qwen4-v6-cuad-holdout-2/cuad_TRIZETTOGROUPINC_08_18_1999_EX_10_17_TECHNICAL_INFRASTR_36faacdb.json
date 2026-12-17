@@ -1,0 +1,63 @@
+{
+ "id": "cuad:TRIZETTOGROUPINC_08_18_1999-EX-10.17-TECHNICAL INFRASTRUCTURE MAINTENANCE AGREEMENT",
+ "chars": 17786,
+ "findings": [
+  {
+   "category": "one_sided_termination",
+   "risk_level": "medium",
+   "quoted_text": "Customer, upon thirty days prior written notice, may cancel this           Agreement at the end of the Initial Term and thereafter on each           anniversary of the end of the Initial Term. MMMW may cancel this           Agreement if the Customer does not remit payment according to the           terms of MMMW's invoice.",
+   "start": 6506,
+   "end": 6830
+  }
+ ],
+ "email": true,
+ "seconds": 64.3,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 7926,
+   "prompt_tokens": 4280,
+   "output_tokens": 3646,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 40.0,
+   "content": {
+    "findings": [
+     {
+      "category": "one_sided_termination",
+      "risk_level": "medium",
+      "quoted_text": "Customer, upon thirty days prior written notice, may cancel this Agreement at the end of the Initial Term and thereafter on each anniversary of the end of the Initial Term. MMMW may cancel this Agreement if the Customer does not remit payment according to the terms of MMMW's invoice.",
+      "explanation": "Only the Customer can walk away from this Agreement without giving a reason (with 30 days notice), while you can cancel only if the Customer fails to pay. Nothing in the clause guarantees you are paid for services already performed or costs already committed if the Customer cancels.",
+      "suggested_change": "Either party may terminate this Agreement for any reason upon thirty (30) days prior written notice to the other party, and the Customer shall pay the Contractor all charges for services performed and costs incurred up to the effective date of termination."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "contract_findings",
+   "tokens": 4716,
+   "prompt_tokens": 2991,
+   "output_tokens": 1725,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 20.88,
+   "content": {
+    "findings": []
+   }
+  },
+  {
+   "schema": "client_email",
+   "tokens": 865,
+   "prompt_tokens": 539,
+   "output_tokens": 326,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 3.35,
+   "content": {
+    "subject": "Proposed changes to the agreement",
+    "body": "Hi,\n\nThank you for sending the agreement over. I've reviewed it and have just one point I'd like to raise before signing.\n\n- The relevant clause on termination currently allows the Customer to cancel the agreement at the end of the initial term (and on each anniversary thereafter) with thirty days' notice, while cancellation by the contractor is only permitted if the Customer fails to pay an invoice. As written, that is a one-way right to exit, and nothing confirms that work already carried out or costs already committed would be covered if the Customer cancels. I'd suggest making the right reciprocal and adding payment protection: \"Either party may terminate this Agreement for any reason upon thirty (30) days prior written notice to the other party, and the Customer shall pay the Contractor all charges for services performed and costs incurred up to the effective date of termination.\"\n\nThat should be the only change I need. Happy to talk it through if that's easier, and I'll get it signed as soon as we've agreed.\n\nThanks very much,\n"
+   }
+  }
+ ],
+ "dropped": []
+}

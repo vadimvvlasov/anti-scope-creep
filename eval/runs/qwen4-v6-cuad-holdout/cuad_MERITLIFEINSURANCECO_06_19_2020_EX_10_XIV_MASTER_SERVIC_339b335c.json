@@ -1,0 +1,63 @@
+{
+ "id": "cuad:MERITLIFEINSURANCECO_06_19_2020-EX-10.(XIV)-MASTER SERVICES AGREEMENT",
+ "chars": 22090,
+ "findings": [
+  {
+   "category": "ip_transfer_before_payment",
+   "risk_level": "high",
+   "quoted_text": "Contractor shall provide to Company, and hereby assigns to Company, all right, title and interest to any Works in progress.",
+   "start": 14200,
+   "end": 14323
+  }
+ ],
+ "email": true,
+ "seconds": 34.5,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 5027,
+   "prompt_tokens": 3984,
+   "output_tokens": 1043,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 7.77,
+   "content": {
+    "findings": []
+   }
+  },
+  {
+   "schema": "contract_findings",
+   "tokens": 7642,
+   "prompt_tokens": 4277,
+   "output_tokens": 3365,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 23.19,
+   "content": {
+    "findings": [
+     {
+      "category": "ip_transfer_before_payment",
+      "risk_level": "high",
+      "quoted_text": "Contractor shall provide to Company, and hereby assigns to Company, all right, title and interest to any Works in progress.",
+      "explanation": "On termination you give up ownership of unfinished work immediately, with no requirement that the Client pay you first. If payment is disputed or delayed, you have already lost all rights in that work while still being owed money.",
+      "suggested_change": "Contractor shall assign to the Client all right, title and interest in any Works in progress upon the Client's payment in full of all fees and expenses incurred or earned for Services performed through the effective date of termination."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "client_email",
+   "tokens": 1010,
+   "prompt_tokens": 492,
+   "output_tokens": 518,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 3.53,
+   "content": {
+    "subject": "Proposed changes to the agreement",
+    "body": "Hi,\n\nThank you for sending the agreement over. I've read through it and it looks very close to what we discussed — I just have one point I'd like to raise before signing.\n\n- The relevant clause transfers ownership of work in progress to the client immediately on termination, with no link to payment. In plain terms, if the engagement ended while a payment was disputed or delayed, I would already have given up all rights in that unfinished work while still being owed money for it. I'd suggest that the transfer of rights instead take place once the client has paid in full all fees and expenses incurred or earned for services performed up to the effective date of termination.\n\nI'm happy to discuss it if that's easier, and if the change works for you I can sign right away. Thanks again for the opportunity."
+   }
+  }
+ ],
+ "dropped": []
+}

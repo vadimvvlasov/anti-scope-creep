@@ -1,0 +1,38 @@
+{
+ "id": "cuad:DRAGONSYSTEMSINC_01_08_1999-EX-10.17-OUTSOURCING AGREEMENT",
+ "chars": 8599,
+ "findings": [
+  {
+   "category": "one_sided_termination",
+   "risk_level": "low",
+   "quoted_text": "Dragon may terminate this agreement without cause by giving sixty (60) days written notice to MMI.",
+   "start": 6266,
+   "end": 6364
+  }
+ ],
+ "email": false,
+ "seconds": 32.2,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 7056,
+   "prompt_tokens": 3838,
+   "output_tokens": 3218,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 32.16,
+   "content": {
+    "findings": [
+     {
+      "category": "one_sided_termination",
+      "risk_level": "low",
+      "quoted_text": "Dragon may terminate this agreement without cause by giving sixty (60) days written notice to [PARTY_B].",
+      "explanation": "Only Dragon may walk away without giving any reason, on 60 days' notice; you have no equivalent right and can end the Agreement only for breach, merger or insolvency. Work already performed is paid for under the payment clause, but your planned volume and any resources committed to it can be cut off without compensation.",
+      "suggested_change": "Either party may terminate this Agreement without cause by giving sixty (60) days written notice to the other party, and the Client shall pay the Contractor for all Services performed and costs irrevocably committed as of the effective date of termination."
+     }
+    ]
+   }
+  }
+ ],
+ "dropped": []
+}

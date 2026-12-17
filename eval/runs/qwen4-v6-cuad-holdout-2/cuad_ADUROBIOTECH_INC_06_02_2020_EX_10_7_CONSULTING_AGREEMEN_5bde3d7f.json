@@ -1,0 +1,63 @@
+{
+ "id": "cuad:ADUROBIOTECH,INC_06_02_2020-EX-10.7-CONSULTING AGREEMENT(1)",
+ "chars": 12020,
+ "findings": [
+  {
+   "category": "ip_transfer_before_payment",
+   "risk_level": "high",
+   "quoted_text": "Aduro shall be the sole and exclusive owner of, and Consultant hereby assigns to Aduro, any and all writings, documents, work product, inventions, developments, improvements, discoveries, know-how, processes, chemical entities, compounds, plans, memoranda, tests, research, designs, specifications, models and data that Consultant makes, conceives, discovers or develops, either solely or jointly with any other person in performance of the Services (collectively, \"Work Product\").",
+   "start": 5984,
+   "end": 6465
+  }
+ ],
+ "email": true,
+ "seconds": 27.4,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 6103,
+   "prompt_tokens": 4395,
+   "output_tokens": 1708,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 19.37,
+   "content": {
+    "findings": [
+     {
+      "category": "ip_transfer_before_payment",
+      "risk_level": "high",
+      "quoted_text": "Aduro shall be the sole and exclusive owner of, and Consultant hereby assigns to Aduro, any and all writings, documents, work product, inventions, developments, improvements, discoveries, know-how, processes, chemical entities, compounds, plans, memoranda, tests, research, designs, specifications, models and data that Consultant makes, conceives, discovers or develops, either solely or jointly with any other person in performance of the Services (collectively, \"Work Product\").",
+      "explanation": "Everything you create during the project becomes the client's property immediately as you make it, with no link to payment. If the client stops paying or disputes your invoices, you have already lost ownership of the work product and have no leverage.",
+      "suggested_change": "The Client shall be the owner of the Work Product, and the Contractor hereby assigns to the Client all right, title and interest in the Work Product; provided that such assignment shall take effect only upon the Client's payment in full of all amounts invoiced for the Services to which the Work Product relates, and provided further that the Contractor retains all right, title and interest in its pre-existing materials, tools, methods and know-how."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "contract_findings",
+   "tokens": 2118,
+   "prompt_tokens": 2077,
+   "output_tokens": 41,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 1.71,
+   "content": {
+    "findings": []
+   }
+  },
+  {
+   "schema": "client_email",
+   "tokens": 1228,
+   "prompt_tokens": 613,
+   "output_tokens": 615,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 6.33,
+   "content": {
+    "subject": "Proposed changes to the agreement",
+    "body": "Hello,\n\nThank you for sending the agreement over — it looks good overall, and I'm keen to get started. Before signing, there is one point in the relevant clause I'd like to propose a small change to:\n\n- The relevant clause assigns all work product to the client from the moment it is created, with no link to payment. In practice, this means that if an invoice were delayed or disputed, I would already have transferred ownership of the related work. I'd suggest that the client becomes the owner of the work product and receives the assignment only once all amounts invoiced for the services to which that work product relates have been paid in full, and that the relevant clause also confirms that I retain ownership of any pre-existing materials, tools, methods and know-how that I bring with me and reuse in the deliverables.\n\nI hope that's a reasonable adjustment, and I'm happy to discuss it or sign as soon as we've agreed. Thank you again.\n\nBest regards,"
+   }
+  }
+ ],
+ "dropped": []
+}

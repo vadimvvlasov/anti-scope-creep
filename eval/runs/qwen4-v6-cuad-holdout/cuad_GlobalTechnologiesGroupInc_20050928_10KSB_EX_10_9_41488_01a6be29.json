@@ -1,0 +1,102 @@
+{
+ "id": "cuad:GlobalTechnologiesGroupInc_20050928_10KSB_EX-10.9_4148808_EX-10.9_Content License Agreement",
+ "chars": 39596,
+ "findings": [
+  {
+   "category": "unfavorable_payment_terms",
+   "risk_level": "high",
+   "quoted_text": "All payments hereunder shall be payable to IMNTV in United States Dollars on a quarterly basis upon receipt from the wireless carriers in the Territory, except as follows:",
+   "start": 18598,
+   "end": 18769
+  },
+  {
+   "category": "scope_creep",
+   "risk_level": "high",
+   "quoted_text": "If any feed is provided to Distributor using transmission methods that are proprietary or uncommon, Provider agrees to provide -at no cost -- the receiver equipment to Distributor and to allow adequate time for setup and testing of equipment prior to delivery of live content.",
+   "start": 35789,
+   "end": 36065
+  }
+ ],
+ "email": true,
+ "seconds": 154.6,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 5546,
+   "prompt_tokens": 4652,
+   "output_tokens": 894,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 11.24,
+   "content": {
+    "findings": []
+   }
+  },
+  {
+   "schema": "contract_findings",
+   "tokens": 7024,
+   "prompt_tokens": 4546,
+   "output_tokens": 2478,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 28.42,
+   "content": {
+    "findings": [
+     {
+      "category": "unfavorable_payment_terms",
+      "risk_level": "high",
+      "quoted_text": "All payments hereunder shall be payable to IMNTV in United States Dollars on a quarterly basis upon receipt from the wireless carriers in the Territory, except as follows:",
+      "explanation": "You only get paid after [PARTY_B] has actually collected money from the wireless carriers, and only on a quarterly cycle. If a carrier is late, disputes, or never pays, your payment can be delayed or avoided entirely, even though you have already delivered the Programming.",
+      "suggested_change": "All amounts payable to the Contractor shall be paid in United States Dollars within thirty (30) days after the end of the calendar quarter in which the applicable revenue is earned, and shall not be conditioned on the Client's receipt of payment from any third party, including carriers."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "contract_findings",
+   "tokens": 5691,
+   "prompt_tokens": 4567,
+   "output_tokens": 1124,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 11.7,
+   "content": {
+    "findings": []
+   }
+  },
+  {
+   "schema": "contract_findings",
+   "tokens": 13669,
+   "prompt_tokens": 2961,
+   "output_tokens": 10708,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 99.73,
+   "content": {
+    "findings": [
+     {
+      "category": "scope_creep",
+      "risk_level": "high",
+      "quoted_text": "If any feed is provided to [PARTY_B] using transmission methods that are proprietary or uncommon, Provider agrees to provide -at no cost -- the receiver equipment to [PARTY_B] and to allow adequate time for setup and testing of equipment prior to delivery of live content.",
+      "explanation": "This makes you provide receiver equipment and setup/testing time at no cost whenever your feed uses uncommon methods. There is no change order or extra payment, so the client can get extra work from you for free.",
+      "suggested_change": "If any feed is provided to the Client using transmission methods that are proprietary or uncommon, the Client shall pay the Contractor for the receiver equipment and any additional setup and testing time, and any such additional work shall be performed under a written change order approved by both parties."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "client_email",
+   "tokens": 1038,
+   "prompt_tokens": 702,
+   "output_tokens": 336,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 3.48,
+   "content": {
+    "subject": "Proposed changes to the agreement",
+    "body": "Hi,\n\nThank you for sending the agreement over. I've reviewed it and have two requests before signing. Details below:\n\n- In the relevant clause, payment is only due once the client has actually received money from third-party carriers, and only on a quarterly cycle. This means my payment could be delayed or missed entirely if a carrier is late or disputes an invoice, even after I have delivered the work. I would like to change this so that all amounts payable are paid in United States Dollars within thirty (30) days after the end of the calendar quarter in which the applicable revenue is earned, and are not conditioned on the client's receipt of payment from any third party, including carriers.\n\n- In the relevant clause, if a feed uses proprietary or uncommon transmission methods, I would have to supply the receiver equipment and allow setup and testing time at no cost, with no change order or additional payment. I would like to change this so that the client pays for the receiver equipment and any additional setup and testing time, and any such additional work is performed under a written change order approved by both parties.\n\nNeither change affects the rest of the agreement, and I'm happy to discuss if it's easier to talk through them. Thanks very much, and I look forward to getting started.\n\nBest regards"
+   }
+  }
+ ],
+ "dropped": []
+}

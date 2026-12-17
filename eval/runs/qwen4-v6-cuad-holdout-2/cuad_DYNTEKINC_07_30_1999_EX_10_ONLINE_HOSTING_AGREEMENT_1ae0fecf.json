@@ -1,0 +1,46 @@
+{
+ "id": "cuad:DYNTEKINC_07_30_1999-EX-10-ONLINE HOSTING AGREEMENT",
+ "chars": 25214,
+ "findings": [],
+ "email": false,
+ "seconds": 33.3,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 5271,
+   "prompt_tokens": 4633,
+   "output_tokens": 638,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 9.33,
+   "content": {
+    "findings": []
+   }
+  },
+  {
+   "schema": "contract_findings",
+   "tokens": 4751,
+   "prompt_tokens": 4313,
+   "output_tokens": 438,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 7.27,
+   "content": {
+    "findings": []
+   }
+  },
+  {
+   "schema": "contract_findings",
+   "tokens": 3930,
+   "prompt_tokens": 2444,
+   "output_tokens": 1486,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 16.7,
+   "content": {
+    "findings": []
+   }
+  }
+ ],
+ "dropped": []
+}

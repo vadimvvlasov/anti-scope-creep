@@ -387,7 +387,7 @@ tuned on held-out data.
   wave (Ornith 1.5 9B, Gemma 4 26B-A4B, Qwen 3.6 35B-A3B). The smoke run (`eval/runs/nemotron-e4b-smoke`, 3
   contracts, mean 23 s) is a screen only and does not score on its own.
 
-**Result, Qwen4 (`IQ4_XS`), 2026-12-17: passes `freelance`, speed passes by a wide margin** (`eval/runs/qwen4-v6-freelance`,
+**Result, Qwen4 (`IQ4_XS`), 2026-12-17: fails gate point 2 (`cuad-holdout`: 7 false alarms, limit 5); passes the rest** (`eval/runs/qwen4-v6-freelance`,
 run 2026-12-06; smoke in `eval/runs/qwen4-v6-smoke`). Served by PolyStrata's `strata-qwen4` container (config
 `strata-qwen4-ud-iq4_xs.json`, not `llama-server`), through the tunnel on `127.0.0.1:8081`. `nvidia-smi` on the
 RTX 3090: 20,744 MiB used by the server process (20,754 of 24,576 MiB in total), GPU idle.
@@ -414,7 +414,33 @@ RTX 3090: 20,744 MiB used by the server process (20,754 of 24,576 MiB in total),
 - The correction comes from the contract text alone and applies to all runs. Every cached freelance run was
   rescored with no tokens: Bonsai 5 to 1 false alarm (I2, "principal workstreams"), Qwen4 6 to 0; Groq v6 (6),
   Gemini v6 `high` (0) and Nemotron (3) are unchanged.
-- Whether Qwen4 passes the whole gate depends on `cuad-holdout` and `cuad-holdout-2`, not yet run.
+
+Full gate, same settings (prompt v6, 12,000-character chunks, `reasoning_effort: medium`, output cap 16,000), run
+2026-12-17 (`eval/runs/qwen4-v6-cuad-holdout`, `eval/runs/qwen4-v6-cuad-holdout-2`). Bonsai numbers are the
+historical runs (`eval/runs/bonsai-q2-medium-*`), kept as a reference.
+
+| Gate point | Qwen4 | Bonsai (reference) | Threshold | |
+|---|---|---|---|---|
+| 1. Failed / invalid JSON, all 3 sets | 0 / 0 | 0 / 0 | at most 1 / 0 | pass |
+| 1. `quote_not_found`, `cuad-holdout` / `-2` / `freelance` | 0% / 0% / 0% | 4% / 0% / 0% | at most 10% | pass |
+| 2. `cuad-holdout`: recall | 1.0 (5 of 5) | 1.0 | at least 0.8 | pass |
+| 2. `cuad-holdout`: false alarms | **7** | 5 | at most 5 | **fail** |
+| 3. `cuad-holdout-2` (11): recall / false alarms / severity | 1.0 / 2 / 1.0 | 1.0 / 1 / 1.0 | 0.8 / 5 / 0.6 | pass |
+| 4. `freelance`: recall / severity / false alarms | 1.0 / 1.0 / 0 | 1.0 / 1.0 / 5 (1 after the gold correction) | 1.0 / 1.0 / 5 | pass |
+| 5. Speed, mean s per contract: `freelance` / `cuad-holdout` / `cuad-holdout-2` | 28.7 / 81.2 / 54.2 | 123.4 / 219.0 / 115.2 | 62 / 110 / 58 | pass |
+| 6. License | not checked here | | no revenue threshold | open |
+
+- **Verdict: not switched.** One point fails, `cuad-holdout`, by 2 false alarms: 4 `uncapped_liability` `medium`
+  (indemnification and carve-out clauses, the known class in "Known misses and false alarms of v6"), 3
+  `ip_transfer_before_payment` (joint ownership of work product, title to goods, an inventions clause). Bonsai
+  had 5 on the same set with the same kinds. Severity accuracy on `cuad-holdout` is 0.6 (2 of 5 off by one level);
+  the gate has no threshold for it there.
+- The gold was not changed for these 7: the held-out set is not adjudicated against a candidate's result, and the
+  prompt is not tuned on it.
+- Speed is 2.3x to 4.3x faster than Bonsai on all three sets, with the same recall and severity on `freelance`
+  and `cuad-holdout-2`. With 5 gold risks per held-out set, 7 against 5 false alarms is a small difference. The owner
+  decides whether the speed gain justifies a switch issue despite the failed point, or whether to rerun or ask for
+  a prompt change first. Point 6 (license) is also still to check.
 
 ## Run health
 

@@ -1,0 +1,58 @@
+{
+ "id": "cuad:GopageCorp_20140221_10-K_EX-10.1_8432966_EX-10.1_Content License Agreement",
+ "chars": 39622,
+ "findings": [],
+ "email": false,
+ "seconds": 36.5,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 5200,
+   "prompt_tokens": 4608,
+   "output_tokens": 592,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 6.02,
+   "content": {
+    "findings": []
+   }
+  },
+  {
+   "schema": "contract_findings",
+   "tokens": 6145,
+   "prompt_tokens": 4394,
+   "output_tokens": 1751,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 13.67,
+   "content": {
+    "findings": []
+   }
+  },
+  {
+   "schema": "contract_findings",
+   "tokens": 5527,
+   "prompt_tokens": 3913,
+   "output_tokens": 1614,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 12.29,
+   "content": {
+    "findings": []
+   }
+  },
+  {
+   "schema": "contract_findings",
+   "tokens": 4337,
+   "prompt_tokens": 3889,
+   "output_tokens": 448,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 4.46,
+   "content": {
+    "findings": []
+   }
+  }
+ ],
+ "dropped": []
+}

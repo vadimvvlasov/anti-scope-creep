@@ -1,0 +1,113 @@
+{
+ "id": "cuad:BEYONDCOMCORP_08_03_2000-EX-10.2-CO-HOSTING AGREEMENT",
+ "chars": 58300,
+ "findings": [
+  {
+   "category": "uncapped_liability",
+   "risk_level": "medium",
+   "quoted_text": "EXCEPT FOR CLAIMS UNDER SECTION 9 HEREOF, THE      LIABILITY OF A PARTY TO THE OTHER FOR DIRECT DAMAGES SHALL NOT EXCEED      FIFTEEN MILLION DOLLARS.",
+   "start": 25569,
+   "end": 25719
+  },
+  {
+   "category": "uncapped_liability",
+   "risk_level": "medium",
+   "quoted_text": "NAI           will pay any resulting costs, damages and attorneys' fees finally           awarded by a court, or agreed to in settlement by NAI, with respect to           any such claims to the extent of the compensation received under this           Agreement.",
+   "start": 23716,
+   "end": 23977
+  }
+ ],
+ "email": true,
+ "seconds": 64.2,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 5191,
+   "prompt_tokens": 4390,
+   "output_tokens": 801,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 8.92,
+   "content": {
+    "findings": []
+   }
+  },
+  {
+   "schema": "contract_findings",
+   "tokens": 5269,
+   "prompt_tokens": 3905,
+   "output_tokens": 1364,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 13.45,
+   "content": {
+    "findings": []
+   }
+  },
+  {
+   "schema": "contract_findings",
+   "tokens": 4795,
+   "prompt_tokens": 4390,
+   "output_tokens": 405,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 5.51,
+   "content": {
+    "findings": [
+     {
+      "category": "uncapped_liability",
+      "risk_level": "medium",
+      "quoted_text": "EXCEPT FOR CLAIMS UNDER SECTION 9 HEREOF, THE      LIABILITY OF A PARTY TO THE OTHER FOR DIRECT DAMAGES SHALL NOT EXCEED      FIFTEEN MILLION DOLLARS.",
+      "explanation": "The $15 million cap leaves all indemnity/defense claims under Section 9 (product IP infringement, legal compliance, resulting damages and attorneys' fees) completely outside it, so your exposure for those claims has no ceiling at all. Even though the indemnity is measured by compensation received under the Agreement, the duty to defend and third-party claims sit outside the only limit in the contract.",
+      "suggested_change": "The total liability of a party to the other for direct damages, including all claims under Section 9, shall not exceed fifteen million dollars ($15,000,000)."
+     },
+     {
+      "category": "uncapped_liability",
+      "risk_level": "medium",
+      "quoted_text": "NAI           will pay any resulting costs, damages and attorneys' fees finally           awarded by a court, or agreed to in settlement by NAI, with respect to           any such claims to the extent of the compensation received under this           Agreement.",
+      "explanation": "Your payment obligation for infringement and compliance claims (costs, damages and attorneys' fees) is carved out of the $15 million cap and has no separate ceiling of its own; the only measure is compensation received, which the client can argue grows over the term. You should be able to set a hard maximum on these third-party claims.",
+      "suggested_change": "NAI will pay any resulting costs, damages and attorneys' fees finally awarded by a court, or agreed to in settlement by NAI, with respect to any such claims, provided that NAI's aggregate liability under this Section 9(b), together with any other claims under Section 9, shall not exceed fifteen million dollars ($15,000,000)."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "contract_findings",
+   "tokens": 6372,
+   "prompt_tokens": 4521,
+   "output_tokens": 1851,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 18.41,
+   "content": {
+    "findings": []
+   }
+  },
+  {
+   "schema": "contract_findings",
+   "tokens": 5213,
+   "prompt_tokens": 4295,
+   "output_tokens": 918,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 10.12,
+   "content": {
+    "findings": []
+   }
+  },
+  {
+   "schema": "client_email",
+   "tokens": 1643,
+   "prompt_tokens": 760,
+   "output_tokens": 883,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 7.73,
+   "content": {
+    "subject": "Proposed changes to the agreement",
+    "body": "Hi,\n\nThank you for sending the agreement over. I have read through it and it looks good overall. Before signing, I would like to raise two points and suggest some wording that I hope we can agree on:\n\n- The relevant clause caps a party's liability for direct damages at fifteen million dollars, but it carves out all claims under Section 9. In plain terms, that means the indemnity and defence obligations (covering third-party IP infringement, legal compliance, resulting damages and attorneys' fees) sit outside the only limit in the agreement, so exposure on those claims is open-ended. I would suggest that the clause be revised so that the total liability of a party to the other for direct damages, including all claims under Section 9, does not exceed fifteen million dollars ($15,000,000).\n\n- The relevant clause on indemnity costs states that the party will pay resulting costs, damages and attorneys' fees up to the compensation received under the agreement, with no ceiling of its own. Because \"compensation received\" can grow over the term, there is no fixed maximum for these third-party claims. I would suggest adding an express limit, so that the clause provides that any such costs, damages and attorneys' fees finally awarded by a court or agreed in settlement are payable, provided that the aggregate liability under that section, together with any other claims under Section 9, does not exceed fifteen million dollars ($15,000,000).\n\nNeither point is meant to change the balance of the agreement or the way we are working together; I just want the limits to be clear and consistent. Happy to hop on a quick call if that is easier.\n\nThanks so much,\n"
+   }
+  }
+ ],
+ "dropped": []
+}

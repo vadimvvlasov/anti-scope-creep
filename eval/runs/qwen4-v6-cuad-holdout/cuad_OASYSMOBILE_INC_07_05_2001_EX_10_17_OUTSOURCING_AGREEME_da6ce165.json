@@ -1,0 +1,114 @@
+{
+ "id": "cuad:OASYSMOBILE,INC_07_05_2001-EX-10.17-OUTSOURCING AGREEMENT",
+ "chars": 58860,
+ "findings": [
+  {
+   "category": "unlimited_revisions",
+   "risk_level": "low",
+   "quoted_text": "When it believes that it has made the necessary corrections, E.piphany will again deliver the Deliverable to HSNS and the acceptance/ rejection/correction process shall be reapplied until the Deliverable substantially complies with the requirements of the Statement of Work.",
+   "start": 17699,
+   "end": 17973
+  },
+  {
+   "category": "unfavorable_payment_terms",
+   "risk_level": "high",
+   "quoted_text": "$ 115,250.00      Net ninety (90) days from the Effective Date                                     of this Agreement.",
+   "start": 43686,
+   "end": 43803
+  }
+ ],
+ "email": true,
+ "seconds": 107.7,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 5852,
+   "prompt_tokens": 4615,
+   "output_tokens": 1237,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 13.86,
+   "content": {
+    "findings": []
+   }
+  },
+  {
+   "schema": "contract_findings",
+   "tokens": 7486,
+   "prompt_tokens": 4462,
+   "output_tokens": 3024,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 30.12,
+   "content": {
+    "findings": [
+     {
+      "category": "unlimited_revisions",
+      "risk_level": "low",
+      "quoted_text": "When it believes that it has made the necessary corrections, E.piphany will again deliver the Deliverable to HSNS and the acceptance/ rejection/correction process shall be reapplied until the Deliverable substantially complies with the requirements of the Statement of Work.",
+      "explanation": "There is no limit on how many times a Deliverable can be rejected and sent back for correction, so you could be pulled into repeated fix-and-redeliver cycles on the same Deliverable with no extra fee. The loop only ends when the Deliverable meets the written requirements, and each round is triggered by the client's rejection notice.",
+      "suggested_change": "If the Client properly rejects a Deliverable, the Contractor will use reasonable commercial efforts to correct the material non-conformities specified in the notice, and the acceptance, correction and re-delivery process will be reapplied no more than two times for each Deliverable; any further corrections or changes requested by the Client will be performed only under a written change order at the rates stated in the applicable Order Form."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "contract_findings",
+   "tokens": 7355,
+   "prompt_tokens": 4433,
+   "output_tokens": 2922,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 29.53,
+   "content": {
+    "findings": []
+   }
+  },
+  {
+   "schema": "contract_findings",
+   "tokens": 6739,
+   "prompt_tokens": 4584,
+   "output_tokens": 2155,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 22.68,
+   "content": {
+    "findings": [
+     {
+      "category": "unfavorable_payment_terms",
+      "risk_level": "high",
+      "quoted_text": "$ 115,250.00      Net ninety (90) days from the Effective Date                                     of this Agreement.",
+      "explanation": "Half of the license fee is not due until 90 days after the effective date, so you may wait three months to be paid for product and work already supplied. That is a long credit period that ties up your cash and raises the risk of late or missed payment.",
+      "suggested_change": "The Client will pay the second installment of the development license fee within thirty (30) days after the Effective Date of this Agreement."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "contract_findings",
+   "tokens": 5266,
+   "prompt_tokens": 4631,
+   "output_tokens": 635,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 8.87,
+   "content": {
+    "findings": []
+   }
+  },
+  {
+   "schema": "client_email",
+   "tokens": 738,
+   "prompt_tokens": 491,
+   "output_tokens": 247,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 2.53,
+   "content": {
+    "subject": "Proposed changes to the agreement",
+    "body": "Hello,\n\nThank you for sending over the agreement — it is mostly in good shape. Before signing, I would like to raise one point about the relevant clause and suggest a small adjustment:\n\n- The relevant clause sets the second installment of the license fee at net ninety (90) days from the Effective Date. In plain terms, half of the fee would not become payable until three months after we start, which means I could be waiting a long time to be paid for product and work already delivered, and that longer window makes late or missed payment more likely. I would suggest changing the clause so that the Client pays the second installment of the development license fee within thirty (30) days after the Effective Date of the agreement.\n\nI appreciate you considering this, and I am happy to discuss it if that is easier. Thanks again for the opportunity — looking forward to getting started.\n\nBest regards"
+   }
+  }
+ ],
+ "dropped": []
+}

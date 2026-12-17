@@ -1,0 +1,142 @@
+{
+ "id": "cuad:LegacyEducationAllianceInc_20200330_10-K_EX-10.18_12090678_EX-10.18_Development Agreement",
+ "chars": 46255,
+ "findings": [
+  {
+   "category": "scope_creep",
+   "risk_level": "high",
+   "quoted_text": "T&B shall assist LEA in developing the Business as reasonably requested by LEA from time to time, including, but not limited to, assisting in the development of sales presentations and course materials and consultation with LEA's sales and marketing organization to ensure that they reflect T&B Personality's investing philosophy.",
+   "start": 14903,
+   "end": 15233
+  },
+  {
+   "category": "ip_transfer_before_payment",
+   "risk_level": "high",
+   "quoted_text": "LEA and T&B shall jointly own all jointly-created work product including, but not limited to, ideas, any and all concepts, designs, Customer Data (including client lists) generated through the conduct of the Business, programs, software, reports, or other intellectual property and tangible work product, produced for the Business , regardless of whether such were incorporated into or used by the Business (collectively \"Work Product\"), shall be and remain the joint property of LEA and T&B when produced",
+   "start": 13214,
+   "end": 13719
+  },
+  {
+   "category": "uncapped_liability",
+   "risk_level": "medium",
+   "quoted_text": "Each party shall defend, indemnify and hold harmless the other party and their respective Affiliates and their respective officers, directors, agents, contractors, employees, successor, and assigns from and against all claims, demands or causes of action, as well as any and all damages, expenses, costs, interest and reasonable legal fees, including such fees incurred on appeal, in any way related to, arising out of or connected with a breach of the indemnifying party's representations, warranties or covenants under this Agreement.",
+   "start": 29950,
+   "end": 30486
+  },
+  {
+   "category": "uncapped_liability",
+   "risk_level": "medium",
+   "quoted_text": "LEA shall, for a period of six (6) months (\"Sell-Off Period\") following the effective date of termination of the license granted by T&B hereunder, have the right to fulfill commitments made to customers during the Term.",
+   "start": 29222,
+   "end": 29441
+  }
+ ],
+ "email": true,
+ "seconds": 107.5,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 5076,
+   "prompt_tokens": 4146,
+   "output_tokens": 930,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 9.97,
+   "content": {
+    "findings": []
+   }
+  },
+  {
+   "schema": "contract_findings",
+   "tokens": 9885,
+   "prompt_tokens": 4103,
+   "output_tokens": 5782,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 48.05,
+   "content": {
+    "findings": [
+     {
+      "category": "scope_creep",
+      "risk_level": "high",
+      "quoted_text": "T&B shall assist LEA in developing the Business as reasonably requested by LEA from time to time, including, but not limited to, assisting in the development of sales presentations and course materials and consultation with LEA's sales and marketing organization to ensure that they reflect T&B Personality's investing philosophy.",
+      "explanation": "You must keep providing whatever assistance LEA asks for, \"from time to time,\" with no defined limit on the work and no extra payment for it. Because there is no change-order or extra-fee mechanism, LEA can pile on new work (presentations, course materials, consultations) at no additional cost to itself.",
+      "suggested_change": "The Contractor shall assist the Client in developing the Business only within the scope of services described in this Agreement and its schedules; any additional or different services requested by the Client shall be performed only after the parties sign a written change order describing the additional work and setting the additional fee payable to the Contractor."
+     },
+     {
+      "category": "ip_transfer_before_payment",
+      "risk_level": "high",
+      "quoted_text": "LEA and T&B shall jointly own all jointly-created work product including, but not limited to, ideas, any and all concepts, designs, Customer Data (including client lists) generated through the conduct of the Business, programs, software, reports, or other intellectual property and tangible work product, produced for the Business , regardless of whether such were incorporated into or used by the Business (collectively \"Work Product\"), shall be and remain the joint property of LEA and T&B when produced",
+      "explanation": "Anything you help create for the Business — ideas, course content, software, materials — becomes shared property the moment it is produced, with no payment condition. LEA therefore gains an ownership interest in your contributions before you receive any royalty or fee for them.",
+      "suggested_change": "Each party shall solely own the work product it creates independently, and ownership of any work product created jointly by the parties shall remain with the Contractor until the Client has paid in full all amounts due to the Contractor for that work product, after which the parties shall co-own it as stated in this Agreement."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "contract_findings",
+   "tokens": 4628,
+   "prompt_tokens": 4039,
+   "output_tokens": 589,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 6.79,
+   "content": {
+    "findings": []
+   }
+  },
+  {
+   "schema": "contract_findings",
+   "tokens": 5040,
+   "prompt_tokens": 4611,
+   "output_tokens": 429,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 5.36,
+   "content": {
+    "findings": [
+     {
+      "category": "uncapped_liability",
+      "risk_level": "medium",
+      "quoted_text": "Each party shall defend, indemnify and hold harmless the other party and their respective Affiliates and their respective officers, directors, agents, contractors, employees, successor, and assigns from and against all claims, demands or causes of action, as well as any and all damages, expenses, costs, interest and reasonable legal fees, including such fees incurred on appeal, in any way related to, arising out of or connected with a breach of the indemnifying party's representations, warranties or covenants under this Agreement.",
+      "explanation": "Your duty to defend and indemnify the other side covers any breach of any representation, warranty or promise in the agreement, with no ceiling. Because there is no limit anywhere on your overall exposure, an indemnity claim could cost far more than you are paid.",
+      "suggested_change": "Each party shall defend, indemnify and hold harmless the other party and its Affiliates from and against third-party claims, damages, costs and reasonable legal fees arising out of a breach of the indemnifying party's material representations, warranties or covenants under this Agreement, provided that each party's total aggregate liability under this Section shall not exceed the total fees paid and payable under this Agreement."
+     },
+     {
+      "category": "uncapped_liability",
+      "risk_level": "medium",
+      "quoted_text": "LEA shall, for a period of six (6) months (\"Sell-Off Period\") following the effective date of termination of the license granted by T&B hereunder, have the right to fulfill commitments made to customers during the Term.",
+      "explanation": "This is not itself a liability clause, but it is part of the agreement text; note that nothing in the agreement places any maximum on what you can be pursued for under the indemnity or warranty sections, so your exposure remains open-ended.",
+      "suggested_change": "LEA's rights under the Sell-Off Period shall be limited to fulfilling customer commitments accepted during the Term, and no party's aggregate liability arising out of such commitments shall exceed the fees paid and payable under this Agreement."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "contract_findings",
+   "tokens": 6321,
+   "prompt_tokens": 3642,
+   "output_tokens": 2679,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 25.59,
+   "content": {
+    "findings": []
+   }
+  },
+  {
+   "schema": "client_email",
+   "tokens": 2536,
+   "prompt_tokens": 1235,
+   "output_tokens": 1301,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 11.63,
+   "content": {
+    "subject": "Proposed changes to the agreement",
+    "body": "Hello,\n\nThank you for sending the agreement over — I'm glad we're at the signing stage. I've read through it carefully and it looks like a good foundation for working together. Before I sign, there are four points I'd like to raise, together with suggested wording for each:\n\n- The relevant clause sets out an ongoing obligation to assist in developing the business whenever requested, including sales presentations, course materials and consultations with the sales and marketing team. In plain terms, this means taking on new work on an open-ended basis with no defined scope and no additional fee. I'd suggest the clause read so that the Contractor assists within the scope of services described in the agreement and its schedules only, and that any additional or different services are carried out only after the parties sign a written change order setting out the extra work and the additional fee payable to the Contractor.\n\n- The relevant clause provides that all jointly created work product — ideas, concepts, designs, data, materials, software, reports and other outputs — is owned jointly from the moment it is produced. In plain terms, ownership would pass before any fee or royalty for that work has been paid. I'd suggest that each party solely owns the work product it creates independently, and that ownership of work product created jointly by the parties remains with the Contractor until the Client has paid in full all amounts due for that work product, after which the parties would co-own it as stated in the agreement.\n\n- The relevant clause requires each party to defend and indemnify the other against all claims, damages, costs and legal fees connected with any breach of its representations, warranties or covenants, with no stated ceiling. In plain terms, exposure under this clause is uncapped and could exceed the fees payable. I'd suggest limiting the obligation to third-party claims arising from a breach of the indemnifying party's material representations, warranties or covenants, and adding that each party's total aggregate liability under that section does not exceed the total fees paid and payable under the agreement.\n\n- The relevant clause allows a six-month sell-off period after termination during which customer commitments can still be fulfilled. My point here is that nothing elsewhere in the agreement places a maximum on what either party can be pursued for under the indemnity and warranty provisions. I'd suggest clarifying that the sell-off rights are limited to fulfilling customer commitments accepted during the term, and that no party's aggregate liability arising out of those commitments exceeds the fees paid and payable under the agreement.\n\nNone of these points changes my enthusiasm for the project — they're just about making the allocation of work and liability clearer for both sides. Happy to jump on a call if that's easier than email.\n\nMany thanks,\n"
+   }
+  }
+ ],
+ "dropped": []
+}

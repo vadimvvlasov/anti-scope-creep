@@ -1,0 +1,129 @@
+{
+ "id": "cuad:Apollo Endosurgery - Manufacturing and Supply Agreement",
+ "chars": 48253,
+ "findings": [
+  {
+   "category": "scope_creep",
+   "risk_level": "low",
+   "quoted_text": "Establishment shall maintain and follow a quality control and testing program consistent with the Product Specifications, ISO 13485:2012, Applicable Laws and quality system requirements communicated in writing by APOLLO from time to time",
+   "start": 19948,
+   "end": 20185
+  },
+  {
+   "category": "scope_creep",
+   "risk_level": "medium",
+   "quoted_text": "ESTABLISHMENT shall provide APOLLO with certain technical support regarding the Product as reasonably requested by APOLLO, including, but not limited to, analytical test methods, manufacturing process development, and validation support. If there are charges associated with these services, a separate quote will be provided to APOLLO.",
+   "start": 26322,
+   "end": 26657
+  },
+  {
+   "category": "scope_creep",
+   "risk_level": "low",
+   "quoted_text": "• Other as required.",
+   "start": 47130,
+   "end": 47150
+  }
+ ],
+ "email": true,
+ "seconds": 85.8,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 5569,
+   "prompt_tokens": 4642,
+   "output_tokens": 927,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 8.54,
+   "content": {
+    "findings": []
+   }
+  },
+  {
+   "schema": "contract_findings",
+   "tokens": 7970,
+   "prompt_tokens": 4577,
+   "output_tokens": 3393,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 26.61,
+   "content": {
+    "findings": [
+     {
+      "category": "scope_creep",
+      "risk_level": "low",
+      "quoted_text": "Establishment shall maintain and follow a quality control and testing program consistent with the Product Specifications, ISO 13485:2012, Applicable Laws and quality system requirements communicated in writing by [PARTY_A] from time to time",
+      "explanation": "The Client can change its quality system requirements at any time and you must follow them as part of your standing obligations, with no stated way to adjust your price, lead time or delivery schedule. New or heavier requirements could add real work and cost that you would have to absorb.",
+      "suggested_change": "Establishment shall maintain and follow a quality control and testing program consistent with the Product Specifications, ISO 13485:2012 and Applicable Laws, together with written quality system requirements provided by the Client, provided that any new or changed requirement that materially increases the Contractor's cost or effort shall take effect only upon a written change order agreed by both parties setting out a corresponding adjustment to the price, lead time and delivery schedule."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "contract_findings",
+   "tokens": 6704,
+   "prompt_tokens": 4472,
+   "output_tokens": 2232,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 19.02,
+   "content": {
+    "findings": [
+     {
+      "category": "scope_creep",
+      "risk_level": "medium",
+      "quoted_text": "[PARTY_B] shall provide [PARTY_A] with certain technical support regarding the Product as reasonably requested by [PARTY_A], including, but not limited to, analytical test methods, manufacturing process development, and validation support. If there are charges associated with these services, a separate quote will be provided to [PARTY_A].",
+      "explanation": "You must provide an open-ended list of support services whenever the client asks, and extra pay only applies \"if there are charges associated with these services.\" The client can therefore request substantial additional work (test methods, process development, validation support) and expect you to absorb it at no extra cost.",
+      "suggested_change": "[PARTY_B] shall provide [PARTY_A] with reasonable technical support regarding the Product as requested by [PARTY_A], including analytical test methods, manufacturing process development, and validation support. Any such support beyond the services described in the applicable Purchase Order shall be performed only pursuant to a written quote or change order approved in advance by [PARTY_A], and [PARTY_A] shall pay the fees set out in that approved quote or change order."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "contract_findings",
+   "tokens": 7701,
+   "prompt_tokens": 4744,
+   "output_tokens": 2957,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 25.75,
+   "content": {
+    "findings": [
+     {
+      "category": "scope_creep",
+      "risk_level": "low",
+      "quoted_text": "• Other as required.",
+      "explanation": "Your quality and regulatory certificate obligations are listed as \"as detailed in Exhibit B\" and included in the pricing, but Exhibit B adds an open-ended \"other as required\" item. That means the Client can ask for extra testing or documentation beyond the listed items and expect you to do it without extra payment.",
+      "suggested_change": "Certificate of product conformance per lot shall include the items listed in this Exhibit B; any additional testing, inspection, analysis or documentation requested by the Client beyond those items shall be performed only under a written change order signed by both Parties at a mutually agreed additional fee."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "contract_findings",
+   "tokens": 2327,
+   "prompt_tokens": 2211,
+   "output_tokens": 116,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 1.99,
+   "content": {
+    "findings": []
+   }
+  },
+  {
+   "schema": "client_email",
+   "tokens": 1072,
+   "prompt_tokens": 600,
+   "output_tokens": 472,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 3.81,
+   "content": {
+    "subject": "Proposed changes to the agreement",
+    "body": "Hi,\n\nThank you for sending the agreement over — it looks good overall, and I have just one suggestion before signing.\n\n- The relevant clause asks me to provide an open-ended list of technical support (analytical test methods, manufacturing process development, and validation support) whenever it is requested, with payment only applying \"if there are charges associated with these services\". As written, this could mean a considerable amount of extra work with no fee attached. I would propose wording that limits any support beyond the services described in the applicable Purchase Order to a written quote or change order approved in advance by [PARTY_A], with the fees set out in that approved quote or change order payable by [PARTY_A].\n\nHappy to discuss if that is easier, and I am glad to sign as soon as this point is settled. Thanks very much!\n\nBest regards"
+   }
+  }
+ ],
+ "dropped": []
+}

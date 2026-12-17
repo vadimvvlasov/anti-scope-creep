@@ -1,0 +1,75 @@
+{
+ "id": "cuad:SLINGERBAGINC_05_27_2020-EX-10.7-CONSULTING AGREEMENT",
+ "chars": 33425,
+ "findings": [
+  {
+   "category": "scope_creep",
+   "risk_level": "high",
+   "quoted_text": "The Consultant will faithfully, honestly and diligently serve the Company and cooperate with the Company and utilize maximum professional skill and care to ensure that all services rendered hereunder are to the satisfaction of the Company, acting reasonably, and the Consultant will provide any other services not specifically mentioned herein, but which by reason of the Consultant's capability, the Consultant knows or ought to know to be necessary to ensure that the best interests of the Company are maintained.",
+   "start": 2088,
+   "end": 2603
+  }
+ ],
+ "email": true,
+ "seconds": 49.8,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 7055,
+   "prompt_tokens": 4400,
+   "output_tokens": 2655,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 26.23,
+   "content": {
+    "findings": [
+     {
+      "category": "scope_creep",
+      "risk_level": "high",
+      "quoted_text": "The Consultant will faithfully, honestly and diligently serve the Company and cooperate with the Company and utilize maximum professional skill and care to ensure that all services rendered hereunder are to the satisfaction of the Company, acting reasonably, and the Consultant will provide any other services not specifically mentioned herein, but which by reason of the Consultant's capability, the Consultant knows or ought to know to be necessary to ensure that the best interests of the Company are maintained.",
+      "explanation": "This obliges you to do work beyond your defined duties whenever the Company says it is needed, and there is no change-order or extra-fee mechanism, so the Company can pile on extra work for the same fixed monthly fee. Related wording in Section 1.2(d) lets the Company assign further duties and directions \"from time to time\" without additional pay.",
+      "suggested_change": "The Consultant will perform the services described in Section 1.2. The Company may request additional or different services, and the Consultant will perform them only if the parties agree in a written change order signed by both parties that describes the additional services and the additional fees payable for them; until such a change order is signed, the Consultant has no obligation to perform the additional services."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "contract_findings",
+   "tokens": 5098,
+   "prompt_tokens": 4222,
+   "output_tokens": 876,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 10.56,
+   "content": {
+    "findings": []
+   }
+  },
+  {
+   "schema": "contract_findings",
+   "tokens": 4672,
+   "prompt_tokens": 4323,
+   "output_tokens": 349,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 6.12,
+   "content": {
+    "findings": []
+   }
+  },
+  {
+   "schema": "client_email",
+   "tokens": 1321,
+   "prompt_tokens": 617,
+   "output_tokens": 704,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 6.8,
+   "content": {
+    "subject": "Proposed changes to the agreement",
+    "body": "Hello,\n\nThank you for sending the agreement across — I've gone through it and I'm happy with most of it. There is one point I'd like to raise before signing, on the relevant clause:\n\n- The relevant clause asks me to provide any other services that may be needed by reason of my capability, and related wording allows further duties and directions to be given from time to time, with no mechanism for agreeing extra fees. In plain terms, this could mean additional work for the same fixed monthly fee. I'd suggest revising it so that it states that I will perform the services described in Section 1.2, and that any additional or different services would be undertaken only where both parties sign a written change order setting out the extra services and the additional fees payable for them; until such a change order is signed, there would be no obligation to perform the additional services.\n\nThat's my only request — nothing else needs to change from my side. Please let me know if you'd like to go through it on a quick call, and I'll be glad to sign once it's updated.\n\nThanks again, and I look forward to getting started."
+   }
+  }
+ ],
+ "dropped": []
+}

@@ -1,0 +1,70 @@
+{
+ "id": "cuad:BLACKSTONEGSOLONG-SHORTCREDITINCOMEFUND_05_11_2020-EX-99.(K)(1)-SERVICE AGREEMENT",
+ "chars": 52334,
+ "findings": [],
+ "email": false,
+ "seconds": 57.6,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 5011,
+   "prompt_tokens": 4449,
+   "output_tokens": 562,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 8.02,
+   "content": {
+    "findings": []
+   }
+  },
+  {
+   "schema": "contract_findings",
+   "tokens": 5591,
+   "prompt_tokens": 4392,
+   "output_tokens": 1199,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 13.4,
+   "content": {
+    "findings": []
+   }
+  },
+  {
+   "schema": "contract_findings",
+   "tokens": 6037,
+   "prompt_tokens": 4474,
+   "output_tokens": 1563,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 16.68,
+   "content": {
+    "findings": []
+   }
+  },
+  {
+   "schema": "contract_findings",
+   "tokens": 5665,
+   "prompt_tokens": 4252,
+   "output_tokens": 1413,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 15.69,
+   "content": {
+    "findings": []
+   }
+  },
+  {
+   "schema": "contract_findings",
+   "tokens": 3266,
+   "prompt_tokens": 3005,
+   "output_tokens": 261,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 3.8,
+   "content": {
+    "findings": []
+   }
+  }
+ ],
+ "dropped": []
+}

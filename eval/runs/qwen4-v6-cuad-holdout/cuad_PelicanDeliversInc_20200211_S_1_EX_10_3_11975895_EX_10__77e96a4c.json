@@ -1,0 +1,90 @@
+{
+ "id": "cuad:PelicanDeliversInc_20200211_S-1_EX-10.3_11975895_EX-10.3_Development Agreement2",
+ "chars": 32093,
+ "findings": [
+  {
+   "category": "unlimited_revisions",
+   "risk_level": "high",
+   "quoted_text": "If the Subject Program or Final Deliverable still does not satisfy the Client's acceptance criteria and/or the Acceptance Tests, Client shall have the option of either: (a) repeating the procedure set forth above; or (b) terminating this Agreement pursuant to Section 12 of this Agreement .",
+   "start": 6321,
+   "end": 6611
+  },
+  {
+   "category": "ip_transfer_before_payment",
+   "risk_level": "high",
+   "quoted_text": "Accordingly, Client will be the copyright author and owner of all of the Works. To the extent permissible, Developer hereby assigns and transfers to Client all copyright and other intellectual property ownership in the Works.",
+   "start": 11541,
+   "end": 11766
+  }
+ ],
+ "email": true,
+ "seconds": 106.1,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 8506,
+   "prompt_tokens": 4387,
+   "output_tokens": 4119,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 39.64,
+   "content": {
+    "findings": [
+     {
+      "category": "unlimited_revisions",
+      "risk_level": "high",
+      "quoted_text": "If the Subject Program or Final Deliverable still does not satisfy the Client's acceptance criteria and/or the Acceptance Tests, Client shall have the option of either: (a) repeating the procedure set forth above; or (b) terminating this Agreement pursuant to Section 12 of this Agreement .",
+      "explanation": "If the Client is not happy with your corrected work, it can send the program back through the same correct-and-retest cycle again and again, with no limit on the number of rounds and no extra payment for each round. You could end up doing endless free rework on the final deliverable.",
+      "suggested_change": "If the Subject Program or Final Deliverable does not conform to the Specifications, Developer will have fifteen (15) calendar days to correct the identified deficiencies and Client will then have ten (10) additional days to test; the Client may require no more than two such correction cycles, and any further changes requested by the Client shall be handled through a Change Order under Section 4 with an adjustment to the Fees and the Delivery Schedule."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "contract_findings",
+   "tokens": 7493,
+   "prompt_tokens": 4203,
+   "output_tokens": 3290,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 30.81,
+   "content": {
+    "findings": [
+     {
+      "category": "ip_transfer_before_payment",
+      "risk_level": "high",
+      "quoted_text": "Accordingly, Client will be the copyright author and owner of all of the Works. To the extent permissible, Developer hereby assigns and transfers to Client all copyright and other intellectual property ownership in the Works.",
+      "explanation": "You are declared to have created the Works as work made for hire and you 'hereby assign' all ownership to the Client immediately, with no condition that you be paid. The later sentence tying the grant to payment in full does not fix this, because ownership already passes to the Client at creation.",
+      "suggested_change": "Upon Client's payment in full of all fees and other amounts due under this Agreement, Developer assigns and transfers to Client all copyright and other intellectual property ownership in the Works, and until such payment in full Developer retains all right, title and interest in the Works."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "contract_findings",
+   "tokens": 7014,
+   "prompt_tokens": 4177,
+   "output_tokens": 2837,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 28.12,
+   "content": {
+    "findings": []
+   }
+  },
+  {
+   "schema": "client_email",
+   "tokens": 1542,
+   "prompt_tokens": 767,
+   "output_tokens": 775,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 7.55,
+   "content": {
+    "subject": "Proposed changes to the agreement",
+    "body": "Hi,\n\nThank you for sending the agreement over — I'm glad we're close to finalising things. Before signing, there are two points in the relevant clauses I'd like to raise, along with suggested wording.\n\n- The relevant clause on acceptance lets the correction and retesting cycle be repeated indefinitely, with no cap on the number of rounds and no additional payment. That could mean open-ended rework on the final deliverable. I'd suggest wording it so that, if the deliverable does not conform to the Specifications, I have fifteen (15) calendar days to correct the identified deficiencies and you then have ten (10) days to test; no more than two such correction cycles would apply, and any further changes would be handled through a Change Order under Section 4 with an adjustment to the Fees and the Delivery Schedule.\n\n- The relevant clause on ownership passes ownership of the works over on creation, so the transfer is not linked to payment being received. I'd suggest making the assignment take effect upon payment in full of all fees and other amounts due under the agreement, with all right, title and interest in the works retained until that payment is made in full.\n\nNeither change alters the scope or the price of the work — they're mainly about making the process clear for both sides. I'm happy to discuss on a quick call if that's easier.\n\nThanks again, and I look forward to wrapping this up."
+   }
+  }
+ ],
+ "dropped": []
+}

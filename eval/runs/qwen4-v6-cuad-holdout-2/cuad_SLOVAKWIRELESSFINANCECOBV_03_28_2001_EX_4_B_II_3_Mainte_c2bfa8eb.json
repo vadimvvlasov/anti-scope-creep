@@ -1,0 +1,46 @@
+{
+ "id": "cuad:SLOVAKWIRELESSFINANCECOBV_03_28_2001-EX-4.(B)(II).3-Maintenance and support contract for SICAP(R) modules",
+ "chars": 33577,
+ "findings": [],
+ "email": false,
+ "seconds": 65.8,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 4741,
+   "prompt_tokens": 4025,
+   "output_tokens": 716,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 9.72,
+   "content": {
+    "findings": []
+   }
+  },
+  {
+   "schema": "contract_findings",
+   "tokens": 5863,
+   "prompt_tokens": 4114,
+   "output_tokens": 1749,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 20.8,
+   "content": {
+    "findings": []
+   }
+  },
+  {
+   "schema": "contract_findings",
+   "tokens": 6607,
+   "prompt_tokens": 3446,
+   "output_tokens": 3161,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 35.24,
+   "content": {
+    "findings": []
+   }
+  }
+ ],
+ "dropped": []
+}
