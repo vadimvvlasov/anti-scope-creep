@@ -2,13 +2,21 @@ name: On-call agent
 
 # A Grafana alert (repository_dispatch, type grafana-alert) or a manual run wakes the agent
 # (docs/architecture.md, section 5; docs/permissions.md, "On-call agent"). It reads telemetry
-# with a read-only token, investigates on Gemini with repository tools, and the last step opens
+# with a read-only token, investigates on Gemini with repository tools, and a separate job opens
 # a pull request from an oncall/* branch or an issue. A person reviews, merges and promotes.
 #
 # The agent investigates the commit that was running when the alert fired: the alert carries it
 # as `ref` (the service_version label, sha-<short sha>). The tools come from main, the code under
 # investigation is a separate checkout of that commit, and only a commit already in main is
 # accepted, so a branch pushed by someone else cannot bring its own scripts next to the secrets.
+#
+# Two jobs, so that code the model wrote never runs where a write token exists:
+# - investigate: Gemini key and Grafana read token, but only `contents: read`. The backend tests,
+#   including any the model wrote, run in a container with no network, no credentials and the
+#   tree mounted read-only (scripts/oncall_agent.py, pytest_command). It uploads the result and the
+#   change as a patch.
+# - publish: the write token, and no Gemini key. It runs only the scripts of main and git: it checks
+#   the patch's paths again, applies it to a fresh checkout and opens the pull request or the issue.
 on:
   repository_dispatch:
     types: [grafana-alert]
@@ -34,6 +42,11 @@ concurrency:
   group: on-call
   cancel-in-progress: false
 
+env:
+  # uv with Python 3.12, by digest: it builds the test venv and runs the sandboxed tests.
+  ONCALL_TEST_IMAGE: ghcr.io/astral-sh/uv@sha256:e5b65587bce7de595f299855d7385fe7fca39b8a74baa261ba1b7147afa78e58
+  ONCALL_TEST_VENV: oncall-venv
+
 jobs:
   investigate:
     runs-on: ubuntu-latest
@@ -42,10 +55,7 @@ jobs:
     environment: oncall
     timeout-minutes: 30
     permissions:
-      contents: write        # push the oncall/* branch; main takes changes only through pull requests
-      pull-requests: write
-      issues: write
-      actions: write         # start CI on the agent's branch
+      contents: read
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -94,15 +104,13 @@ jobs:
           echo "dir=$RUNNER_TEMP/target" >> "$GITHUB_OUTPUT"
           echo "Investigating commit $sha"
 
-      - uses: astral-sh/setup-uv@c18668ad3cf93ea998bef934396af7bb5c839dc7 # v10.2.0
-        with:
-          python-version: "3.12"
-          enable-cache: true
-          cache-dependency-glob: backend/uv.lock
-
-      - name: Install the backend for the tests
-        working-directory: ${{ steps.target.outputs.dir }}/backend
-        run: uv sync --frozen
+      # The merged commit's dependencies, before the model changes anything. No secret is passed in.
+      - name: Build the venv for the sandboxed tests
+        run: |
+          docker volume create "$ONCALL_TEST_VENV" > /dev/null
+          docker run --rm -v "$RUNNER_TEMP/target:/repo:ro" -v "$ONCALL_TEST_VENV:/venv" \
+            -e UV_PROJECT_ENVIRONMENT=/venv -e UV_LINK_MODE=copy -w /repo/backend \
+            "$ONCALL_TEST_IMAGE" uv sync --frozen
 
       - name: Gather context (read-only telemetry queries)
         working-directory: ${{ steps.target.outputs.dir }}
@@ -113,7 +121,7 @@ jobs:
           ONCALL_AUTH: ${{ secrets.ONCALL_GRAFANA_AUTH }}
         run: python3 "$GITHUB_WORKSPACE/scripts/oncall_gather.py" --alert "$RUNNER_TEMP/alert.json" --out "$RUNNER_TEMP/context.md"
 
-      - name: Investigate (Gemini, no GitHub token)
+      - name: Investigate (Gemini, no GitHub token, tests in the sandbox)
         working-directory: ${{ steps.target.outputs.dir }}
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -122,13 +130,49 @@ jobs:
           python3 "$GITHUB_WORKSPACE/scripts/oncall_agent.py" run --prompt "$GITHUB_WORKSPACE/ops/on-call-prompt.md" \
             --context "$RUNNER_TEMP/context.md" --alert "$RUNNER_TEMP/alert.json" --out "$RUNNER_TEMP/result.json"
 
-      - name: Check the change (allowed paths, whole backend suite)
+      - name: Check the change (allowed paths, whole backend suite in the sandbox)
         working-directory: ${{ steps.target.outputs.dir }}
         run: python3 "$GITHUB_WORKSPACE/scripts/oncall_agent.py" verify --result "$RUNNER_TEMP/result.json"
 
-      - name: Open a pull request or an issue
+      - name: Save the result and the change
         working-directory: ${{ steps.target.outputs.dir }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/out"
+          git add -A
+          git diff --cached --binary > "$RUNNER_TEMP/out/change.patch"
+          cp "$RUNNER_TEMP/result.json" "$RUNNER_TEMP/alert.json" "$RUNNER_TEMP/out/"
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: oncall-result
+          path: ${{ runner.temp }}/out/
+          retention-days: 7
+          if-no-files-found: error
+
+  publish:
+    needs: investigate
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write        # push the oncall/* branch; main takes changes only through pull requests
+      pull-requests: write
+      issues: write
+      actions: write         # start CI on the agent's branch
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
+        with:
+          name: oncall-result
+          path: ${{ runner.temp }}/in
+
+      - name: Open a pull request or an issue
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
-        run: bash "$GITHUB_WORKSPACE/.github/scripts/oncall-publish.sh" "$RUNNER_TEMP/result.json"
+        run: |
+          bash "$GITHUB_WORKSPACE/.github/scripts/oncall-publish.sh" \
+            "$RUNNER_TEMP/in/result.json" "$RUNNER_TEMP/in/alert.json" "$RUNNER_TEMP/in/change.patch"
