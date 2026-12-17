@@ -27,8 +27,8 @@ services:
       ANALYZER: ${ANALYZER:-stub}
       GROQ_API_KEY: ${GROQ_API_KEY:-}
       GROQ_MODEL: ${GROQ_MODEL:-}
-      # ANALYZER=local: llama-server of compose.llm.yaml over the internal network llm-api, e.g.
-      # LOCAL_API_URL=http://llama:8080/v1/chat/completions (docs/self-host.md, section 8).
+      # ANALYZER=local: the model server (another project on the host) over this environment's internal
+      # network, e.g. LOCAL_API_URL=http://strata:8080/v1/chat/completions (docs/self-host.md, section 8).
       LOCAL_API_URL: ${LOCAL_API_URL:-}
       LOCAL_MODEL: ${LOCAL_MODEL:-}
       LOCAL_API_KEY: ${LOCAL_API_KEY:-}
@@ -46,7 +46,7 @@ services:
       OTEL_EXPORTER_OTLP_HEADERS: ${OTEL_EXPORTER_OTLP_HEADERS:-}
       OTEL_RESOURCE_ATTRIBUTES: deployment.environment=${IMAGE_TAG}
     # default: the Tailscale sidecar reaches the backend here. llm: this environment's own internal network to
-    # llama-server (created by scripts/server-pull.sh), so the model is reachable without a host port and
+    # the model server (created by scripts/server-pull.sh), so the model is reachable without a host port and
     # prod and dev cannot reach each other.
     networks: [default, llm]
     ports:
@@ -113,7 +113,7 @@ configs:
 
 networks:
   default: {}
-  # Internal: no route out, only this backend and llama-server. One per environment: llm-asc-prod, llm-asc-dev.
+  # Internal: no route out, only this backend and the model server. One per environment: llm-asc-prod, llm-asc-dev.
   llm:
     name: llm-${COMPOSE_PROJECT_NAME}
     external: true

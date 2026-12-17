@@ -42,7 +42,7 @@ PROVIDERS = {
     "groq": ("GROQ", GROQ_API_URL, DEFAULT_MODEL, 30, 8_000),
     "gemini": ("GEMINI", "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
                "gemini-3.5-flash-lite", 10, 250_000),
-    # llama-server from compose.llm.yaml (docs/self-host.md, section 8), through an SSH tunnel to the server.
+    # the model server on the home server (docs/self-host.md, section 8), through an SSH tunnel to the server.
     # One GPU, one request at a time: the server queues, so the limits are only a ceiling.
     "local": ("LOCAL", "http://127.0.0.1:8080/v1/chat/completions", "bonsai-2-27b", 600, 10_000_000),
 }
