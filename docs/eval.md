@@ -298,7 +298,9 @@ production: prompt v6, 12,000-character chunks, `reasoning_effort: medium` (the 
 accepts), output cap 16,000 (thinking included). One run per set.
 
 Freelance, already run (`eval/runs/bonsai-q2-medium`): P 0.844 / R 1.0 / sev 1.0, 5 false alarms, 0 failed,
-123 s per contract (Groq v6: P 0.806 / R 0.926 / sev 1.0, 6 false alarms).
+123 s per contract (Groq v6: P 0.806 / R 0.926 / sev 1.0, 6 false alarms). These are the numbers the gate rule
+was written with. After the gold correction of 2026-12-17 (see "Result, Qwen4" below) Bonsai rescores to P 0.964
+with 1 false alarm; the rule keeps the 5 it was written with.
 
 The local model passes if all of these hold:
 
@@ -384,6 +386,35 @@ tuned on held-out data.
 - Speed passes with 1.5 s to spare: half of Bonsai's time. Bonsai stays. Next, per the rule above, is the second
   wave (Ornith 1.5 9B, Gemma 4 26B-A4B, Qwen 3.6 35B-A3B). The smoke run (`eval/runs/nemotron-e4b-smoke`, 3
   contracts, mean 23 s) is a screen only and does not score on its own.
+
+**Result, Qwen4 (`IQ4_XS`), 2026-12-17: passes `freelance`, speed passes by a wide margin** (`eval/runs/qwen4-v6-freelance`,
+run 2026-12-06; smoke in `eval/runs/qwen4-v6-smoke`). Served by PolyStrata's `strata-qwen4` container (config
+`strata-qwen4-ud-iq4_xs.json`, not `llama-server`), through the tunnel on `127.0.0.1:8081`. `nvidia-smi` on the
+RTX 3090: 20,744 MiB used by the server process (20,754 of 24,576 MiB in total), GPU idle.
+
+| | Qwen4 | Bonsai | Threshold |
+|---|---|---|---|
+| Failed / invalid JSON | 0 / 0 | 0 / 0 | at most 1 / 0 |
+| Recall | 1.0 | 1.0 | 1.0 |
+| Severity accuracy | 1.0 | 1.0 | 1.0 |
+| False alarms, gold before the correction | 6 | 5 | at most 5 |
+| False alarms, gold after the correction | **0** | 1 | at most 5 |
+| `quote_not_found` | 0% | 0% | at most 10% |
+| Seconds per contract, mean / max | **28.7** / 106 | 123.4 / 183.4 | at most 62 |
+
+- With the first gold, Qwen4 failed point 4 by one false alarm. All 6 were `scope_creep`, and Bonsai raised the same
+  ones, so the gold was adjudicated (the rule in "Scoring", `eval/README.md`): a correct finding the gold missed.
+- **`freelance:M1`, `freelance:B1`, clause 5.3.** The mutation rewrote 5.3 to "...are performed as part of the
+  Services": free new functionality, the same risk as the 2.3 finding. Its quote joins gold group 1 (a second
+  prediction on the group is a duplicate).
+- **Clause 2.3 of the base contract** ("should be documented in writing. A change request may describe additional
+  fees"): "should" and "may" make the change-order mechanism soft, so a low `scope_creep` finding and no finding
+  are both defensible. It is an `optional` entry in every contract with the clause and at least one gold finding
+  (not in the controls and the decoy, which stay empty). Qwen4's other 4 false alarms (M2, I1-I3) were this clause.
+- The correction comes from the contract text alone and applies to all runs. Every cached freelance run was
+  rescored with no tokens: Bonsai 5 to 1 false alarm (I2, "principal workstreams"), Qwen4 6 to 0; Groq v6 (6),
+  Gemini v6 `high` (0) and Nemotron (3) are unchanged.
+- Whether Qwen4 passes the whole gate depends on `cuad-holdout` and `cuad-holdout-2`, not yet run.
 
 ## Run health
 
