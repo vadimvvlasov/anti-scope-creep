@@ -39,6 +39,8 @@ Hosting, CI/CD, database operations, the LLM provider setup, and the agent/obser
 
 - English contracts only.
 - Maximum uploaded file size: **5 MB** (5,242,880 bytes).
+- Maximum request body: **6 MB** for `POST /contracts`, **64 KB** for every other route; checked before authentication (`413 REQUEST_TOO_LARGE`). A contract upload takes one file and at most 5 form fields.
+- Maximum PDF length: **50 pages** (`422 PDF_TOO_MANY_PAGES`). Text extraction stops once the text passes the 60,000-character limit.
 - Maximum contract text length: **60,000 characters** after extraction/normalization (applies to files and pasted text; about 20 pages). The limit is set by the LLM provider's free-tier token limits, see `docs/architecture.md`.
 - No OCR in the MVP; scanned/image-only PDFs are rejected.
 - One contract per submission.
@@ -77,7 +79,7 @@ There are no team/workspace roles, administrators, reviewers, or shared contract
 
 - Registration uses `EmailStr`-compatible email validation.
 - Email is normalized (trimmed, lower-cased) and unique.
-- Password minimum length: **8 characters**.
+- Password length: **8 to 128 characters**. Login email: at most 254 characters.
 - Passwords are stored only as secure password hashes using **bcrypt or Argon2**; never store plaintext passwords. The API never returns password hashes.
 - Login issues a JWT access token signed with **HS256**.
 - JWT lifetime: **24 hours**.
@@ -1152,6 +1154,8 @@ Codes are stable upper-snake-case strings; the frontend branches on `code`, neve
 | Not exactly one of file/text supplied | 422 | `INVALID_CONTRACT_INPUT` | `Provide either a file or pasted text, not both.` |
 | Wrong file extension/MIME/signature | 422 | `INVALID_FILE_FORMAT` | `Only PDF and TXT files are supported.` |
 | File over 5 MB | 422 | `FILE_TOO_LARGE` | `The file is larger than 5 MB.` |
+| Request body over the limit (6 MB for `POST /contracts`, 64 KB elsewhere) | 413 | `REQUEST_TOO_LARGE` | `The request is too large.` |
+| PDF over 50 pages | 422 | `PDF_TOO_MANY_PAGES` | `The PDF has more than 50 pages.` |
 | Contract text over 60,000 characters | 422 | `CONTRACT_TOO_LARGE` | `The contract text is longer than 60,000 characters.` |
 | Password-protected/encrypted PDF | 422 | `ENCRYPTED_PDF_NOT_SUPPORTED` | `Password-protected PDFs are not supported.` |
 | Corrupt/unparseable PDF | 422 | `UNPARSEABLE_PDF` | `The PDF could not be read.` |

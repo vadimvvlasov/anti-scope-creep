@@ -20,6 +20,8 @@ from pydantic import (
 )
 
 MIN_PASSWORD_LENGTH = 8
+MAX_PASSWORD_LENGTH = 128
+MAX_EMAIL_LENGTH = 254
 MAX_TITLE_LENGTH = 250
 MAX_QUESTION_LENGTH = 500
 
@@ -141,21 +143,21 @@ def normalize_email(value: object) -> object:
 
 # EmailStr (email-validator) also enforces the 254-character limit.
 RegisterEmail = Annotated[EmailStr, BeforeValidator(normalize_email)]
-LoginEmail = Annotated[str, BeforeValidator(normalize_email), Field(min_length=1)]
+LoginEmail = Annotated[str, BeforeValidator(normalize_email), Field(min_length=1, max_length=MAX_EMAIL_LENGTH)]
 
 
 class RegisterRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     email: RegisterEmail
-    password: str = Field(min_length=MIN_PASSWORD_LENGTH)
+    password: str = Field(min_length=MIN_PASSWORD_LENGTH, max_length=MAX_PASSWORD_LENGTH)
 
 
 class LoginRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     email: LoginEmail
-    password: str = Field(min_length=1)
+    password: str = Field(min_length=1, max_length=MAX_PASSWORD_LENGTH)
 
 
 class User(BaseModel):

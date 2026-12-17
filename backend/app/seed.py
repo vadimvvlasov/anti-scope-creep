@@ -1,6 +1,6 @@
 """Demo data for local development, following docs/spec.md "Mock seed data".
 
-Enabled with SEED_DEMO_DATA (default true). Seeding goes through the same store
+Enabled with SEED_DEMO_DATA (default false). Seeding goes through the same store
 operations as real analyses (start -> complete/fail), so seeded rows obey the same
 status rules. Demo login: demo@example.com / password123.
 """

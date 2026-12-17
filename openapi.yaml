@@ -236,11 +236,23 @@ paths:
                 $ref: "#/components/schemas/ContractDetail"
         "401":
           $ref: "#/components/responses/Unauthorized"
+        "413":
+          description: |
+            The request body is over 6 MB. Any other route rejects a body over 64 KB the same
+            way (code `REQUEST_TOO_LARGE`, before authentication).
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+              example:
+                error:
+                  code: REQUEST_TOO_LARGE
+                  message: The request is too large.
         "422":
           description: |
             Invalid contract input. Possible codes: `VALIDATION_ERROR`,
             `INVALID_CONTRACT_INPUT`, `INVALID_FILE_FORMAT`, `FILE_TOO_LARGE`,
-            `CONTRACT_TOO_LARGE`, `ENCRYPTED_PDF_NOT_SUPPORTED`, `UNPARSEABLE_PDF`,
+            `PDF_TOO_MANY_PAGES`, `CONTRACT_TOO_LARGE`, `ENCRYPTED_PDF_NOT_SUPPORTED`, `UNPARSEABLE_PDF`,
             `PDF_TEXT_EXTRACTION_FAILED`, `UNSUPPORTED_LANGUAGE`, `LANGUAGE_UNDETERMINED`.
           content:
             application/json:
@@ -271,6 +283,12 @@ paths:
                     error:
                       code: FILE_TOO_LARGE
                       message: The file is larger than 5 MB.
+                PDF_TOO_MANY_PAGES:
+                  summary: PDF over 50 pages
+                  value:
+                    error:
+                      code: PDF_TOO_MANY_PAGES
+                      message: The PDF has more than 50 pages.
                 CONTRACT_TOO_LARGE:
                   summary: Text over 60,000 characters
                   value:
@@ -772,6 +790,7 @@ components:
           type: string
           format: password
           minLength: 8
+          maxLength: 128
 
     LoginRequest:
       type: object
@@ -781,12 +800,14 @@ components:
         email:
           type: string
           minLength: 1
+          maxLength: 254
           description: Trimmed and lower-cased by the server before lookup.
           examples: [demo@example.com]
         password:
           type: string
           format: password
           minLength: 1
+          maxLength: 128
 
     User:
       type: object
@@ -1213,6 +1234,8 @@ components:
         - INVALID_CONTRACT_INPUT
         - INVALID_FILE_FORMAT
         - FILE_TOO_LARGE
+        - REQUEST_TOO_LARGE
+        - PDF_TOO_MANY_PAGES
         - CONTRACT_TOO_LARGE
         - ENCRYPTED_PDF_NOT_SUPPORTED
         - UNPARSEABLE_PDF

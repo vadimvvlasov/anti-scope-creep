@@ -25,7 +25,7 @@ the command line.
 migration with `uv run alembic revision --autogenerate -m "<change>"`, review it, and
 check that `uv run alembic check` reports no differences.
 
-With `SEED_DEMO_DATA=true` (the default) the first startup on an empty database adds
+With `SEED_DEMO_DATA=true` (off by default; `compose.yaml` turns it on) the first startup on an empty database adds
 demo data (later startups find the demo user and skip seeding):
 
 - `demo@example.com` / `password123` — 23 contracts in every status
