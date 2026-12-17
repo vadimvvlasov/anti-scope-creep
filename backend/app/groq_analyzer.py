@@ -121,7 +121,7 @@ class GroqAnalyzer:
             unknown = unknown_subject + unknown_body
             if not unknown:
                 return EmailDraftContent(subject=subject, body=body)
-            logger.warning("Email attempt %d: unknown placeholders %s", attempt, sorted(set(unknown)))
+            logger.warning("Email attempt %d: %d unknown placeholders", attempt, len(set(unknown)))
         raise ValueError("The email contains placeholders that cannot be restored")
 
 

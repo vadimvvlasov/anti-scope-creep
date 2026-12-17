@@ -6,6 +6,7 @@ from docx import Document
 from pypdf import PdfReader
 
 from tests.conftest import assert_error
+from tests.samples import ENGLISH_CONTRACT
 
 
 def export(harness, headers, contract_id: str, fmt: str):
@@ -112,3 +113,10 @@ def test_the_filename_header_is_readable_cross_origin(harness, auth_headers):
     )
     assert response.headers["access-control-allow-origin"] == "http://localhost:8080"
     assert "content-disposition" in response.headers["access-control-expose-headers"].lower()
+
+
+def test_control_characters_in_text_and_title_do_not_break_the_docx_export(harness, auth_headers):
+    contract_id = harness.paste(auth_headers, text=ENGLISH_CONTRACT + "\x01 end\x0b", title="Bad\x01 title").json()["id"]
+    response = export(harness, auth_headers, contract_id, "docx")
+    assert response.status_code == 200
+    assert "\x01" not in docx_text(response.content)

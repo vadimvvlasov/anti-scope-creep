@@ -175,7 +175,8 @@ def test_an_email_with_an_invented_placeholder_is_asked_for_once_more(caplog):
 
     assert result.email_draft.body == "Hi Northwind Traders Inc.,\n\n- Fix it."
     assert [name for name, _ in client.calls].count("client_email") == 2
-    assert "PERSON_9" in caplog.text
+    assert "Email attempt 1: 1 unknown placeholders" in caplog.text
+    assert "PERSON_9" not in caplog.text
     for secret in SECRETS:
         assert secret not in caplog.text
 

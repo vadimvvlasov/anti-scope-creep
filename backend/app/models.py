@@ -3,6 +3,7 @@
 Records mirror the relational tables in docs/spec.md "Data model" (see `app/db.py`).
 """
 
+import re
 from dataclasses import dataclass
 from datetime import datetime
 from enum import StrEnum
@@ -23,6 +24,14 @@ MIN_PASSWORD_LENGTH = 8
 MAX_PASSWORD_LENGTH = 128
 MAX_EMAIL_LENGTH = 254
 MAX_TITLE_LENGTH = 250
+
+# C0 control characters except tab and newline; they are not valid in DOCX XML.
+_CONTROL_CHARS = re.compile(r"[\x00-\x08\x0b-\x1f]")
+
+
+def strip_control_chars(value: str) -> str:
+    return _CONTROL_CHARS.sub("", value)
+
 MAX_QUESTION_LENGTH = 500
 
 
@@ -129,7 +138,9 @@ def _format_utc(value: datetime) -> str:
 
 UtcDateTime = Annotated[datetime, PlainSerializer(_format_utc, return_type=str)]
 TrimmedTitle = Annotated[
-    str, StringConstraints(strip_whitespace=True, min_length=1, max_length=MAX_TITLE_LENGTH)
+    str,
+    StringConstraints(strip_whitespace=True, min_length=1, max_length=MAX_TITLE_LENGTH),
+    BeforeValidator(lambda v: strip_control_chars(v) if isinstance(v, str) else v),
 ]
 TrimmedQuestion = Annotated[
     str, StringConstraints(strip_whitespace=True, min_length=1, max_length=MAX_QUESTION_LENGTH)

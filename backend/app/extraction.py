@@ -15,7 +15,7 @@ from pypdf import PdfReader
 
 from app import telemetry
 from app.errors import AppError, ErrorCode
-from app.models import MAX_TITLE_LENGTH, ContractGoal, FileType
+from app.models import MAX_TITLE_LENGTH, ContractGoal, FileType, strip_control_chars
 
 logger = logging.getLogger(__name__)
 
@@ -83,7 +83,7 @@ def _parse_goal(goal: str | None) -> ContractGoal | None:
 
 
 def _clean_title(title: str | None) -> str | None:
-    cleaned = (title or "").strip()
+    cleaned = strip_control_chars(title or "").strip()
     if len(cleaned) > MAX_TITLE_LENGTH:
         raise AppError(ErrorCode.VALIDATION_ERROR, "Title must be at most 250 characters.")
     return cleaned or None
@@ -165,7 +165,7 @@ def _page_texts(reader: PdfReader) -> str:
 
 
 def normalize_text(text: str) -> str:
-    return text.replace("\r\n", "\n").replace("\r", "\n").replace("\x00", "").strip()
+    return strip_control_chars(text.replace("\r\n", "\n").replace("\r", "\n")).strip()
 
 
 def check_text(text: str, max_chars: int | None = MAX_TEXT_CHARS) -> str:
