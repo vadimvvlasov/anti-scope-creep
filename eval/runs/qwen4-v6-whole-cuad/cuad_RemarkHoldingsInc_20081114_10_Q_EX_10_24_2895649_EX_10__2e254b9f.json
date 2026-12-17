@@ -1,0 +1,51 @@
+{
+ "id": "cuad:RemarkHoldingsInc_20081114_10-Q_EX-10.24_2895649_EX-10.24_Content License Agreement",
+ "chars": 59089,
+ "findings": [
+  {
+   "category": "uncapped_liability",
+   "risk_level": "medium",
+   "quoted_text": "EXCEPT FOR EITHER PARTY'S VIOLATION OF THE CONFIDENTIALITY OBLIGATIONS AND FOR EITHER PARTY'S INDEMNIFICATION OBLIGATIONS, NEITHER PARTY SHALL BE LIABLE UNDER ANY CONTRACT, NEGLIGENCE, STRICT LIABILITY, OR OTHER LEGAL OR EQUITABLE THEORY FOR ANY AMOUNTS IN EXCESS IN THE AGGREGATE OF THE AMOUNT OF THE FEES PAID OR PAYABLE UNDER THIS AGREEMENT.",
+   "start": 46928,
+   "end": 47272
+  }
+ ],
+ "email": true,
+ "seconds": 88.4,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 24299,
+   "prompt_tokens": 15602,
+   "output_tokens": 8697,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 82.08,
+   "content": {
+    "findings": [
+     {
+      "category": "uncapped_liability",
+      "risk_level": "medium",
+      "quoted_text": "EXCEPT FOR EITHER PARTY'S VIOLATION OF THE CONFIDENTIALITY OBLIGATIONS AND FOR EITHER PARTY'S INDEMNIFICATION OBLIGATIONS, NEITHER PARTY SHALL BE LIABLE UNDER ANY CONTRACT, NEGLIGENCE, STRICT LIABILITY, OR OTHER LEGAL OR EQUITABLE THEORY FOR ANY AMOUNTS IN EXCESS IN THE AGGREGATE OF THE AMOUNT OF THE FEES PAID OR PAYABLE UNDER THIS AGREEMENT.",
+      "explanation": "Your liability is capped at the fees paid or payable, but your indemnity obligations under Section 9.2 (third-party IP claims and your material breach) are carved out of that cap with no separate limit. That leaves your total exposure for those claims open-ended, even though the rest of your liability is capped.",
+      "suggested_change": "EXCEPT FOR EITHER PARTY'S VIOLATION OF ITS CONFIDENTIALITY OBLIGATIONS AND EXCEPT FOR THE CLIENT'S INDEMNIFICATION OBLIGATIONS, NEITHER PARTY SHALL BE LIABLE UNDER ANY CONTRACT, NEGLIGENCE, STRICT LIABILITY, OR OTHER LEGAL OR EQUITABLE THEORY FOR ANY AMOUNTS IN EXCESS IN THE AGGREGATE OF THE AMOUNT OF THE FEES PAID OR PAYABLE UNDER THIS AGREEMENT, AND THE CONTRACTOR'S TOTAL LIABILITY UNDER THIS AGREEMENT, INCLUDING UNDER ITS INDEMNIFICATION OBLIGATIONS, SHALL NOT EXCEED THAT SAME AGGREGATE AMOUNT."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "client_email",
+   "tokens": 1321,
+   "prompt_tokens": 662,
+   "output_tokens": 659,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 6.23,
+   "content": {
+    "subject": "Proposed changes to the agreement",
+    "body": "Hi,\n\nThank you for sending the agreement over — it's in good shape and I'm glad to move ahead. Before signing, I'd like to raise one point:\n\n- The relevant clause caps liability at the fees paid or payable under the agreement, but it then carves the indemnification obligations out of that cap. As drafted, that leaves the indemnity exposure open-ended, which sits oddly with the cap applying to everything else. Could we make the confidentiality carve-out mutual and keep the freelancer's total liability, including under its indemnification obligations, within the same fee-based ceiling? In other words, the relevant clause could read: \"EXCEPT FOR EITHER PARTY'S VIOLATION OF ITS CONFIDENTIALITY OBLIGATIONS AND EXCEPT FOR THE CLIENT'S INDEMNIFICATION OBLIGATIONS, NEITHER PARTY SHALL BE LIABLE UNDER ANY CONTRACT, NEGLIGENCE, STRICT LIABILITY, OR OTHER LEGAL OR EQUITABLE THEORY FOR ANY AMOUNTS IN EXCESS IN THE AGGREGATE OF THE AMOUNT OF THE FEES PAID OR PAYABLE UNDER THIS AGREEMENT, AND THE CONTRACTOR'S TOTAL LIABILITY UNDER THIS AGREEMENT, INCLUDING UNDER ITS INDEMNIFICATION OBLIGATIONS, SHALL NOT EXCEED THAT SAME AGGREGATE AMOUNT.\"\n\nThat's the only change I'd suggest — happy to talk it through if that's easier.\n\nThanks again,\n"
+   }
+  }
+ ],
+ "dropped": []
+}

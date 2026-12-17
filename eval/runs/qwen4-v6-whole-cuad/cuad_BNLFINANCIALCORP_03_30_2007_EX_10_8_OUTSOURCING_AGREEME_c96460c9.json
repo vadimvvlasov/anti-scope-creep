@@ -1,0 +1,51 @@
+{
+ "id": "cuad:BNLFINANCIALCORP_03_30_2007-EX-10.8-OUTSOURCING AGREEMENT",
+ "chars": 39863,
+ "findings": [
+  {
+   "category": "uncapped_liability",
+   "risk_level": "medium",
+   "quoted_text": "VIP shall have no liability with respect to its obligations under this agreement or otherwise for consequential, exemplary, special, indirect, incidental or punitive damages even if it has been advised of the possibility of such damages in any event, other than claims covered by paragraph 8(b) or paragraph 6(a) of this agreement (which claims are excluded from this paragraph 9(f) limitation), the liability of VIP to BNL for any reason and upon any cause of action or claim in contract, tort or otherwise shall be limited to the amount paid by BNL to VIP in the twelve (12) month period prior to the accrual of the action or claim for the specific service which is the subject of the action or claim (or, if such accrual occurs during the first twelve (12) months of the initial term, then the liability shall be limited to the minimum fees payable by BNL to VIP during the first twelve (12) months of the initial term).",
+   "start": 18713,
+   "end": 19636
+  }
+ ],
+ "email": true,
+ "seconds": 44.6,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 14184,
+   "prompt_tokens": 10545,
+   "output_tokens": 3639,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 38.41,
+   "content": {
+    "findings": [
+     {
+      "category": "uncapped_liability",
+      "risk_level": "medium",
+      "quoted_text": "VIP shall have no liability with respect to its obligations under this agreement or otherwise for consequential, exemplary, special, indirect, incidental or punitive damages even if it has been advised of the possibility of such damages in any event, other than claims covered by paragraph 8(b) or paragraph 6(a) of this agreement (which claims are excluded from this paragraph 9(f) limitation), the liability of VIP to BNL for any reason and upon any cause of action or claim in contract, tort or otherwise shall be limited to the amount paid by BNL to VIP in the twelve (12) month period prior to the accrual of the action or claim for the specific service which is the subject of the action or claim (or, if such accrual occurs during the first twelve (12) months of the initial term, then the liability shall be limited to the minimum fees payable by BNL to VIP during the first twelve (12) months of the initial term).",
+      "explanation": "Your total liability is capped at twelve months of fees, but the paragraph 8(b) intellectual-property indemnity (and paragraph 6(a) data claims) is carved out of that cap with no separate ceiling. A single third-party infringement claim over the VIP System could therefore expose you to unlimited damages.",
+      "suggested_change": "The Contractor's liability to the Client for any reason and upon any cause of action or claim in contract, tort or otherwise, including claims covered by paragraph 8(b), shall be limited to the amount paid by the Client to the Contractor in the twelve (12) month period prior to the accrual of the action or claim for the specific service which is the subject of the action or claim (or, if such accrual occurs during the first twelve (12) months of the initial term, then to the minimum fees payable by the Client to the Contractor during the first twelve (12) months of the initial term)."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "client_email",
+   "tokens": 1327,
+   "prompt_tokens": 767,
+   "output_tokens": 560,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 6.19,
+   "content": {
+    "subject": "Proposed changes to the agreement",
+    "body": "Hello,\n\nThank you for sending the agreement over — I've read through it and everything looks fine apart from one point I'd like to raise before signing.\n\n- The relevant clause caps liability at the fees paid in the previous twelve months, but the intellectual-property indemnity and the data-related claims are carved out of that cap and left without any upper limit. In plain terms, that means a third-party claim could result in exposure well beyond anything paid under the agreement. I'd suggest applying the same cap to all claims under the agreement, including those covered by the indemnity: liability would be limited to the amount paid in the twelve months before the claim arose (or, if the claim arises during the first twelve months of the initial term, the minimum fees payable for that period).\n\nHappy to discuss if it's easier, and once we've agreed the wording I can sign straight away. Thanks!\n\nBest regards"
+   }
+  }
+ ],
+ "dropped": []
+}

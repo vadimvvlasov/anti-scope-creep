@@ -1,0 +1,65 @@
+{
+ "id": "cuad:DRIVENDELIVERIES,INC_05_22_2020-EX-10.4-CONSULTING AGREEMENT",
+ "chars": 27899,
+ "findings": [
+  {
+   "category": "scope_creep",
+   "risk_level": "high",
+   "quoted_text": "These Services shall include Marketing guidance and support, not limited to: ○ Graphics ○ Web ○ Social ○ Brand",
+   "start": 1048,
+   "end": 1158
+  },
+  {
+   "category": "ip_transfer_before_payment",
+   "risk_level": "high",
+   "quoted_text": "Consultant agrees that all right, title, and interest in and to any material, notes, records, drawings, designs, inventions, improvements, developments, discoveries and trade secrets conceived, discovered, authored, invented, developed or reduced to practice by Consultant, solely or in collaboration with others, whether or not patentable or copyrightable, during the term of this Agreement and arising out of, or in connection with, performing the Services under this Agreement and any copyrights, patents, trade secrets, mask work rights or other intellectual property rights relating to the foregoing (collectively, \"Inventions\"), are the sole property of the Company.",
+   "start": 7391,
+   "end": 8063
+  }
+ ],
+ "email": true,
+ "seconds": 51.6,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 11518,
+   "prompt_tokens": 7428,
+   "output_tokens": 4090,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 45.32,
+   "content": {
+    "findings": [
+     {
+      "category": "scope_creep",
+      "risk_level": "high",
+      "quoted_text": "These Services shall include Marketing guidance and support, not limited to: ○ Graphics ○ Web ○ Social ○ Brand",
+      "explanation": "Your scope is described as marketing support \"not limited to\" a short list, and the agreement has no process for approving extra work or extra pay. The Company can therefore ask you to take on additional or different work for the same flat $18,000 per month.",
+      "suggested_change": "The Services shall consist of the marketing guidance and support described in this Section 1.1 (graphics, web, social and brand). Any additional or different work shall be performed only after a written change order signed by both Parties that sets out the additional scope, the additional fee and any change to the schedule."
+     },
+     {
+      "category": "ip_transfer_before_payment",
+      "risk_level": "high",
+      "quoted_text": "Consultant agrees that all right, title, and interest in and to any material, notes, records, drawings, designs, inventions, improvements, developments, discoveries and trade secrets conceived, discovered, authored, invented, developed or reduced to practice by Consultant, solely or in collaboration with others, whether or not patentable or copyrightable, during the term of this Agreement and arising out of, or in connection with, performing the Services under this Agreement and any copyrights, patents, trade secrets, mask work rights or other intellectual property rights relating to the foregoing (collectively, \"Inventions\"), are the sole property of the Company.",
+      "explanation": "Everything you create under this agreement becomes the Company's property as soon as it is created, with no condition that you be paid. If the Company stops paying or terminates, you have already given up ownership of the work.",
+      "suggested_change": "All right, title and interest in and to the Inventions created by the Contractor in performing the Services shall vest in the Client only upon the Client's payment in full of all fees and approved reimbursable expenses owing to the Contractor for the Services to which those Inventions relate."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "client_email",
+   "tokens": 1491,
+   "prompt_tokens": 776,
+   "output_tokens": 715,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 6.25,
+   "content": {
+    "subject": "Proposed changes to the agreement",
+    "body": "Hi,\n\nThank you for sending the agreement over — it's in good shape overall. Before signing, I'd like to raise two points and suggest wording for each.\n\n- The relevant clause describes the Services as including marketing guidance and support \"not limited to\" a short list of areas. As written, this could be read to allow additional or different work to be requested for the same flat monthly fee, with no process for approving extra scope or extra pay. I'd suggest closing the list and adding a change-order step: \"The Services shall consist of the marketing guidance and support described in this Section 1.1 (graphics, web, social and brand). Any additional or different work shall be performed only after a written change order signed by both Parties that sets out the additional scope, the additional fee and any change to the schedule.\" This keeps things flexible while giving us both a clear record of what has been agreed.\n\n- The agreement currently transfers ownership of everything created under it to the Company from the moment it is created, with no link to payment. That means if invoicing or the engagement is interrupted, ownership would already have passed. I'd suggest tying the transfer to payment: \"All right, title and interest in and to the Inventions created by the Contractor in performing the Services shall vest in the Client only upon the Client's payment in full of all fees and approved reimbursable expenses owing to the Contractor for the Services to which those Inventions relate.\" In practice this should still give the Company full ownership once the work has been paid for.\n\nHappy to discuss either point by phone if that's easier. Thanks for considering.\n\nBest regards"
+   }
+  }
+ ],
+ "dropped": []
+}

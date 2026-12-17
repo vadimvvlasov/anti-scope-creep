@@ -1,0 +1,78 @@
+{
+ "id": "cuad:OPERALTD_04_30_2020-EX-4.14-SERVICE AGREEMENT",
+ "chars": 20983,
+ "findings": [
+  {
+   "category": "unlimited_revisions",
+   "risk_level": "medium",
+   "quoted_text": "PC Financial has the right to continuous review and assesses the Services provided by Mobimagic and give its necessary suggestions towards the Services. Mobimagic may take necessary corrective measures of its Services according to PC Financial's requirements.",
+   "start": 7131,
+   "end": 7390
+  },
+  {
+   "category": "unfavorable_payment_terms",
+   "risk_level": "high",
+   "quoted_text": "After PC Financial confirms that invoice contents are correct, PC Financial shall pay within 45 days after confirming thus.",
+   "start": 12262,
+   "end": 12385
+  }
+ ],
+ "email": true,
+ "seconds": 63.9,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 7069,
+   "prompt_tokens": 4119,
+   "output_tokens": 2950,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 32.31,
+   "content": {
+    "findings": [
+     {
+      "category": "unlimited_revisions",
+      "risk_level": "medium",
+      "quoted_text": "PC Financial has the right to continuous review and assesses the Services provided by [PARTY_C] and give its necessary suggestions towards the Services. [PARTY_C] may take necessary corrective measures of its Services according to PC Financial's requirements.",
+      "explanation": "The client can keep reviewing the services and passing on suggestions indefinitely, and you are expected to make corrective changes based on its requirements, with no limit on how many times and no extra payment for repeated changes. This leaves you open to endless rework on the same monthly fee.",
+      "suggested_change": "PC Financial may review the Services and provide reasonable feedback, and the Contractor will implement reasonable corrective measures in response; where the Client requests more than three rounds of revisions or any change outside the agreed scope of Services, the parties will first agree in writing a change order describing the additional work and the additional fee payable for it."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "contract_findings",
+   "tokens": 6327,
+   "prompt_tokens": 4336,
+   "output_tokens": 1991,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 22.57,
+   "content": {
+    "findings": [
+     {
+      "category": "unfavorable_payment_terms",
+      "risk_level": "high",
+      "quoted_text": "After PC Financial confirms that invoice contents are correct, PC Financial shall pay within 45 days after confirming thus.",
+      "explanation": "Payment only starts once the client confirms your invoice is correct, and there is no deadline for that confirmation, so you could wait indefinitely before the 45-day clock even begins. Even after confirmation you wait 45 days, which is well beyond 30 days.",
+      "suggested_change": "The Client shall pay each invoice within thirty (30) days of its receipt; if the Client disputes any part of an invoice, it shall notify the Contractor in writing within ten (10) days of receipt stating the reasons, and shall pay the undisputed amount within thirty (30) days of receipt of the invoice."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "client_email",
+   "tokens": 1556,
+   "prompt_tokens": 721,
+   "output_tokens": 835,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 9.04,
+   "content": {
+    "subject": "Proposed changes to the agreement",
+    "body": "Hello,\n\nThank you for sending the agreement over — it mostly looks good to me. Before I sign, I'd like to raise two points and suggest some wording for each:\n\n- The relevant clause on reviews and suggestions currently allows the Client to keep reviewing the Services and passing on suggestions on an ongoing basis, and asks the Contractor to take corrective measures in response to its requirements. In practice, that leaves the number of revision rounds and any extra cost undefined, so the same monthly fee could cover unlimited rework. I'd suggest wording it so that the Client may review the Services and provide reasonable feedback, and the Contractor will implement reasonable corrective measures in response to that feedback; and where the Client requests more than three rounds of revisions, or any change that falls outside the agreed scope of Services, the parties first agree in writing a change order setting out the additional work and the additional fee payable for it.\n\n- The relevant clause on payment starts the clock only once the Client confirms that an invoice is correct, and there is no deadline for that confirmation, after which a further 45 days apply. That could mean the payment date stays open-ended. I'd suggest that the Client pays each invoice within thirty (30) days of receipt; if the Client disputes any part of an invoice, it notifies the Contractor in writing within ten (10) days of receipt stating the reasons for the dispute, and pays the undisputed amount within thirty (30) days of receipt of the invoice.\n\nNeither point is meant to change the substance of what we agreed — I just want the wording to be clear on both sides. Happy to jump on a quick call if that's easier. Thanks so much!"
+   }
+  }
+ ],
+ "dropped": []
+}

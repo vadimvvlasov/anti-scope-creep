@@ -1,0 +1,87 @@
+{
+ "id": "cuad:BNLFINANCIALCORP_03_30_2007-EX-10.8-OUTSOURCING AGREEMENT",
+ "chars": 39863,
+ "findings": [
+  {
+   "category": "uncapped_liability",
+   "risk_level": "medium",
+   "quoted_text": "other than claims covered by paragraph 8(b) or paragraph 6(a) of this agreement (which claims are excluded from this paragraph 9(f) limitation), the liability of VIP to BNL for any reason and upon any cause of action or claim in contract, tort or otherwise shall be limited to the amount paid by BNL to VIP in the twelve (12) month period prior to the accrual of the action or claim for the specific service which is the subject of the action or claim (or, if such accrual occurs during the first twelve (12) months of the initial term, then the liability shall be limited to the minimum fees payable by BNL to VIP during the first twelve (12) months of the initial term).",
+   "start": 18964,
+   "end": 19636
+  }
+ ],
+ "email": true,
+ "seconds": 70.4,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 6561,
+   "prompt_tokens": 4454,
+   "output_tokens": 2107,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 23.63,
+   "content": {
+    "findings": []
+   }
+  },
+  {
+   "schema": "contract_findings",
+   "tokens": 6796,
+   "prompt_tokens": 4407,
+   "output_tokens": 2389,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 23.89,
+   "content": {
+    "findings": [
+     {
+      "category": "uncapped_liability",
+      "risk_level": "medium",
+      "quoted_text": "other than claims covered by paragraph 8(b) or paragraph 6(a) of this agreement (which claims are excluded from this paragraph 9(f) limitation), the liability of VIP to BNL for any reason and upon any cause of action or claim in contract, tort or otherwise shall be limited to the amount paid by BNL to VIP in the twelve (12) month period prior to the accrual of the action or claim for the specific service which is the subject of the action or claim (or, if such accrual occurs during the first twelve (12) months of the initial term, then the liability shall be limited to the minimum fees payable by BNL to VIP during the first twelve (12) months of the initial term).",
+      "explanation": "Your liability is normally capped at what the Client paid in the previous twelve months, but third-party intellectual property infringement claims under paragraph 8(B) are pulled out of that cap and nothing else limits them. That means you could owe unlimited amounts for an infringement claim, far beyond the fees you earn.",
+      "suggested_change": "The liability of the Contractor to the Client for any reason and upon any cause of action or claim in contract, tort or otherwise, including claims arising under paragraph 8(B), shall be limited to the amount paid by the Client to the Contractor in the twelve (12) month period prior to the accrual of the action or claim (or, if such accrual occurs during the first twelve (12) months of the initial term, to the minimum fees payable by the Client to the Contractor during the first twelve (12) months of the initial term), and this limitation applies to all causes of action or claims in the aggregate."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "contract_findings",
+   "tokens": 5267,
+   "prompt_tokens": 4309,
+   "output_tokens": 958,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 11.76,
+   "content": {
+    "findings": []
+   }
+  },
+  {
+   "schema": "contract_findings",
+   "tokens": 3991,
+   "prompt_tokens": 3478,
+   "output_tokens": 513,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 7.43,
+   "content": {
+    "findings": []
+   }
+  },
+  {
+   "schema": "client_email",
+   "tokens": 1113,
+   "prompt_tokens": 724,
+   "output_tokens": 389,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 3.64,
+   "content": {
+    "subject": "Proposed changes to the agreement",
+    "body": "Hi,\n\nThank you for sending the agreement over. Before I sign, I would like to raise one point and suggest a small amendment:\n\n- The relevant clause caps liability at the amount paid in the previous twelve months, but it carves out third-party intellectual property infringement claims from that cap, leaving them unlimited. In plain terms, that one category of claim could result in an amount far greater than the fees earned. I would suggest that the same twelve-month cap applies to all causes of action or claims, including any claims arising under paragraph 8(B), in the aggregate: \"The liability of the Contractor to the Client for any reason and upon any cause of action or claim in contract, tort or otherwise, including claims arising under paragraph 8(B), shall be limited to the amount paid by the Client to the Contractor in the twelve (12) month period prior to the accrual of the action or claim (or, if such accrual occurs during the first twelve (12) months of the initial term, to the minimum fees payable by the Client to the Contractor during the first twelve (12) months of the initial term), and this limitation applies to all causes of action or claims in the aggregate.\"\n\nHappy to discuss if that would be useful. Thanks very much for understanding.\n\nBest regards,"
+   }
+  }
+ ],
+ "dropped": []
+}

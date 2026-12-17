@@ -1,0 +1,65 @@
+{
+ "id": "freelance:I1",
+ "chars": 19463,
+ "findings": [
+  {
+   "category": "one_sided_termination",
+   "risk_level": "high",
+   "quoted_text": "Client may terminate this Agreement at any time, without notice and without further payment.",
+   "start": 9162,
+   "end": 9254
+  },
+  {
+   "category": "ip_transfer_before_payment",
+   "risk_level": "high",
+   "quoted_text": "All intellectual property rights in each Deliverable transfer to Client upon delivery.",
+   "start": 5332,
+   "end": 5418
+  }
+ ],
+ "email": true,
+ "seconds": 35.3,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 9192,
+   "prompt_tokens": 5895,
+   "output_tokens": 3297,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 30.06,
+   "content": {
+    "findings": [
+     {
+      "category": "one_sided_termination",
+      "risk_level": "high",
+      "quoted_text": "Client may terminate this Agreement at any time, without notice and without further payment.",
+      "explanation": "Only the Client can walk away from the project, at any moment, with no notice and no payment. That means you can lose all fees for work you have already performed and costs you have already committed, while the Client is not bound by the same right.",
+      "suggested_change": "Either party may terminate this Agreement without cause on 20 days' written notice, and upon termination the Client will pay the Contractor for all Services performed, Deliverables delivered, and non-cancellable costs and commitments incurred up to the effective date of termination."
+     },
+     {
+      "category": "ip_transfer_before_payment",
+      "risk_level": "high",
+      "quoted_text": "All intellectual property rights in each Deliverable transfer to Client upon delivery.",
+      "explanation": "Ownership of your work passes to the Client as soon as you deliver it, with no condition that the related invoice is paid. You lose your strongest leverage for collecting fees, since the Client already owns the work even if the milestones remain unpaid.",
+      "suggested_change": "All intellectual property rights in each Deliverable transfer to the Client upon payment in full of the fees invoiced for that Deliverable, and the Contractor retains ownership until such payment is received."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "client_email",
+   "tokens": 1237,
+   "prompt_tokens": 626,
+   "output_tokens": 611,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 5.22,
+   "content": {
+    "subject": "Proposed changes to the agreement",
+    "body": "Thank you for sending over the agreement — I've had a chance to read through it and I'm happy to move ahead. Before signing, there are two points I'd like to raise, along with a suggested adjustment for each:\n\n- Termination: The relevant clause currently allows only the Client to end the agreement at any time, with no notice and no further payment. In practice, this means fees for work already completed and costs already committed could be lost, while the same right doesn't apply in reverse. I'd suggest that either party may terminate without cause on 20 days' written notice, and that upon termination the Client pays for all Services performed, Deliverables delivered, and any non-cancellable costs and commitments incurred up to the effective date of termination.\n\n- Intellectual property: The relevant clause passes ownership of each Deliverable to the Client as soon as it is delivered, without any link to the related invoice. I'd suggest that intellectual property rights in each Deliverable transfer upon payment in full of the fees invoiced for that Deliverable, with the Contractor retaining ownership until that payment is received.\n\nNeither point changes the scope or the way we plan to work together — I hope they read as reasonable. I'm glad to discuss either one on a quick call if that's easier. Thanks again for the opportunity, and I look forward to getting started."
+   }
+  }
+ ],
+ "dropped": []
+}

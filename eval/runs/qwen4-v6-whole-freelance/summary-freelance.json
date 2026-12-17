@@ -1,0 +1,87 @@
+{
+ "set": "freelance",
+ "contracts": 19,
+ "missing": [],
+ "metrics": {
+  "ip_transfer_before_payment": {
+   "tp": 8,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "severity_accuracy": 1.0
+  },
+  "one_sided_termination": {
+   "tp": 5,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "severity_accuracy": 1.0
+  },
+  "scope_creep": {
+   "tp": 3,
+   "fp": 1,
+   "fn": 0,
+   "precision": 0.75,
+   "recall": 1.0,
+   "severity_accuracy": 1.0
+  },
+  "uncapped_liability": {
+   "tp": 2,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "severity_accuracy": 1.0
+  },
+  "unfavorable_payment_terms": {
+   "tp": 6,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "severity_accuracy": 1.0
+  },
+  "unlimited_revisions": {
+   "tp": 3,
+   "fp": 0,
+   "fn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "severity_accuracy": 1.0
+  },
+  "all": {
+   "tp": 27,
+   "fp": 1,
+   "fn": 0,
+   "precision": 0.964,
+   "recall": 1.0,
+   "severity_accuracy": 1.0
+  }
+ },
+ "run": {
+  "failed": 0,
+  "invalid_output": 0,
+  "findings_returned": 31,
+  "findings_kept": 31,
+  "dropped": {},
+  "quote_not_found_rate": 0.0,
+  "tokens_mean": 8618,
+  "tokens_max": 11021,
+  "seconds_mean": 24.4,
+  "seconds_max": 51.9
+ },
+ "false_positives": [
+  {
+   "category": "scope_creep",
+   "risk_level": "high",
+   "quote": "Any material change to scope, assumptions, dependencies, technical requirements, or delivery sequence should be documented in writing. A change request may describe additional fees, revised dates, or other effects before the changed work begins.",
+   "on_no_finding": false,
+   "gold_category_here": null,
+   "id": "freelance:P1"
+  }
+ ],
+ "false_negatives": [],
+ "severity_misses": []
+}

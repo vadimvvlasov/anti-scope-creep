@@ -1,0 +1,65 @@
+{
+ "id": "cuad:IdeanomicsInc_20151124_8-K_EX-10.2_9354744_EX-10.2_Content License Agreement",
+ "chars": 35189,
+ "findings": [
+  {
+   "category": "scope_creep",
+   "risk_level": "high",
+   "quoted_text": "Licensor will use its partners and media channels to expand distribution of Licensee's VOD services to more cable MSOs and all other platforms for which Licensee is permitted to distribute the Titles under Section 2(a)(i).",
+   "start": 11696,
+   "end": 11918
+  },
+  {
+   "category": "scope_creep",
+   "risk_level": "high",
+   "quoted_text": "If, from time to time, Licensee requests an alternate delivery method for the Titles and/or the implementation of Licensee's technical specifications relating to the online delivery of the Titles, then Licensor will use commercially reasonable efforts to comply with each such request.",
+   "start": 9629,
+   "end": 9914
+  }
+ ],
+ "email": true,
+ "seconds": 69.3,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 15459,
+   "prompt_tokens": 9664,
+   "output_tokens": 5795,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 62.76,
+   "content": {
+    "findings": [
+     {
+      "category": "scope_creep",
+      "risk_level": "high",
+      "quoted_text": "Licensor will use its partners and media channels to expand distribution of Licensee's VOD services to more cable MSOs and all other platforms for which Licensee is permitted to distribute the Titles under Section 2(a)(i).",
+      "explanation": "You take on an open-ended duty to grow the Licensee's distribution business using your own partners and channels, with no end point and no payment, because the agreement states no fees are owed. Nothing requires the Licensee to approve additional work in writing or pay for it.",
+      "suggested_change": "Licensor will reasonably cooperate with Licensee's efforts to expand distribution of Licensee's VOD services to additional cable MSOs and platforms permitted under Section 2(a)(i); any such cooperation beyond the obligations expressly set out in this Agreement shall be performed only pursuant to a written amendment agreed by both parties that specifies the additional services and the fees payable to Licensor."
+     },
+     {
+      "category": "scope_creep",
+      "risk_level": "high",
+      "quoted_text": "If, from time to time, Licensee requests an alternate delivery method for the Titles and/or the implementation of Licensee's technical specifications relating to the online delivery of the Titles, then Licensor will use commercially reasonable efforts to comply with each such request.",
+      "explanation": "The Licensee can change how and in what format you must deliver the content, at any time and as often as it likes, and you bear the cost with no change-order process and no extra payment.",
+      "suggested_change": "If Licensee requests an alternate delivery method for the Titles or the implementation of technical specifications that differ from those described in this Section 4(a), the parties will agree in a written change order, signed by both parties, on the additional charges and delivery schedule before Licensor is required to comply with the request."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "client_email",
+   "tokens": 1404,
+   "prompt_tokens": 738,
+   "output_tokens": 666,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 6.49,
+   "content": {
+    "subject": "Proposed changes to the agreement",
+    "body": "Hello,\n\nThank you for sending the agreement over. I have read through it and would like to raise two points before signing. In each case I have suggested alternative wording that I hope we can agree on.\n\n- The relevant clause sets out an obligation for me to use my own partners and media channels to expand distribution of your VOD services to additional cable MSOs and other platforms. In plain terms, this is an open-ended commitment with no defined end point, and because the agreement states that no fees are payable, the extra work would be unpaid and there is no written approval step. I would suggest wording it as a cooperation obligation instead, with anything beyond the stated scope handled by a written amendment: \"Licensor will reasonably cooperate with Licensee's efforts to expand distribution of Licensee's VOD services to additional cable MSOs and platforms permitted under Section 2(a)(i); any such cooperation beyond the obligations expressly set out in this Agreement shall be performed only pursuant to a written amendment agreed by both parties that specifies the additional services and the fees payable to Licensor.\"\n\n- The relevant clause allows you to request an alternate delivery method or different technical specifications at any time and as often as you like, and requires me to use commercially reasonable efforts to comply. In practice that means changes to format or process can be requested repeatedly, with the cost and effort sitting with me and no change-order step or additional payment. I would suggest that any such change go through a written change order first: \"If Licensee requests an alternate delivery method for the Titles or the implementation of technical specifications that differ from those described in this Section 4(a), the parties will agree in a written change order, signed by both parties, on the additional charges and delivery schedule before Licensor is required to comply with the request.\"\n\nNeither change alters the commercial terms we have already discussed; both simply make the scope and any extra work explicit. I am happy to hop on a call if that is easier. Thanks very much for considering these.\n\nBest regards"
+   }
+  }
+ ],
+ "dropped": []
+}

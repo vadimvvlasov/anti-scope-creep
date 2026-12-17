@@ -1,0 +1,91 @@
+{
+ "id": "cuad:EmeraldHealthBioceuticalsInc_20200218_1-A_EX1A-6 MAT CTRCT_11987205_EX1A-6 MAT CTRCT_Development Agreement",
+ "chars": 16459,
+ "findings": [
+  {
+   "category": "scope_creep",
+   "risk_level": "medium",
+   "quoted_text": "Provide such other services related to the foregoing as EHS may reasonably request from time to time.",
+   "start": 1204,
+   "end": 1305
+  },
+  {
+   "category": "ip_transfer_before_payment",
+   "risk_level": "high",
+   "quoted_text": "EHS and EHN shall have the exclusive rights in and to all ingredients, product specifications, goodwill, and all other intellectual property rights associated with any Product(s)",
+   "start": 2618,
+   "end": 2796
+  },
+  {
+   "category": "unfavorable_payment_terms",
+   "risk_level": "high",
+   "quoted_text": "During each year of this agreement, Dr. Murray will be paid no later than the 30st day of January based on the cumulative Net Sales of the Dr. Murray Products for the preceding 12 months based upon the following scale:",
+   "start": 4121,
+   "end": 4339
+  }
+ ],
+ "email": true,
+ "seconds": 61.3,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 9450,
+   "prompt_tokens": 4926,
+   "output_tokens": 4524,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 47.86,
+   "content": {
+    "findings": [
+     {
+      "category": "scope_creep",
+      "risk_level": "medium",
+      "quoted_text": "Provide such other services related to the foregoing as EHS may reasonably request from time to time.",
+      "explanation": "Your monthly fee only covers the two listed service areas, but this clause lets the client keep asking for any \"related\" services and you must do them with no extra pay and no limit on how much they add up to. Section 3.3 only protects you for projects that are clearly outside the scope, so anything the client calls \"related\" can be pulled in for free.",
+      "suggested_change": "Services beyond the specific services described in Sections 2.2 and 2.3 shall be performed only upon a written change order signed by both parties describing the additional services and the additional compensation for them, and additional services shall otherwise be billed at the Contractor's standard hourly rate."
+     },
+     {
+      "category": "ip_transfer_before_payment",
+      "risk_level": "high",
+      "quoted_text": "EHS and EHN shall have the exclusive rights in and to all ingredients, product specifications, goodwill, and all other intellectual property rights associated with any Product(s)",
+      "explanation": "The clients own all intellectual property connected to any product from the outset, with no link to your being paid in full. If payment stops or the relationship ends, they still keep and can exploit everything you developed.",
+      "suggested_change": "All intellectual property rights created by the Contractor in connection with any Product shall vest in the Client only upon the Client's payment in full of all amounts then due and payable to the Contractor in respect of that Product, and the Contractor shall retain all rights in its pre-existing materials, tools and know-how."
+     },
+     {
+      "category": "unfavorable_payment_terms",
+      "risk_level": "high",
+      "quoted_text": "During each year of this agreement, Dr. Murray will be paid no later than the 30st day of January based on the cumulative Net Sales of the Dr. Murray Products for the preceding 12 months based upon the following scale:",
+      "explanation": "Royalties are paid only once a year in arrears, so a sale made early in the year may not be paid until as much as twelve months later. That is far beyond a normal 30-day payment window and leaves you financing the client for a year.",
+      "suggested_change": "The Client shall calculate royalties on the net sales of the Contractor Products quarterly and pay each amount, together with a statement of the net sales on which it is based, within thirty (30) days after the end of the applicable calendar quarter."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "contract_findings",
+   "tokens": 3163,
+   "prompt_tokens": 2972,
+   "output_tokens": 191,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 3.68,
+   "content": {
+    "findings": []
+   }
+  },
+  {
+   "schema": "client_email",
+   "tokens": 1800,
+   "prompt_tokens": 874,
+   "output_tokens": 926,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 9.75,
+   "content": {
+    "subject": "Proposed changes to the agreement",
+    "body": "Hi,\n\nThank you for sending the agreement over. It reads well overall, and I only have three points I would like to raise before signing:\n\n- The relevant clause asks me to provide any other related services the client may request from time to time. As written, this is open-ended, while the fee in the agreement only covers the two service areas that are listed, and the scope protection elsewhere only applies to work that is clearly outside those areas. I would suggest that any work beyond the specific services described in the agreement be carried out under a written change order signed by both parties, setting out the additional services and the additional compensation, with any other additional work billed at my standard hourly rate.\n\n- The relevant clause gives the client all intellectual property rights connected with any product from the outset, without linking that to payment. That means the rights would stay with the client even if payment stopped or the engagement ended. I would suggest that these rights pass to the client only once all amounts then due and payable in respect of that product have been paid in full, and that I retain all rights in my pre-existing materials, tools and know-how.\n\n- The relevant clause provides for royalty payments once a year, in arrears, calculated on the previous twelve months of net sales. A sale made early in the year would therefore not be paid for up to twelve months, which is much longer than a normal payment window. I would suggest that royalties be calculated on net sales each quarter and paid, together with a statement of the net sales they are based on, within thirty days after the end of the applicable calendar quarter.\n\nNone of these change the substance of what we have agreed, and I am happy to discuss any of them by call if that is easier.\n\nThanks again, and I look forward to getting started.\n\nBest regards,"
+   }
+  }
+ ],
+ "dropped": []
+}

@@ -1,0 +1,125 @@
+{
+ "id": "cuad:XpresspaGroupInc_20190401_10-K_EX-10.28_11599457_EX-10.28_Marketing Agreement",
+ "chars": 52106,
+ "findings": [
+  {
+   "category": "ip_transfer_before_payment",
+   "risk_level": "high",
+   "quoted_text": "If any Product Collateral IP (or any aspect thereof) are not designed and/or created by Calm, such Product Collateral IP (or aspect thereof) shall be deemed \"works made for hire\" for Calm within the meaning of the U.S. Copyright Law and/or other applicable comparable laws or, if they do not so qualify, all ownership rights thereto shall be, and are hereby, assigned to Calm.",
+   "start": 31383,
+   "end": 31759
+  },
+  {
+   "category": "uncapped_liability",
+   "risk_level": "medium",
+   "quoted_text": "EXCEPT WITH RESPECT TO EACH PARTY'S INDEMNIFICATION OBLIGATIONS UNDER THIS AGREEMENT, (A) UNDER NO CIRCUMSTANCE AND UNDER NO LEGAL THEORY (TORT, CONTRACT, OR OTHERWISE), SHALL EITHER PARTY BE LIABLE TO THE OTHER PARTY FOR ANY LOST PROFITS, LOSS OF OPPORTUNITY OR OTHER SPECIAL, PUNITIVE, INDIRECT, OR CONSEQUENTIAL DAMAGES SUFFERED BY THE OTHER PARTY ARISING IN CONNECTION WITH THIS AGREEMENT; AND (B) THE MAXIMUM LIABILITY OF EACH PARTY IN ANY WAY RELATED TO THIS AGREEMENT SHALL NOT EXCEED $2,000,000.00 (EXCLUDING ANY AMOUNTS DUE AND PAYABLE PURSUANT TO SECTION ​8 HEREUNDER).",
+   "start": 37771,
+   "end": 38350
+  }
+ ],
+ "email": true,
+ "seconds": 127.3,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 4573,
+   "prompt_tokens": 3963,
+   "output_tokens": 610,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 8.83,
+   "content": {
+    "findings": []
+   }
+  },
+  {
+   "schema": "contract_findings",
+   "tokens": 5318,
+   "prompt_tokens": 4270,
+   "output_tokens": 1048,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 13.91,
+   "content": {
+    "findings": []
+   }
+  },
+  {
+   "schema": "contract_findings",
+   "tokens": 6072,
+   "prompt_tokens": 3932,
+   "output_tokens": 2140,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 24.7,
+   "content": {
+    "findings": []
+   }
+  },
+  {
+   "schema": "contract_findings",
+   "tokens": 9914,
+   "prompt_tokens": 4341,
+   "output_tokens": 5573,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 60.52,
+   "content": {
+    "findings": [
+     {
+      "category": "ip_transfer_before_payment",
+      "risk_level": "high",
+      "quoted_text": "If any Product Collateral IP (or any aspect thereof) are not designed and/or created by Calm, such Product Collateral IP (or aspect thereof) shall be deemed \"works made for hire\" for Calm within the meaning of the U.S. Copyright Law and/or other applicable comparable laws or, if they do not so qualify, all ownership rights thereto shall be, and are hereby, assigned to Calm.",
+      "explanation": "Any marketing collateral or designs you create belong to the Client from the moment they are made, and are treated as work made for hire with an immediate assignment. You would own nothing in your own work product and would have no ownership lever if payment is late or disputed, because nothing links ownership to being paid.",
+      "suggested_change": "All Product Collateral IP (or any aspect thereof) created by the Contractor shall be owned by the Contractor until the Client has paid in full all amounts due for the related work, and shall be assigned to the Client upon such payment in full; until assignment, the Contractor grants the Client a license to use the Product Collateral IP for the purposes set out in this Agreement."
+     },
+     {
+      "category": "uncapped_liability",
+      "risk_level": "medium",
+      "quoted_text": "EXCEPT WITH RESPECT TO EACH PARTY'S INDEMNIFICATION OBLIGATIONS UNDER THIS AGREEMENT, (A) UNDER NO CIRCUMSTANCE AND UNDER NO LEGAL THEORY (TORT, CONTRACT, OR OTHERWISE), SHALL EITHER PARTY BE LIABLE TO THE OTHER PARTY FOR ANY LOST PROFITS, LOSS OF OPPORTUNITY OR OTHER SPECIAL, PUNITIVE, INDIRECT, OR CONSEQUENTIAL DAMAGES SUFFERED BY THE OTHER PARTY ARISING IN CONNECTION WITH THIS AGREEMENT; AND (B) THE MAXIMUM LIABILITY OF EACH PARTY IN ANY WAY RELATED TO THIS AGREEMENT SHALL NOT EXCEED $2,000,000.00 (EXCLUDING ANY AMOUNTS DUE AND PAYABLE PURSUANT TO SECTION ​8 HEREUNDER).",
+      "explanation": "The $2,000,000 limit does not apply to indemnification claims, and no separate ceiling is set for them. Because you give broad indemnities, your exposure from third-party claims and indemnified losses could far exceed the stated cap.",
+      "suggested_change": "(A) UNDER NO CIRCUMSTANCE AND UNDER NO LEGAL THEORY (TORT, CONTRACT, OR OTHERWISE) SHALL EITHER PARTY BE LIABLE TO THE OTHER PARTY FOR ANY LOST PROFITS, LOSS OF OPPORTUNITY OR OTHER SPECIAL, PUNITIVE, INDIRECT, OR CONSEQUENTIAL DAMAGES SUFFERED BY THE OTHER PARTY ARISING IN CONNECTION WITH THIS AGREEMENT; AND (B) THE MAXIMUM AGGREGATE LIABILITY OF EACH PARTY IN ANY WAY RELATED TO THIS AGREEMENT, INCLUDING ALL INDEMNIFICATION OBLIGATIONS, SHALL NOT EXCEED $2,000,000.00 (EXCLUDING ANY AMOUNTS DUE AND PAYABLE PURSUANT TO SECTION 8)."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "contract_findings",
+   "tokens": 5006,
+   "prompt_tokens": 4547,
+   "output_tokens": 459,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 7.36,
+   "content": {
+    "findings": []
+   }
+  },
+  {
+   "schema": "contract_findings",
+   "tokens": 2678,
+   "prompt_tokens": 2588,
+   "output_tokens": 90,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 2.71,
+   "content": {
+    "findings": []
+   }
+  },
+  {
+   "schema": "client_email",
+   "tokens": 1861,
+   "prompt_tokens": 979,
+   "output_tokens": 882,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 9.2,
+   "content": {
+    "subject": "Proposed changes to the agreement",
+    "body": "Hello,\n\nThank you for sending the agreement across — I've read through it and have two points I'd like to raise before signing.\n\n- The relevant clause treats any Product Collateral IP that I create as \"work made for hire\" owned by the Client from the moment it is made, with all ownership rights assigned immediately. In plain terms, I would never own my own work product, and ownership would pass to the Client even if payment were late or disputed, since nothing links ownership to payment. I'd suggest that ownership of this material stays with the Contractor until the Client has paid in full for the related work, at which point it is assigned to the Client, and that until then the Client is granted a licence to use the material for the purposes set out in the agreement.\n\n- The relevant clause caps each party's liability at $2,000,000, but the cap does not apply to indemnification obligations, and no separate limit is set for them. Because I give broad indemnities under the agreement, my exposure from third-party claims and indemnified losses could go well beyond the stated figure. I'd suggest the clause be revised so that the same $2,000,000 cap applies to each party's maximum aggregate liability, including all indemnification obligations, with amounts due and payable under Section 8 still excluded as the clause currently provides.\n\nNeither point changes the substance of the work, and I'm happy to talk either through if that's easier than email.\n\nThanks again — looking forward to getting started."
+   }
+  }
+ ],
+ "dropped": []
+}

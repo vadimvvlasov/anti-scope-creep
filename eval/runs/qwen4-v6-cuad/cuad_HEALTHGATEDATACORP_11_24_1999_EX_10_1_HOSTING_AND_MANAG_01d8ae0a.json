@@ -1,0 +1,90 @@
+{
+ "id": "cuad:HEALTHGATEDATACORP_11_24_1999-EX-10.1-HOSTING AND MANAGEMENT AGREEMENT - Escrow Agreement",
+ "chars": 35612,
+ "findings": [
+  {
+   "category": "scope_creep",
+   "risk_level": "high",
+   "quoted_text": "at all times ensure that the Material as delivered to NCC is                   capable of being used to generate the latest version of the                   Package issued to the Licensee and shall deliver further                   copies of the Material as and when necessary;",
+   "start": 12910,
+   "end": 13187
+  },
+  {
+   "category": "one_sided_termination",
+   "risk_level": "medium",
+   "quoted_text": "11.5  The Licensee may terminate this Agreement at any time by giving             written notice to the Owner and NCC.",
+   "start": 26459,
+   "end": 26577
+  }
+ ],
+ "email": true,
+ "seconds": 119.9,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 4856,
+   "prompt_tokens": 4234,
+   "output_tokens": 622,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 9.32,
+   "content": {
+    "findings": []
+   }
+  },
+  {
+   "schema": "contract_findings",
+   "tokens": 10143,
+   "prompt_tokens": 4352,
+   "output_tokens": 5791,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 63.37,
+   "content": {
+    "findings": [
+     {
+      "category": "scope_creep",
+      "risk_level": "high",
+      "quoted_text": "at all times ensure that the Material as delivered to NCC is                   capable of being used to generate the latest version of the                   Package issued to the Licensee and shall deliver further                   copies of the Material as and when necessary;",
+      "explanation": "This makes you keep the escrow deposit updated forever and hand over further copies whenever they are needed, with no limit on how often this happens and no way to charge extra for the additional work. There is no change-order process, so any extra delivery or updating work can be demanded from you at no additional fee.",
+      "suggested_change": "The Owner shall keep the Material deposited with NCC current with the latest version of the Package and shall deliver updated copies of the Material no more than once in any twelve (12) month period, or following a material update to the Package; any further copies or additional work requested by NCC shall be performed under a written change order agreed with the Owner at an additional fee."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "contract_findings",
+   "tokens": 7506,
+   "prompt_tokens": 4081,
+   "output_tokens": 3425,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 38.67,
+   "content": {
+    "findings": [
+     {
+      "category": "one_sided_termination",
+      "risk_level": "medium",
+      "quoted_text": "11.5  The Licensee may terminate this Agreement at any time by giving             written notice to the Owner and NCC.",
+      "explanation": "The client can walk away from this arrangement whenever it likes simply by giving notice, while under Clause 11.6 you cannot end it at all without the client's written consent. Nothing in the agreement compensates you for fees already paid or work already committed when the client exits.",
+      "suggested_change": "Either party may terminate this Agreement at any time by giving 60 days' written notice to the other parties."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "client_email",
+   "tokens": 1518,
+   "prompt_tokens": 700,
+   "output_tokens": 818,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 8.54,
+   "content": {
+    "subject": "Proposed changes to the agreement",
+    "body": "Hi, thank you for sending the agreement through — it looks good overall. Before I sign, there are two points in the relevant clauses I would like to raise and suggest a small edit for:\n\n- The relevant clause on the escrow deposit requires the material held with the escrow agent to always be able to generate the latest version of the package, and requires further copies to be delivered whenever they are asked for. As written, that obligation runs indefinitely, with no limit on how often copies or updates can be requested and no way to recover the cost of the extra work, since there is no change-order step. Could we revise the clause so the deposited material is kept current no more than once in any twelve-month period, or following a material update to the package, with any further copies or additional work carried out under a written change order agreed in advance at an additional fee?\n\n- The relevant clause on termination lets one party end the agreement at any time simply by giving written notice, while the other party cannot bring it to an end without written consent. There is also nothing in the agreement dealing with fees already paid or work already committed if the arrangement ends early. Could we revise the clause so that either party may terminate the agreement on 60 days' written notice to the other parties?\n\nNeither point is meant to slow things down — I think these small adjustments just make the arrangement clearer for everyone. I'm happy to talk it through or work with you on alternative wording if that's easier.\n\nThanks very much,\n"
+   }
+  }
+ ],
+ "dropped": []
+}

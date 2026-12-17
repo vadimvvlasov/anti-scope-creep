@@ -1,0 +1,51 @@
+{
+ "id": "cuad:WEBHELPCOMINC_03_22_2000-EX-10.8-HOSTING AGREEMENT",
+ "chars": 19257,
+ "findings": [
+  {
+   "category": "uncapped_liability",
+   "risk_level": "medium",
+   "quoted_text": "EXCLUDING LIABILITY FOR INFRINGEMENT CLAIMS AS DISCUSSED IN SECTION 9 OF THIS AGREEMENT, IN NO EVENT SHALL eGAIN BE LIABLE TO CUSTOMER FOR CONSEQUENTIAL, EXEMPLARY, INDIRECT, SPECIAL OR INCIDENTAL DAMAGES (INCLUDING, WITHOUT LIMITATION, LOST PROFITS), OR BE LIABLE TO ANY THIRD PARTY FOR ANY DAMAGES WHATSOEVER, EVEN IF eGAIN HAS BEEN ADVISED OF THE POSSIBILITY OF SUCH DAMAGES. eGain's entire liability under this Agreement for any damages from any cause whatsoever, regardless of form or action, whether in contract, negligence or otherwise, shall in no event exceed an amount equal to the price paid for the Services out of which the claim arose.",
+   "start": 11065,
+   "end": 11714
+  }
+ ],
+ "email": true,
+ "seconds": 24.3,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 7770,
+   "prompt_tokens": 5875,
+   "output_tokens": 1895,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 18.6,
+   "content": {
+    "findings": [
+     {
+      "category": "uncapped_liability",
+      "risk_level": "medium",
+      "quoted_text": "EXCLUDING LIABILITY FOR INFRINGEMENT CLAIMS AS DISCUSSED IN SECTION 9 OF THIS AGREEMENT, IN NO EVENT SHALL eGAIN BE LIABLE TO CUSTOMER FOR CONSEQUENTIAL, EXEMPLARY, INDIRECT, SPECIAL OR INCIDENTAL DAMAGES (INCLUDING, WITHOUT LIMITATION, LOST PROFITS), OR BE LIABLE TO ANY THIRD PARTY FOR ANY DAMAGES WHATSOEVER, EVEN IF eGAIN HAS BEEN ADVISED OF THE POSSIBILITY OF SUCH DAMAGES. eGain's entire liability under this Agreement for any damages from any cause whatsoever, regardless of form or action, whether in contract, negligence or otherwise, shall in no event exceed an amount equal to the price paid for the Services out of which the claim arose.",
+      "explanation": "Your overall liability is capped at the price paid for the Services, but infringement claims and your related defense/indemnity obligations under Section 9 are carved out of that cap, and Section 9 sets no separate monetary limit. That means one category of claims could expose you to an unlimited amount.",
+      "suggested_change": "eGain's entire liability under this Agreement for any damages from any cause whatsoever, regardless of form or action, whether in contract, negligence or otherwise, including amounts payable under Section 9, shall in no event exceed an amount equal to the price paid for the Services out of which the claim arose."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "client_email",
+   "tokens": 1159,
+   "prompt_tokens": 635,
+   "output_tokens": 524,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 5.64,
+   "content": {
+    "subject": "Proposed changes to the agreement",
+    "body": "Hello,\n\nThank you for sending over the agreement — I'm glad we're close to finalising things. Before signing, there is one point I'd like to raise.\n\n- In the relevant clause, total liability is limited to the price paid for the Services, but infringement claims and the related defence and indemnity obligations are excluded from that limit, and the section they refer to sets no limit of its own. In plain terms, that would leave one category of claims without any cap. I'd suggest wording it so that the overall cap covers all claims under the agreement, expressly including the amounts payable under that section. That keeps the two limits consistent and keeps the arrangement balanced for both sides.\n\nHappy to discuss if it's easier to talk it through rather than exchange more drafts. Thanks very much for your understanding, and I look forward to getting started.\n\nKind regards,"
+   }
+  }
+ ],
+ "dropped": []
+}

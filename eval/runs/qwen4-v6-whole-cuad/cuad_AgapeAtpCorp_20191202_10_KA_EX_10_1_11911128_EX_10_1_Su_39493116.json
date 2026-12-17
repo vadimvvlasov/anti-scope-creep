@@ -1,0 +1,65 @@
+{
+ "id": "cuad:AgapeAtpCorp_20191202_10-KA_EX-10.1_11911128_EX-10.1_Supply Agreement",
+ "chars": 20693,
+ "findings": [
+  {
+   "category": "scope_creep",
+   "risk_level": "high",
+   "quoted_text": "The Manufacturer agrees to maintain its focus on the design and formulation of new products and agrees to provide the Customer with one new product each quarter for a minimum of four (4) new products per year.",
+   "start": 16593,
+   "end": 16802
+  },
+  {
+   "category": "ip_transfer_before_payment",
+   "risk_level": "low",
+   "quoted_text": "The Manufacturer has appointed the Customer the copyright holder of both the English and the Chinese version of the book How to achieve Super Health beyond 2000 - Advanced Edition, authored by Frank D.P. Ellis and Dr. Michael Tait M.D.",
+   "start": 17635,
+   "end": 17870
+  }
+ ],
+ "email": true,
+ "seconds": 75.5,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 13406,
+   "prompt_tokens": 6517,
+   "output_tokens": 6889,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 71.42,
+   "content": {
+    "findings": [
+     {
+      "category": "scope_creep",
+      "risk_level": "high",
+      "quoted_text": "The Manufacturer agrees to maintain its focus on the design and formulation of new products and agrees to provide the Customer with one new product each quarter for a minimum of four (4) new products per year.",
+      "explanation": "You commit to designing and formulating at least one new product every quarter, and the agreement sets no fee, change order or pricing process for that development work, so the Customer receives new products and exclusive rights to them without paying anything extra for the work. The wording is a minimum, not a cap, so the obligation can keep growing.",
+      "suggested_change": "The Contractor may develop new products at its own discretion and may offer up to four new products per year to the Client for consideration; any design, formulation or development work requested by the Client in addition to the products listed in Schedule A shall be performed only under a written change order stating the scope, fee and delivery schedule, which the Client shall pay."
+     },
+     {
+      "category": "ip_transfer_before_payment",
+      "risk_level": "low",
+      "quoted_text": "The Manufacturer has appointed the Customer the copyright holder of both the English and the Chinese version of the book How to achieve Super Health beyond 2000 - Advanced Edition, authored by Frank D.P. Ellis and Dr. Michael Tait M.D.",
+      "explanation": "This makes the Customer the owner of the book copyright up front, while you are only paid AUS $1.00 per book actually printed, so if the Customer prints little or nothing you may never be paid yet still lose ownership, and it is unclear exactly when or whether the copyright passes.",
+      "suggested_change": "The Contractor retains ownership of the copyright in the book How to Achieve Super Health Beyond 2000 - Advanced Edition and grants the Client a license to publish it in the English and Chinese versions for the term of this agreement, and any transfer of that copyright shall take effect only upon the Client's payment in full of all amounts due to the Contractor."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "client_email",
+   "tokens": 912,
+   "prompt_tokens": 559,
+   "output_tokens": 353,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 4.04,
+   "content": {
+    "subject": "Proposed changes to the agreement",
+    "body": "Hello,\n\nThank you for sending the agreement over. Before signing, I'd like to raise one point and suggest a possible adjustment:\n\n- The relevant clause states that one new product will be provided each quarter, with a minimum of four new products per year. In plain terms, this commits me to ongoing development work without any fee, change order or pricing process covering it, and because it is written as a minimum rather than a limit, the obligation could keep growing. I would suggest wording it so that new products may be developed at my discretion and offered up to four per year for consideration, with any additional design, formulation or development work requested by you carried out only under a written change order that sets out the scope, fee and delivery schedule.\n\nPlease let me know if that works for you or if you'd like to discuss it further. I'm happy to make a call if that's easier.\n\nThanks again, and I look forward to getting started."
+   }
+  }
+ ],
+ "dropped": []
+}

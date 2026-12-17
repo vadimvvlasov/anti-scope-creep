@@ -1,0 +1,38 @@
+{
+ "id": "cuad:FUSIONPHARMACEUTICALSINC_06_05_2020-EX-10.17-Supply Agreement - FUSION",
+ "chars": 40597,
+ "findings": [
+  {
+   "category": "one_sided_termination",
+   "risk_level": "low",
+   "quoted_text": "FUSION may terminate this Agreement by providing written notice to the CPDC where: (a) [***] following the Effective Date of this Supply Agreement, FUSION may terminate this Agreement without cause by providing CPDC with [***] prior written notice. (b) Fusion discontinues the trial or terminates the program, Fusion may terminate this agreement by giving [***] written notice to CPDC",
+   "start": 24886,
+   "end": 25270
+  }
+ ],
+ "email": false,
+ "seconds": 45.4,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 14862,
+   "prompt_tokens": 10674,
+   "output_tokens": 4188,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 45.36,
+   "content": {
+    "findings": [
+     {
+      "category": "one_sided_termination",
+      "risk_level": "low",
+      "quoted_text": "FUSION may terminate this Agreement by providing written notice to the CPDC where: (a) [***] following the Effective Date of this Supply Agreement, FUSION may terminate this Agreement without cause by providing CPDC with [***] prior written notice. (b) Fusion discontinues the trial or terminates the program, Fusion may terminate this agreement by giving [***] written notice to CPDC",
+      "explanation": "Only FUSION can walk away for convenience; you may end this Agreement only for cause (non-payment or insolvency). Because Section 7.5 preserves your right to invoice amounts chargeable as of or resulting from termination, you still get paid for work done, but you can lose planned work and capacity on FUSION's notice alone.",
+      "suggested_change": "Either Party may terminate this Agreement without cause by providing the other Party with [30] days' prior written notice, and upon any such termination the Client shall pay the Contractor for all Products manufactured, all work performed and all non-cancellable costs and material commitments incurred as of the effective date of termination."
+     }
+    ]
+   }
+  }
+ ],
+ "dropped": []
+}

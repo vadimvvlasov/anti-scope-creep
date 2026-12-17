@@ -1,0 +1,79 @@
+{
+ "id": "freelance:M4",
+ "chars": 19355,
+ "findings": [
+  {
+   "category": "scope_creep",
+   "risk_level": "medium",
+   "quoted_text": "Contractor will accommodate reasonable changes to scope requested by Client within the overall project budget. Changes that would exceed that budget are documented in a written change request.",
+   "start": 2001,
+   "end": 2193
+  },
+  {
+   "category": "unlimited_revisions",
+   "risk_level": "medium",
+   "quoted_text": "The parties intend to allow 15 rounds of ordinary revisions for the principal creative Deliverables. Additional revisions may require a written change order.",
+   "start": 4880,
+   "end": 5037
+  },
+  {
+   "category": "unfavorable_payment_terms",
+   "risk_level": "medium",
+   "quoted_text": "Invoices are payable Net 60.",
+   "start": 3737,
+   "end": 3765
+  }
+ ],
+ "email": true,
+ "seconds": 16.1,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 7272,
+   "prompt_tokens": 5870,
+   "output_tokens": 1402,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 10.56,
+   "content": {
+    "findings": [
+     {
+      "category": "scope_creep",
+      "risk_level": "medium",
+      "quoted_text": "Contractor will accommodate reasonable changes to scope requested by Client within the overall project budget. Changes that would exceed that budget are documented in a written change request.",
+      "explanation": "You have to absorb any scope change the Client asks for as long as it stays inside the overall project budget, with no extra pay, and only changes above that budget get the written change-request process. That lets the Client expand your workload for free up to an undefined budget line.",
+      "suggested_change": "Any change to the scope requested by the Client will be documented in a written change request describing the additional work and stating any additional fee and any adjustment to delivery dates, and the Contractor will perform the change only once the change request is agreed by both parties."
+     },
+     {
+      "category": "unlimited_revisions",
+      "risk_level": "medium",
+      "quoted_text": "The parties intend to allow 15 rounds of ordinary revisions for the principal creative Deliverables. Additional revisions may require a written change order.",
+      "explanation": "Fifteen revision rounds on the main creative deliverables is far more than a normal process, and because it is expressed as an intention, it is unclear how the Client's requests will be counted. You could end up doing many rounds of rework for the same fixed fee.",
+      "suggested_change": "The parties will allow up to three rounds of ordinary revisions for each principal creative Deliverable; further revision rounds will be provided only under a written change order stating the additional fee and any related schedule change."
+     },
+     {
+      "category": "unfavorable_payment_terms",
+      "risk_level": "medium",
+      "quoted_text": "Invoices are payable Net 60.",
+      "explanation": "You wait about two months after invoicing to be paid, which ties up your cash and increases the risk of non-payment on each milestone. The same 60-day period is repeated in the commercial schedule.",
+      "suggested_change": "Invoices are payable within 30 days of the invoice date."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "client_email",
+   "tokens": 1581,
+   "prompt_tokens": 762,
+   "output_tokens": 819,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 5.53,
+   "content": {
+    "subject": "Proposed changes to the agreement",
+    "body": "Hello,\n\nThank you for sending the agreement over. I have read it through carefully and would like to suggest three changes before signing.\n\n- The relevant clause requires me to accommodate any reasonable scope change requested within the overall project budget at no extra cost, and only changes above that budget go through the written change-request process. In practice this could mean additional work with no additional fee, against a budget figure that is not clearly defined. I would like to propose that any requested change to the scope is set out in a written change request describing the additional work, any additional fee and any adjustment to delivery dates, and that I carry out the change once the change request has been agreed by both parties.\n\n- The relevant clause expresses an intention to allow 15 rounds of revisions on the principal creative deliverables. That is considerably more than a typical revision process, and because it is written as an intention rather than a firm term, it is not clear how requested changes would be counted, which could result in many rounds of rework for the same fixed fee. I would like to propose that the parties allow up to three rounds of ordinary revisions for each principal creative deliverable, with any further rounds provided under a written change order stating the additional fee and any related schedule change.\n\n- The relevant clause sets payment at Net 60, which means waiting roughly two months after each invoice and puts a strain on cash flow. The same 60-day period is also repeated in the commercial schedule. I would like to propose that invoices are payable within 30 days of the invoice date.\n\nI hope these adjustments are acceptable, and I am very happy to talk them through if that is easier.\n\nMany thanks,"
+   }
+  }
+ ],
+ "dropped": []
+}

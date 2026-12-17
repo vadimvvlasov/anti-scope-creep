@@ -1,0 +1,51 @@
+{
+ "id": "cuad:HEALTHGATEDATACORP_11_24_1999-EX-10.1-HOSTING AND MANAGEMENT AGREEMENT - Escrow Agreement",
+ "chars": 35612,
+ "findings": [
+  {
+   "category": "one_sided_termination",
+   "risk_level": "medium",
+   "quoted_text": "The Owner may only terminate this Agreement with the written consent             of the Licensee.",
+   "start": 26591,
+   "end": 26688
+  }
+ ],
+ "email": true,
+ "seconds": 55.2,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 13336,
+   "prompt_tokens": 8596,
+   "output_tokens": 4740,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 52.21,
+   "content": {
+    "findings": [
+     {
+      "category": "one_sided_termination",
+      "risk_level": "medium",
+      "quoted_text": "The Owner may only terminate this Agreement with the written consent             of the Licensee.",
+      "explanation": "You (as the Owner of the software) cannot walk away from this escrow arrangement unless the Licensee agrees in writing, while clause 11.5 lets the Licensee end it at any time simply by giving notice. That leaves you locked in with no compensation if you want out or if the arrangement stops making sense for you.",
+      "suggested_change": "Either party may terminate this Agreement at any time by giving 60 days' written notice to the other parties, in which case the parties shall appoint a mutually acceptable replacement custodian."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "client_email",
+   "tokens": 775,
+   "prompt_tokens": 503,
+   "output_tokens": 272,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 2.98,
+   "content": {
+    "subject": "Proposed changes to the agreement",
+    "body": "Hi,\n\nThank you for sending the agreement over. I've read through it and would be glad to sign once we can adjust one point.\n\n- The relevant clause currently says that the Owner may only terminate the agreement with the written consent of the Licensee, while a later clause lets the Licensee end it at any time simply by giving notice. In plain English, this means I could not step away from this escrow arrangement unless the other side agreed, which would leave me committed with no way out or compensation if the arrangement stopped making sense for me. I'd suggest making the position symmetrical: either party may terminate the agreement at any time by giving 60 days' written notice to the other parties, in which case the parties shall appoint a mutually acceptable replacement custodian.\n\nThat should be the only change I need. Happy to jump on a quick call if that's easier.\n\nThanks so much,\n"
+   }
+  }
+ ],
+ "dropped": []
+}

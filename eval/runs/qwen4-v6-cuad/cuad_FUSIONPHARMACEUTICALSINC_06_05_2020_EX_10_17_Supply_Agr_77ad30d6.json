@@ -1,0 +1,74 @@
+{
+ "id": "cuad:FUSIONPHARMACEUTICALSINC_06_05_2020-EX-10.17-Supply Agreement - FUSION",
+ "chars": 40597,
+ "findings": [
+  {
+   "category": "one_sided_termination",
+   "risk_level": "low",
+   "quoted_text": "7.1 Termination by FUSION, Without Cause. FUSION may terminate this Agreement by providing written notice to the CPDC where: (a) [***] following the Effective Date of this Supply Agreement, FUSION may terminate this Agreement without cause by providing CPDC with [***] prior written notice.",
+   "start": 24844,
+   "end": 25134
+  }
+ ],
+ "email": false,
+ "seconds": 75.3,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 5321,
+   "prompt_tokens": 4195,
+   "output_tokens": 1126,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 13.77,
+   "content": {
+    "findings": []
+   }
+  },
+  {
+   "schema": "contract_findings",
+   "tokens": 5754,
+   "prompt_tokens": 4248,
+   "output_tokens": 1506,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 17.64,
+   "content": {
+    "findings": []
+   }
+  },
+  {
+   "schema": "contract_findings",
+   "tokens": 6560,
+   "prompt_tokens": 4265,
+   "output_tokens": 2295,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 24.45,
+   "content": {
+    "findings": [
+     {
+      "category": "one_sided_termination",
+      "risk_level": "low",
+      "quoted_text": "7.1 Termination by FUSION, Without Cause. FUSION may terminate this Agreement by providing written notice to the CPDC where: (a) [***] following the Effective Date of this Supply Agreement, FUSION may terminate this Agreement without cause by providing CPDC with [***] prior written notice.",
+      "explanation": "Only FUSION is given a right to walk away without any reason; you (CPDC) can end the agreement only for cause such as non-payment or insolvency. Your accrued amounts are preserved by Section 7.5, but you still carry the business risk of the relationship ending at FUSION's choice while you keep exclusivity and performance obligations under the wider arrangement.",
+      "suggested_change": "Either Party may terminate this Agreement without cause by delivering prior written notice to the other Party of not less than ninety (90) days, and upon any such termination the Client shall pay the Contractor for all Products manufactured, work performed and costs incurred up to the effective date of termination."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "contract_findings",
+   "tokens": 5789,
+   "prompt_tokens": 4069,
+   "output_tokens": 1720,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 19.42,
+   "content": {
+    "findings": []
+   }
+  }
+ ],
+ "dropped": []
+}

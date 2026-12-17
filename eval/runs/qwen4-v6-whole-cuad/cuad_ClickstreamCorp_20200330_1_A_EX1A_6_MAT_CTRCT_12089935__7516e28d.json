@@ -1,0 +1,93 @@
+{
+ "id": "cuad:ClickstreamCorp_20200330_1-A_EX1A-6 MAT CTRCT_12089935_EX1A-6 MAT CTRCT_Development Agreement",
+ "chars": 34191,
+ "findings": [
+  {
+   "category": "ip_transfer_before_payment",
+   "risk_level": "high",
+   "quoted_text": "The Developer expressly acknowledges and agrees that any all proprietary materials prepared by the Developer under this Agreement shall be considered \"works for hire\" and the exclusive property of the Client unless otherwise specified.",
+   "start": 14104,
+   "end": 14339
+  },
+  {
+   "category": "one_sided_termination",
+   "risk_level": "low",
+   "quoted_text": "Client has the unilateral right to cancel this agreement at any time within a 7-day notice period. Further, Developer can only cancel due to lack of payment. Client will have a 30 day right to cure before a cancelation can occur.",
+   "start": 2339,
+   "end": 2568
+  },
+  {
+   "category": "scope_creep",
+   "risk_level": "high",
+   "quoted_text": "The developer will fix any bugs that may come up from the original contract after the 90 days warranty has passed.",
+   "start": 10049,
+   "end": 10163
+  },
+  {
+   "category": "unfavorable_payment_terms",
+   "risk_level": "high",
+   "quoted_text": "$90,000.- following Client acceptance of the Application, and when RC1 version is delivered and uploaded to stores.",
+   "start": 33659,
+   "end": 33774
+  }
+ ],
+ "email": true,
+ "seconds": 82.7,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 15614,
+   "prompt_tokens": 9150,
+   "output_tokens": 6464,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 69.63,
+   "content": {
+    "findings": [
+     {
+      "category": "ip_transfer_before_payment",
+      "risk_level": "high",
+      "quoted_text": "The Developer expressly acknowledges and agrees that any all proprietary materials prepared by the Developer under this Agreement shall be considered \"works for hire\" and the exclusive property of the Client unless otherwise specified.",
+      "explanation": "Everything you create under this Agreement is treated as the Client's property from the moment it is made, with no link to payment. Even though Section 14(d) delays handing over the source code until your last payment, the Client already owns the work during the project, so your main leverage for getting paid (the $90,000 balance) is gone.",
+      "suggested_change": "All materials created by the Contractor specifically for this Agreement shall become the property of the Client upon the Client's payment in full of all amounts due under this Agreement, and the Contractor assigns all right, title and interest in such materials to the Client upon that payment. The Contractor retains ownership of its pre-existing materials, tools and know-how and grants the Client a perpetual, worldwide, royalty-free license to use them as incorporated in the deliverables."
+     },
+     {
+      "category": "one_sided_termination",
+      "risk_level": "low",
+      "quoted_text": "Client has the unilateral right to cancel this agreement at any time within a 7-day notice period. Further, Developer can only cancel due to lack of payment. Client will have a 30 day right to cure before a cancelation can occur.",
+      "explanation": "Only the Client may walk away from this deal for any reason on 7 days' notice, while you may stop only for non-payment (and then only after the Client's 30-day cure window). Section 4(b) does pay you for work already performed, but you get nothing for time booked, work in progress or costs you have already committed.",
+      "suggested_change": "Either Party may terminate this Agreement without cause upon thirty (30) days' written notice to the other Party. Upon termination for any reason, the Client shall pay the Contractor for all Services performed, all approved work in progress and all non-cancellable costs committed through the effective date of termination, within thirty (30) days."
+     },
+     {
+      "category": "scope_creep",
+      "risk_level": "high",
+      "quoted_text": "The developer will fix any bugs that may come up from the original contract after the 90 days warranty has passed.",
+      "explanation": "This obliges you to keep fixing bugs for free, with no end date and no rate, long after the 90-day warranty ends. The Agreement has no change-order or extra-work pricing mechanism, so this can become unlimited unpaid work (and it conflicts with Exhibit A, which says maintenance and support are not included).",
+      "suggested_change": "The Contractor will remedy defects in the Application reported in writing during the 90-day warranty period at no charge. Any bug fixing, maintenance, hosting or support requested after that period shall be treated as additional Services and performed only under a written change order or separate statement of work at rates agreed by the Parties in advance."
+     },
+     {
+      "category": "unfavorable_payment_terms",
+      "risk_level": "high",
+      "quoted_text": "$90,000.- following Client acceptance of the Application, and when RC1 version is delivered and uploaded to stores.",
+      "explanation": "Your largest cash payment has no due date at all and depends on the Client accepting the Application, which is only in the Client's control. The Client can sit on acceptance and delay or withhold this money indefinitely.",
+      "suggested_change": "The Client shall pay $90,000 within thirty (30) days of the Contractor delivering and uploading the RC1 version of the Application. Acceptance shall be deemed given if the Client does not deliver written notice of a material defect against the Exhibit A specifications within seven (7) days of that delivery."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "client_email",
+   "tokens": 2220,
+   "prompt_tokens": 923,
+   "output_tokens": 1297,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 13.04,
+   "content": {
+    "subject": "Proposed changes to the agreement",
+    "body": "Hello,\n\nThank you for sending the agreement over — I'm looking forward to getting started. Before signing, I'd like to raise three points on the relevant clauses and suggest some alternative wording.\n\n- Ownership of the deliverables: The relevant clause treats everything produced under the agreement as the client's property from the moment it is created, with no link to payment. Since the final payment falls at the end of the project, the client would already own the work while that payment is still outstanding, which leaves no leverage for the handover. I'd suggest that materials created specifically for this project become the client's property once all amounts due have been paid in full, with the right, title and interest assigned at that point, and with the contractor keeping ownership of pre-existing materials, tools and know-how while granting the client a perpetual, worldwide, royalty-free licence to use them as incorporated in the deliverables.\n\n- Fixing bugs after the warranty period: The relevant clause commits the developer to fixing bugs after the 90-day warranty has ended, with no end date and no rate attached. As the agreement has no change-order or extra-work pricing mechanism, this could become unlimited unpaid work, and it also sits uneasily with the exhibit, which states that maintenance and support are not included. I'd suggest that defects reported in writing during the 90-day warranty are remedied at no charge, and that any bug fixing, maintenance, hosting or support requested afterwards is treated as additional services, carried out under a written change order or separate statement of work at rates agreed in advance.\n\n- Timing of the final payment: The relevant clause makes the final payment of $90,000 dependent on client acceptance and delivery of the RC1 version, but sets no due date, and acceptance is entirely in the client's hands, so the payment could be delayed indefinitely. I'd suggest that the payment is due within thirty (30) days of the contractor delivering and uploading the RC1 version, and that acceptance is deemed given if the client has not sent written notice of a material defect against the specifications in the exhibit within seven (7) days of that delivery.\n\nNone of these changes alter the scope or the value of the work — they simply bring the ownership and payment points into line with each other. I'm happy to discuss any of them on a call if that's easier.\n\nThanks very much,\n"
+   }
+  }
+ ],
+ "dropped": []
+}

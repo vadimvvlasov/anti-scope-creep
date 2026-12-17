@@ -1,0 +1,174 @@
+{
+ "id": "cuad:ClickstreamCorp_20200330_1-A_EX1A-6 MAT CTRCT_12089935_EX1A-6 MAT CTRCT_Development Agreement",
+ "chars": 34191,
+ "findings": [
+  {
+   "category": "one_sided_termination",
+   "risk_level": "low",
+   "quoted_text": "Client has the unilateral right to cancel this agreement at any time within a 7-day notice period. Further, Developer can only cancel due to lack of payment. Client will have a 30 day right to cure before a cancelation can occur.",
+   "start": 2339,
+   "end": 2568
+  },
+  {
+   "category": "scope_creep",
+   "risk_level": "low",
+   "quoted_text": "At the time cash online betting is implemented, incorporate and update the approximate 40 algorithms previously developed by Developer for Client.",
+   "start": 8419,
+   "end": 8565
+  },
+  {
+   "category": "ip_transfer_before_payment",
+   "risk_level": "high",
+   "quoted_text": "The Developer expressly acknowledges and agrees that any all proprietary materials prepared by the Developer under this Agreement shall be considered \"works for hire\" and the exclusive property of the Client unless otherwise specified.",
+   "start": 14104,
+   "end": 14339
+  },
+  {
+   "category": "scope_creep",
+   "risk_level": "medium",
+   "quoted_text": "The developer will fix any bugs that may come up from the original contract after the 90 days warranty has passed.",
+   "start": 10049,
+   "end": 10163
+  },
+  {
+   "category": "ip_transfer_before_payment",
+   "risk_level": "high",
+   "quoted_text": "It is hereby stated, the Application developed under this agreement is the exclusive worldwide sole property of Client.",
+   "start": 19258,
+   "end": 19377
+  },
+  {
+   "category": "ip_transfer_before_payment",
+   "risk_level": "high",
+   "quoted_text": "The source code belongs to the client and will be delivered as soon as the project is fully finished.",
+   "start": 31026,
+   "end": 31127
+  },
+  {
+   "category": "unfavorable_payment_terms",
+   "risk_level": "high",
+   "quoted_text": "$90,000.- following Client acceptance of the Application, and when RC1 version is delivered and uploaded to stores.",
+   "start": 33659,
+   "end": 33774
+  }
+ ],
+ "email": true,
+ "seconds": 147.4,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 8118,
+   "prompt_tokens": 3947,
+   "output_tokens": 4171,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 45.57,
+   "content": {
+    "findings": [
+     {
+      "category": "one_sided_termination",
+      "risk_level": "low",
+      "quoted_text": "Client has the unilateral right to cancel this agreement at any time within a 7-day notice period. Further, Developer can only cancel due to lack of payment. Client will have a 30 day right to cure before a cancelation can occur.",
+      "explanation": "Only the Client can walk away from the deal without a reason, while you may exit only for non-payment. Because Section 4(b) still requires payment for services already performed, the main downside is that you can lose the balance of the project and any planned income on a week's notice.",
+      "suggested_change": "Either Party may terminate this Agreement without cause upon seven (7) days' written notice to the other Party, and the Client shall pay the Developer for all Services performed, and all costs committed, before the effective date of termination."
+     },
+     {
+      "category": "scope_creep",
+      "risk_level": "low",
+      "quoted_text": "At the time cash online betting is implemented, incorporate and update the approximate 40 algorithms previously developed by Developer for Client.",
+      "explanation": "This commits you to do further development work at a later date, tied to an event the Client controls, with no additional fee and with no clear definition of what \"approximate 40 algorithms\" covers. You could be asked to build or rewrite a substantial amount of extra functionality for nothing.",
+      "suggested_change": "If the Client requests the incorporation or updating of any algorithms, or any other work not described in Exhibit A, the Developer shall provide a written estimate of the additional scope, schedule and fees, and that work shall proceed only upon a written change order signed by both Parties."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "contract_findings",
+   "tokens": 7128,
+   "prompt_tokens": 3783,
+   "output_tokens": 3345,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 37.93,
+   "content": {
+    "findings": [
+     {
+      "category": "ip_transfer_before_payment",
+      "risk_level": "high",
+      "quoted_text": "The Developer expressly acknowledges and agrees that any all proprietary materials prepared by the Developer under this Agreement shall be considered \"works for hire\" and the exclusive property of the Client unless otherwise specified.",
+      "explanation": "Everything you create under this agreement becomes the Client's property the moment it is made, including works in progress, with no condition that you be paid. If the Client stops paying, the work you produced still belongs to it.",
+      "suggested_change": "All proprietary materials prepared by the Contractor under this Agreement shall be considered works made for hire to the extent permitted by law, and the Contractor assigns all right, title and interest in such materials to the Client upon the Client's payment in full of all amounts invoiced for those materials; until such payment is made in full, the Client has a limited, non-exclusive license to use the materials for review purposes only."
+     },
+     {
+      "category": "scope_creep",
+      "risk_level": "medium",
+      "quoted_text": "The developer will fix any bugs that may come up from the original contract after the 90 days warranty has passed.",
+      "explanation": "This promises unlimited bug fixing with no end date and no payment once the 90-day warranty expires, so the Client can keep asking for free work on the original deliverables indefinitely. There is no time limit, cap on hours, or change-order requirement.",
+      "suggested_change": "If the Client reports programming errors or defects in the Application System that do not conform to the specifications in Exhibit A after the end of the 90-day warranty period, the Contractor will provide repair services for those defects at the Contractor's then-standard hourly rates, subject to the Client's prior written approval."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "contract_findings",
+   "tokens": 5416,
+   "prompt_tokens": 4234,
+   "output_tokens": 1182,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 14.33,
+   "content": {
+    "findings": [
+     {
+      "category": "ip_transfer_before_payment",
+      "risk_level": "high",
+      "quoted_text": "It is hereby stated, the Application developed under this agreement is the exclusive worldwide sole property of Client.",
+      "explanation": "This says the Application is already the Client's property as it is created, with no condition that you be paid first. Even though clause 14(d) promises to hand over the source code and assets only after the last payment, ownership itself passes to the Client immediately, so you could lose your rights if payment stops or is disputed.",
+      "suggested_change": "All Intellectual Property in the deliverables created by the Contractor under this Agreement shall be assigned to the Client upon the Client's payment in full of all fees payable under this Agreement; until such payment in full, the Contractor retains ownership of the deliverables and of its pre-existing tools, materials and know-how."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "contract_findings",
+   "tokens": 6549,
+   "prompt_tokens": 3289,
+   "output_tokens": 3260,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 36.44,
+   "content": {
+    "findings": [
+     {
+      "category": "ip_transfer_before_payment",
+      "risk_level": "high",
+      "quoted_text": "The source code belongs to the client and will be delivered as soon as the project is fully finished.",
+      "explanation": "This says the source code is already the Client's property, with no condition that you be paid in full. Since $90,000 (plus some milestone amounts) is still unpaid at that point, you would hand over your ownership of the work while money is still owed to you, leaving you with very little leverage to collect.",
+      "suggested_change": "The Contractor retains ownership of the source code and all work product created under this Agreement until the Client has paid all fees due under this Agreement in full, at which point the Contractor assigns the source code and deliverables to the Client; the Contractor retains ownership of its pre-existing tools, libraries, frameworks and know-how."
+     },
+     {
+      "category": "unfavorable_payment_terms",
+      "risk_level": "high",
+      "quoted_text": "$90,000.- following Client acceptance of the Application, and when RC1 version is delivered and uploaded to stores.",
+      "explanation": "The largest payment has no deadline and depends on the Client deciding to accept the Application, which is entirely within the Client's control. You could deliver the finished work and still be waiting on a payment that never becomes due on any fixed date.",
+      "suggested_change": "The Client will pay $90,000 within 30 days of the Contractor delivering and uploading the RC1 version to the stores, or within 15 days of the Client's written acceptance of the Application, whichever occurs first; if the Client does not deliver written acceptance or a written list of defects within 15 days of delivery, the Application will be deemed accepted and the invoice becomes due."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "client_email",
+   "tokens": 2510,
+   "prompt_tokens": 1249,
+   "output_tokens": 1261,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 13.13,
+   "content": {
+    "subject": "Proposed changes to the agreement",
+    "body": "Hello,\n\nThank you for sending the agreement over. I have read through it and I would like to suggest a small number of changes before signing. Each one is about aligning the wording with how we have discussed the work, rather than changing the scope:\n\n- The relevant clause treats all proprietary materials as works for hire and the Client's exclusive property from the moment they are created, including works in progress, with no link to payment. Could we instead provide that these materials are works made for hire to the extent permitted by law, that ownership of them is assigned once the corresponding invoices have been paid in full, and that until that payment is made the Client has a limited, non-exclusive licence to use them for review purposes only?\n\n- The relevant clause says bugs from the original scope will be fixed after the 90-day warranty has expired. As written, that is open-ended: there is no end date, no cap on hours and no payment, so it could mean unlimited unpaid work on the original deliverables. I would suggest wording it so that any defects not conforming to the agreed specifications are repaired after the warranty period at my standard hourly rates, subject to your prior written approval.\n\n- The relevant clause states that the Application is already the Client's exclusive worldwide property. That does not sit well with the later clause under which source code and assets are handed over after the final payment, because ownership itself would pass immediately even if payment stops or is disputed. Could we provide instead that intellectual property in the deliverables is assigned once all fees due under the agreement have been paid in full, and that until then I retain ownership of the deliverables as well as of my pre-existing tools, materials and know-how?\n\n- Similarly, the relevant clause says the source code belongs to the Client and will be delivered when the project is fully finished, which would mean transferring ownership while amounts are still outstanding. I would suggest keeping ownership of the source code and work product with me until all fees have been paid in full, with the assignment taking effect at that point, and retaining ownership of my pre-existing tools, libraries, frameworks and know-how.\n\n- Finally, the relevant clause ties the $90,000 payment to the Client's acceptance of the Application and the upload of the RC1 version, but sets no deadline, so the payment date depends entirely on an event within the Client's control. Could we add that the $90,000 is payable within 30 days of the RC1 version being delivered and uploaded, or within 15 days of written acceptance, whichever comes first, and that if no written acceptance or written list of defects is provided within 15 days of delivery the Application is deemed accepted and the invoice becomes due?\n\nThanks very much for looking at these, and I am happy to talk any of them through if that is easier. Kind regards,"
+   }
+  }
+ ],
+ "dropped": []
+}

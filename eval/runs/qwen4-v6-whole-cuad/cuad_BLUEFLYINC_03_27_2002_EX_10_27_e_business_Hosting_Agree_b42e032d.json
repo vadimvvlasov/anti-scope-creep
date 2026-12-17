@@ -1,0 +1,79 @@
+{
+ "id": "cuad:BLUEFLYINC_03_27_2002-EX-10.27-e-business Hosting Agreement",
+ "chars": 37351,
+ "findings": [
+  {
+   "category": "ip_transfer_before_payment",
+   "risk_level": "high",
+   "quoted_text": "Type I Materials are those, created during the Service performance period,       in which Customer will have all right, title, and interest (including       ownership of copyright).",
+   "start": 14141,
+   "end": 14322
+  },
+  {
+   "category": "uncapped_liability",
+   "risk_level": "medium",
+   "quoted_text": "Regardless of the basis on which Customer is entitled to claim damages from IBM (including fundamental breach, negligence, misrepresentation, or other contract or tort claim), IBM is liable for no more than:\n\na.    indemnification payments as provided in Section 8.1;\n\nb.    damages for bodily injury (including death) and damage to real property       and tangible personal property; and\n\nc.    the amount of any other actual direct damages, up to the greater of       $100,000 or the charges paid by Customer to IBM for the Services in the       twelve (12) months immediately preceding the accrual of the first claim       related to the Services.",
+   "start": 20201,
+   "end": 20851
+  },
+  {
+   "category": "one_sided_termination",
+   "risk_level": "low",
+   "quoted_text": "Customer may terminate this Agreement (including all Service Option Attachments) or any Service Option Attachment (with the exception of any Service Option Attachment that is a prerequisite for the provision of Services under a non-terminated Service Option Attachment) for convenience at the end of any calendar month by:\n\na.    providing at least one month's prior written notice to IBM; and\n\nb.    paying the applicable early termination charges, if any, specified in       Attachment A and applicable Service Option Attachments.",
+   "start": 7027,
+   "end": 7559
+  }
+ ],
+ "email": true,
+ "seconds": 82.6,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 16713,
+   "prompt_tokens": 9179,
+   "output_tokens": 7534,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 74.06,
+   "content": {
+    "findings": [
+     {
+      "category": "ip_transfer_before_payment",
+      "risk_level": "high",
+      "quoted_text": "Type I Materials are those, created during the Service performance period,       in which Customer will have all right, title, and interest (including       ownership of copyright).",
+      "explanation": "Anything you create during the project that is classified as Type I belongs to the Customer from the moment it is made, with no link to payment. If the Customer stops paying or disputes invoices, the work you produced is already theirs.",
+      "suggested_change": "Type I Materials are those created during the Service performance period in which the Client will have all right, title, and interest (including ownership of copyright) upon the Client's payment in full of all charges for those Materials."
+     },
+     {
+      "category": "uncapped_liability",
+      "risk_level": "medium",
+      "quoted_text": "Regardless of the basis on which Customer is entitled to claim damages from IBM (including fundamental breach, negligence, misrepresentation, or other contract or tort claim), IBM is liable for no more than:\n\na.    indemnification payments as provided in Section 8.1;\n\nb.    damages for bodily injury (including death) and damage to real property       and tangible personal property; and\n\nc.    the amount of any other actual direct damages, up to the greater of       $100,000 or the charges paid by Customer to IBM for the Services in the twelve (12) months immediately preceding the accrual of the first claim related to the Services.",
+      "explanation": "Your money limit only covers 'other actual direct damages'. Your duty to pay third-party infringement claims and settlements under Section 8.1 sits outside that limit and has no ceiling of its own, so a single large claim could cost far more than a year of fees.",
+      "suggested_change": "Regardless of the basis on which Customer is entitled to claim damages from IBM (including fundamental breach, negligence, misrepresentation, or other contract or tort claim), IBM's total liability, including indemnification payments under Section 8.1, damages for bodily injury and damage to real and tangible personal property, and all other actual direct damages, will not exceed the greater of $100,000 or the charges paid by Customer to IBM for the Services in the twelve (12) months immediately preceding the accrual of the first claim related to the Services."
+     },
+     {
+      "category": "one_sided_termination",
+      "risk_level": "low",
+      "quoted_text": "Customer may terminate this Agreement (including all Service Option Attachments) or any Service Option Attachment (with the exception of any Service Option Attachment that is a prerequisite for the provision of Services under a non-terminated Service Option Attachment) for convenience at the end of any calendar month by:\n\na.    providing at least one month's prior written notice to IBM; and\n\nb.    paying the applicable early termination charges, if any, specified in       Attachment A and applicable Service Option Attachments.",
+      "explanation": "Only the Customer can walk away for convenience; you have no matching right. You are only guaranteed amounts already accrued, and the early termination payment applies only 'if any' charges are set out in an attachment, so capacity and costs you have already committed may never be recovered.",
+      "suggested_change": "Either party may terminate this Agreement (including all Service Option Attachments) or any Service Option Attachment for convenience at the end of any calendar month by providing at least one month's prior written notice to the other party, and upon such termination the Client will pay all charges accrued through the effective date of termination together with any early termination charges and costs already committed for the terminated Service Option Attachment."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "client_email",
+   "tokens": 1713,
+   "prompt_tokens": 842,
+   "output_tokens": 871,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 8.53,
+   "content": {
+    "subject": "Proposed changes to the agreement",
+    "body": "Hello,\n\nThank you for sending the agreement over — I've read through it and it looks close to right. Before signing, I'd like to raise two points, each with a suggested revision:\n\n- The relevant clause assigns all right, title and interest in the Type I Materials to the Client from the moment they are created, with no link to payment. As written, if an invoice were disputed or unpaid, the work already produced would still belong to the Client. I'd suggest adding that the Client receives those rights upon payment in full of all charges for those Materials, so that the transfer of rights and payment stay connected.\n- The relevant clause on liability caps damages for bodily injury, damage to property and other actual direct damages, but the obligation to cover third-party infringement claims and settlements sits outside that cap and has no ceiling of its own, so one large claim could exceed a full year of fees. I'd suggest restating the relevant clause so that total liability — including those indemnification payments, bodily injury and property damage, and all other actual direct damages — remains within the same limit: the greater of $100,000 or the charges paid for the Services in the twelve months immediately preceding the first claim.\n\nNeither change is meant to alter the scope of the work, and I'm happy to discuss either of them if that's easier. Thanks again for the opportunity.\n\nBest regards"
+   }
+  }
+ ],
+ "dropped": []
+}

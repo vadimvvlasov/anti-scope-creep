@@ -1,0 +1,38 @@
+{
+ "id": "cuad:INTERSECTENT,INC_05_11_2020-EX-10.1-SUPPLY AGREEMENT",
+ "chars": 37970,
+ "findings": [
+  {
+   "category": "scope_creep",
+   "risk_level": "low",
+   "quoted_text": "Any additional submissions, technical work, documents, data or materials requested by INTERSECT may be chargeable by HOVIONE.",
+   "start": 5419,
+   "end": 5544
+  }
+ ],
+ "email": false,
+ "seconds": 38.9,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 13529,
+   "prompt_tokens": 10221,
+   "output_tokens": 3308,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 38.86,
+   "content": {
+    "findings": [
+     {
+      "category": "scope_creep",
+      "risk_level": "low",
+      "quoted_text": "Any additional submissions, technical work, documents, data or materials requested by [PARTY_A] may be chargeable by [PARTY_B].",
+      "explanation": "When you are asked for extra regulatory submissions, technical work, documents, data or materials, the clause only says these \"may be chargeable,\" so the buyer can dispute or refuse to pay for the extra work you take on. There is no written change order with a set price that guarantees you get paid for additional work.",
+      "suggested_change": "Any additional submissions, technical work, documents, data or materials requested by the Client beyond those expressly required under this Agreement shall be performed only upon a written change order signed by both Parties that sets out the additional work and the fees payable for it, and the Client shall pay such fees in accordance with the payment terms of this Agreement."
+     }
+    ]
+   }
+  }
+ ],
+ "dropped": []
+}

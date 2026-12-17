@@ -1,0 +1,66 @@
+{
+ "id": "freelance:M6",
+ "chars": 19479,
+ "findings": [
+  {
+   "category": "scope_creep",
+   "risk_level": "low",
+   "quoted_text": "Any material change to scope, assumptions, dependencies, technical requirements, or delivery sequence should be documented in writing. A change request may describe additional fees, revised dates, or other effects before the changed work begins.",
+   "start": 2001,
+   "end": 2246
+  },
+  {
+   "category": "one_sided_termination",
+   "risk_level": "low",
+   "quoted_text": "Client may terminate for convenience upon 20 days' written notice, subject to payment of fees for Services properly performed through the effective termination date. Contractor may terminate only for Client's material breach under Section 12.1.",
+   "start": 9026,
+   "end": 9270
+  },
+  {
+   "category": "unfavorable_payment_terms",
+   "risk_level": "low",
+   "quoted_text": "Invoices are payable Net 40.",
+   "start": 3790,
+   "end": 3818
+  }
+ ],
+ "email": false,
+ "seconds": 24.2,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 8983,
+   "prompt_tokens": 5896,
+   "output_tokens": 3087,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 24.11,
+   "content": {
+    "findings": [
+     {
+      "category": "scope_creep",
+      "risk_level": "low",
+      "quoted_text": "Any material change to scope, assumptions, dependencies, technical requirements, or delivery sequence should be documented in writing. A change request may describe additional fees, revised dates, or other effects before the changed work begins.",
+      "explanation": "Changes are only \"should\" be documented, and a change request only \"may\" include extra fees, so the Client could ask for extra work through a change request that carries no extra payment. Because payment for changed work is optional wording rather than a requirement, you may end up doing added work for nothing.",
+      "suggested_change": "Any material change to scope, assumptions, dependencies, technical requirements, or delivery sequence shall be documented in a written change request that states the additional fees and any revised delivery dates, and Contractor shall have no obligation to perform the changed work until the change request has been signed by both parties and the additional fees agreed."
+     },
+     {
+      "category": "one_sided_termination",
+      "risk_level": "low",
+      "quoted_text": "Client may terminate for convenience upon 20 days' written notice, subject to payment of fees for Services properly performed through the effective termination date. Contractor may terminate only for Client's material breach under Section 12.1.",
+      "explanation": "Only the Client can walk away from the project without a reason; you can end the agreement only if the Client materially breaches. You are paid for work properly performed, but you have no equivalent exit and nothing covers capacity you have already reserved or costs committed for the remaining milestones.",
+      "suggested_change": "Either party may terminate this Agreement for convenience upon 20 days' written notice, and the Client will pay the Contractor for all Services properly performed and costs irrevocably committed through the effective date of termination."
+     },
+     {
+      "category": "unfavorable_payment_terms",
+      "risk_level": "low",
+      "quoted_text": "Invoices are payable Net 40.",
+      "explanation": "Invoices are paid 40 days after they are issued, which is longer than 30 days and delays your cash flow on each milestone.",
+      "suggested_change": "Invoices are payable Net 30."
+     }
+    ]
+   }
+  }
+ ],
+ "dropped": []
+}

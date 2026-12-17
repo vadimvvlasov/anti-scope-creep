@@ -1,0 +1,79 @@
+{
+ "id": "cuad:MEDALISTDIVERSIFIEDREIT,INC_05_18_2020-EX-10.1-CONSULTING AGREEMENT",
+ "chars": 24315,
+ "findings": [
+  {
+   "category": "unlimited_revisions",
+   "risk_level": "high",
+   "quoted_text": "Completeness of work product shall be determined by REIT in its sole discretion, and CONSULTANT agrees to make all revisions, additions, deletions or alterations as requested by the Company.",
+   "start": 2448,
+   "end": 2638
+  },
+  {
+   "category": "scope_creep",
+   "risk_level": "high",
+   "quoted_text": "Completeness of work product shall be determined by REIT in its sole discretion, and CONSULTANT agrees to make all revisions, additions, deletions or alterations as requested by the Company. No other fees and/or expenses will be paid to CONSULTANT, unless such fees and/or expenses have been approved in advance by the appropriate Company executive.",
+   "start": 2448,
+   "end": 2797
+  },
+  {
+   "category": "ip_transfer_before_payment",
+   "risk_level": "high",
+   "quoted_text": "CONSULTANT acknowledges that CONSULTANT's rights in all discoveries, concepts, ideas, inventions, innovations, improvements, developments, methods, designs, analyses, drawings, reports, patent applications, copyrightable work and mask work (whether or not including any Proprietary Information) and all registrations or applications related thereto, all other proprietary information and all similar or related information (whether or not patentable) which relate to the Company's actual or anticipated business, research and development or existing or future products or services and which were or are conceived, developed, contributed to or made or reduced to practice by CONSULTANT (whether alone or jointly with others) while under contract with the Company, whether before or after the date of this Agreement (\"Work Product\"), belong to the Company.",
+   "start": 5822,
+   "end": 6676
+  }
+ ],
+ "email": true,
+ "seconds": 40.8,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 9760,
+   "prompt_tokens": 6841,
+   "output_tokens": 2919,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 31.61,
+   "content": {
+    "findings": [
+     {
+      "category": "unlimited_revisions",
+      "risk_level": "high",
+      "quoted_text": "Completeness of work product shall be determined by REIT in its sole discretion, and CONSULTANT agrees to make all revisions, additions, deletions or alterations as requested by the Company.",
+      "explanation": "The Company alone decides when your work is finished, and you must keep making changes it asks for with no stated limit on the number of rounds. You could be pulled into endless revision cycles for the same fixed monthly fee.",
+      "suggested_change": "REIT may request up to two rounds of revisions to each deliverable at no additional charge, and any further revisions or changes requested by the Client shall be performed under a written change order specifying the additional fees and schedule."
+     },
+     {
+      "category": "scope_creep",
+      "risk_level": "high",
+      "quoted_text": "Completeness of work product shall be determined by REIT in its sole discretion, and CONSULTANT agrees to make all revisions, additions, deletions or alterations as requested by the Company. No other fees and/or expenses will be paid to CONSULTANT, unless such fees and/or expenses have been approved in advance by the appropriate Company executive.",
+      "explanation": "You must take on any added or altered work the Company asks for, and the agreement provides no change-order mechanism that automatically pays you extra for it. Additional work is only paid if a Company executive chooses to approve it in advance.",
+      "suggested_change": "CONSULTANT will perform the services described in the attached Statement of Work, and any additional or changed services requested by the Client shall be set out in a written change order signed by both Parties stating the additional scope, the additional fees and any revised schedule before the additional work is performed."
+     },
+     {
+      "category": "ip_transfer_before_payment",
+      "risk_level": "high",
+      "quoted_text": "CONSULTANT acknowledges that CONSULTANT's rights in all discoveries, concepts, ideas, inventions, innovations, improvements, developments, methods, designs, analyses, drawings, reports, patent applications, copyrightable work and mask work (whether or not including any Proprietary Information) and all registrations or applications related thereto, all other proprietary information and all similar or related information (whether or not patentable) which relate to the Company's actual or anticipated business, research and development or existing or future products or services and which were or are conceived, developed, contributed to or made or reduced to practice by CONSULTANT (whether alone or jointly with others) while under contract with the Company, whether before or after the date of this Agreement (\"Work Product\"), belong to the Company.",
+      "explanation": "Everything you create while under this agreement becomes the Company's property the moment you make it, with no link to your being paid. Section 6 also treats your work as \"work made for hire\" and includes a present assignment, so you lose ownership even if the Company never pays the fees.",
+      "suggested_change": "CONSULTANT retains ownership of all Work Product, and each item of Work Product shall be assigned to the Client only upon the Client's payment in full of the fees for that item of Work Product; the Client is granted a license to use any Work Product until such payment is received."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "client_email",
+   "tokens": 1880,
+   "prompt_tokens": 1003,
+   "output_tokens": 877,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 9.19,
+   "content": {
+    "subject": "Proposed changes to the agreement",
+    "body": "Hello,\n\nThank you for sending the agreement over — it looks good overall, and I'm keen to get started. Before signing, there are three points in the relevant clauses I'd like to raise and suggest a small change for:\n\n- The relevant clause says that completeness of the work product is determined by the client's sole discretion and that I will make all revisions, additions, deletions or alterations requested. As written, the client alone decides when the work is finished, and I would keep making changes on request with no stated limit, which could lead to unlimited revision cycles for the same fixed fee. I'd suggest amending it so that the client may request up to two rounds of revisions to each deliverable at no additional charge, and any further revisions or changes requested by the client are carried out under a written change order specifying the additional fees and schedule.\n\n- A later part of the relevant clause provides that no other fees or expenses are payable to me unless approved in advance by an appropriate client executive. In practice this means any added or changed work would only be paid for if someone chooses to approve it beforehand, with no automatic route for extra work. I'd suggest wording it so that I perform the services described in the attached Statement of Work, and any additional or changed services requested by the client are set out in a written change order signed by both parties — stating the additional scope, the additional fees and any revised schedule — before that additional work is performed.\n\n- The relevant clause on intellectual property states that all discoveries, concepts, ideas, inventions, designs, reports and similar work product relating to the client's business belong to the client, including work made during the term whether or not connected to the deliverables, and there is no link to payment. As drafted, ownership passes on creation even if fees are unpaid. I'd suggest that I retain ownership of each item of work product and that it is assigned to the client only upon payment in full of the fees for that item, with the client granted a licence to use the work product in the meantime.\n\nNone of these are meant to slow things down — I just want the agreement to reflect how we'll actually work together. Happy to jump on a quick call if that's easier. Thanks very much for considering, and I look forward to your thoughts.\n\nKind regards,"
+   }
+  }
+ ],
+ "dropped": []
+}

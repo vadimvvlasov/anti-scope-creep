@@ -1,0 +1,51 @@
+{
+ "id": "cuad:PhoenixNewMediaLtd_20110421_F-1_EX-10.17_6958322_EX-10.17_Content License Agreement",
+ "chars": 25060,
+ "findings": [
+  {
+   "category": "scope_creep",
+   "risk_level": "high",
+   "quoted_text": "If the Program  Content required by Party B is beyond that listed on Exhibit 1, as updated from time to time, Party B shall send its written request to  Party A promptly and the latter shall license the Program Content described in the preceding phrase to Party B to the extent it has power  to do so in accordance with this Agreement.",
+   "start": 7861,
+   "end": 8196
+  }
+ ],
+ "email": true,
+ "seconds": 48.7,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 11156,
+   "prompt_tokens": 7400,
+   "output_tokens": 3756,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 42.36,
+   "content": {
+    "findings": [
+     {
+      "category": "scope_creep",
+      "risk_level": "high",
+      "quoted_text": "If the Program  Content required by Party B is beyond that listed on Exhibit 1, as updated from time to time, Party B shall send its written request to Party A promptly and the latter shall license the Program Content described in the preceding phrase to Party B to the extent it has power  to do so in accordance with this Agreement.",
+      "explanation": "If Party B wants programs that are not on the Exhibit 1 list, you are obliged to license them once you have the rights, and this clause sets no extra fee for them. That means Party B can ask for more content than the agreed scope while still paying only the original service fee.",
+      "suggested_change": "If the Program Content required by Party B is beyond that listed on Exhibit 1, as updated from time to time, Party B shall send its written request to Party A promptly and the Parties shall first agree in writing on the scope, fees and delivery terms for such additional Program Content, whereupon Party A shall license such Program Content to Party B to the extent Party A has the power to do so in accordance with this Agreement."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "client_email",
+   "tokens": 1243,
+   "prompt_tokens": 594,
+   "output_tokens": 649,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 6.27,
+   "content": {
+    "subject": "Proposed changes to the agreement",
+    "body": "Hello,\n\nThank you for sending the agreement across — I've had a look through it and there's just one point I'd like to raise before signing.\n\n- In the relevant clause, the agreement provides that if any Program Content outside the Exhibit 1 list is requested, it will simply be licensed once the rights are available, with no additional fee attached. In plain terms, that allows the scope to grow beyond what we agreed without any adjustment to the price. I'd suggest amending the clause so that any extra content is agreed in writing first — covering scope, fees and delivery terms — and only then licensed where the rights are available. The revised wording could read: \"If the Program Content required by Party B is beyond that listed on Exhibit 1, as updated from time to time, Party B shall send its written request to Party A promptly and the Parties shall first agree in writing on the scope, fees and delivery terms for such additional Program Content, whereupon Party A shall license such Program Content to Party B to the extent Party A has the power to do so in accordance with this Agreement.\"\n\nOf course I'm happy to talk it through if a quick call is easier. Thanks very much for your understanding, and I look forward to getting started."
+   }
+  }
+ ],
+ "dropped": []
+}

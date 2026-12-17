@@ -1,0 +1,79 @@
+{
+ "id": "cuad:PAXMEDICA,INC_07_02_2020-EX-10.12-Master Service Agreement",
+ "chars": 16792,
+ "findings": [
+  {
+   "category": "ip_transfer_before_payment",
+   "risk_level": "high",
+   "quoted_text": "(b) that all deliverables and work products in the form of works of authorship developed by CRO in the performance of Services under this Agreement shall be deemed works made for hire, and shall belong fully and exclusively to Client; and that if by operation of law such deliverables or work products are not works made for hire, CRO agrees to, and does hereby, assign to Client all right, title, and interest in such deliverables or work product, including all copyrights therein;",
+   "start": 9350,
+   "end": 9832
+  },
+  {
+   "category": "uncapped_liability",
+   "risk_level": "medium",
+   "quoted_text": "Notwithstanding any other provision of this Agreement, each party's total liability in respect of damages under this Agreement, any regulation or common law shall be limited to the sum of all amounts received from Client in terms of this Agreement; provided, however, that this limitation shall not apply with respect to any claims arising out of or relating to clause 6 (Inventions and Proprietary Information), indemnification obligations or damages arising from a party's gross negligence or willful misconduct.",
+   "start": 6742,
+   "end": 7256
+  },
+  {
+   "category": "one_sided_termination",
+   "risk_level": "low",
+   "quoted_text": "Client may terminate this Agreement on thirty (30) days written notice without cause.",
+   "start": 4137,
+   "end": 4222
+  }
+ ],
+ "email": true,
+ "seconds": 46.3,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 9811,
+   "prompt_tokens": 5748,
+   "output_tokens": 4063,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 40.15,
+   "content": {
+    "findings": [
+     {
+      "category": "ip_transfer_before_payment",
+      "risk_level": "high",
+      "quoted_text": "(b) that all deliverables and work products in the form of works of authorship developed by [PARTY_A] in the performance of Services under this Agreement shall be deemed works made for hire, and shall belong fully and exclusively to Client; and that if by operation of law such deliverables or work products are not works made for hire, [PARTY_A] agrees to, and does hereby, assign to Client all right, title, and interest in such deliverables or work product, including all copyrights therein;",
+      "explanation": "Everything you produce under the Services is declared to be the Client's property from the moment you create it, and you assign it outright. Nothing ties this to payment, so the Client owns your work even if it never pays the milestone fees.",
+      "suggested_change": "All deliverables and work products developed by the Contractor in the performance of the Services shall become the exclusive property of the Client upon the Contractor's receipt of full payment of all fees invoiced in respect of those deliverables, and the Contractor assigns all right, title and interest in them to the Client on that date; the Contractor retains ownership of its pre-existing materials, tools, templates and know-how."
+     },
+     {
+      "category": "uncapped_liability",
+      "risk_level": "medium",
+      "quoted_text": "Notwithstanding any other provision of this Agreement, each party's total liability in respect of damages under this Agreement, any regulation or common law shall be limited to the sum of all amounts received from Client in terms of this Agreement; provided, however, that this limitation shall not apply with respect to any claims arising out of or relating to clause 6 (Inventions and Proprietary Information), indemnification obligations or damages arising from a party's gross negligence or willful misconduct.",
+      "explanation": "Your overall liability is capped at the fees received, but claims under the inventions and proprietary information clause and your indemnity obligations are pulled out of that cap with no separate ceiling. That means your exposure on the largest claims is unlimited.",
+      "suggested_change": "Notwithstanding any other provision of this Agreement, each party's total liability in respect of damages arising under this Agreement shall be limited to the total fees paid or payable to the Contractor under this Agreement, and this limitation shall apply to all claims, including claims under clause 6, indemnification obligations and damages arising from a party's gross negligence or willful misconduct, except to the extent that a limitation cannot be imposed by law."
+     },
+     {
+      "category": "one_sided_termination",
+      "risk_level": "low",
+      "quoted_text": "Client may terminate this Agreement on thirty (30) days written notice without cause.",
+      "explanation": "Only the Client can walk away from the agreement for no reason; you can only end it for breach, insolvency or a conflict situation. You do get paid for work done and committed costs, so this is a limited imbalance in exit rights.",
+      "suggested_change": "Either party may terminate this Agreement without cause on thirty (30) days written notice to the other party, and in the event of such termination the Client shall pay all sums owing to the Contractor for work performed up to the effective date of termination, together with all reasonable and necessary costs incurred or committed in connection with the termination."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "client_email",
+   "tokens": 1490,
+   "prompt_tokens": 866,
+   "output_tokens": 624,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 6.12,
+   "content": {
+    "subject": "Proposed changes to the agreement",
+    "body": "Hello,\n\nThank you for sending the agreement over. Before signing, I would like to raise two points and suggest some wording adjustments for your consideration:\n\n- The relevant clause provides that all deliverables and work products are treated as the Client's property from the moment they are created, with an outright assignment of all rights, including copyrights. As drafted, ownership transfers regardless of whether the related fees are ever paid. I would suggest that all deliverables and work products developed by the Contractor in the performance of the Services become the exclusive property of the Client upon the Contractor's receipt of full payment of all fees invoiced in respect of those deliverables, and that the Contractor assigns all right, title and interest in them to the Client on that date. I would also like to add that the Contractor retains ownership of its pre-existing materials, tools, templates and know-how.\n\n- The relevant clause limits each party's total liability to the amounts received from the Client, but then carves out claims under the inventions and proprietary information clause, indemnification obligations, and damages arising from gross negligence or willful misconduct. That leaves those categories without any ceiling at all. I would suggest that each party's total liability in respect of damages arising under the agreement be limited to the total fees paid or payable to the Contractor under the agreement, and that this limitation apply to all claims, including claims under clause 6, indemnification obligations and damages arising from a party's gross negligence or willful misconduct, except to the extent that a limitation cannot be imposed by law.\n\nNeither change is intended to shift anything away from the agreed scope of work; I am simply looking to make the allocation of ownership and liability clearer for both sides. I am happy to discuss either point by phone if that is easier, and I look forward to finalising the agreement.\n\nThanks very much,\n"
+   }
+  }
+ ],
+ "dropped": []
+}

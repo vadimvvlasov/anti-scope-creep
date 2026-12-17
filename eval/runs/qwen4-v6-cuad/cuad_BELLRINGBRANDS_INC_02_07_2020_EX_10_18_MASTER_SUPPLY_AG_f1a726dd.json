@@ -1,0 +1,100 @@
+{
+ "id": "cuad:BELLRINGBRANDS,INC_02_07_2020-EX-10.18-MASTER SUPPLY AGREEMENT",
+ "chars": 37876,
+ "findings": [
+  {
+   "category": "uncapped_liability",
+   "risk_level": "medium",
+   "quoted_text": "9.1.1 The Liability Cap will not apply to any (1) material confidentiality breach under Section 5, and/or (2) indemnification obligations under Section 7.1.",
+   "start": 28030,
+   "end": 28186
+  }
+ ],
+ "email": true,
+ "seconds": 63.5,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 5283,
+   "prompt_tokens": 4082,
+   "output_tokens": 1201,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 14.32,
+   "content": {
+    "findings": []
+   }
+  },
+  {
+   "schema": "contract_findings",
+   "tokens": 5718,
+   "prompt_tokens": 4185,
+   "output_tokens": 1533,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 18.24,
+   "content": {
+    "findings": []
+   }
+  },
+  {
+   "schema": "contract_findings",
+   "tokens": 6211,
+   "prompt_tokens": 4483,
+   "output_tokens": 1728,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 19.68,
+   "content": {
+    "findings": [
+     {
+      "category": "uncapped_liability",
+      "risk_level": "medium",
+      "quoted_text": "9.1.1 The Liability Cap will not apply to any (1) material confidentiality breach under Section 5, and/or (2) indemnification obligations under Section 7.1.",
+      "explanation": "Your broad duty to defend and indemnify the client for third-party claims is carved out of the liability cap, so your total exposure for those claims has no ceiling, even though other claims are capped. Confidentiality and gross negligence carve-outs are normal, but an uncapped indemnity is not.",
+      "suggested_change": "9.1.1 The Liability Cap will not apply to a material confidentiality breach under Section 5, and each Party's indemnification obligations under Section 7 will remain subject to the Liability Cap."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "contract_findings",
+   "tokens": 2999,
+   "prompt_tokens": 2902,
+   "output_tokens": 97,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 2.69,
+   "content": {
+    "findings": []
+   }
+  },
+  {
+   "schema": "client_email",
+   "tokens": 818,
+   "prompt_tokens": 519,
+   "output_tokens": 299,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 3.23,
+   "content": {
+    "subject": "Proposed changes to the agreement",
+    "body": "Dear [PERSON_1],\n\nThank you for sending the agreement over. It looks largely in order, but I would like to raise one point before signing:\n\n- The relevant clause currently removes the liability cap for two categories of claims: material confidentiality breaches and indemnification obligations. In plain English, this means that if a third party brings a claim that I would be asked to defend or indemnify against, my exposure on that claim would be unlimited, even though other claims under the agreement are capped. Carve-outs for confidentiality are standard, but leaving indemnification uncapped is unusual. I would suggest revising the clause so that the liability cap does not apply to a material confidentiality breach under Section 5, while each party's indemnification obligations under Section 7 remain subject to the liability cap. This keeps the protection you need in both directions while giving both sides a predictable limit.\n\nHappy to discuss this on a quick call if that is easier. Thanks very much for considering it.\n\nBest regards"
+   }
+  },
+  {
+   "schema": "client_email",
+   "tokens": 1080,
+   "prompt_tokens": 519,
+   "output_tokens": 561,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 5.31,
+   "content": {
+    "subject": "Proposed changes to the agreement",
+    "body": "Hi,\n\nThank you for sending the agreement over. I'm keen to move ahead, and before signing I'd like to raise one point on the relevant clause.\n\n- Clause 9.1.1 keeps indemnification obligations under Section 7.1 outside the liability cap, while other claims are capped. In plain terms, that means the protection the cap provides would not apply to third-party claims I would have to defend and indemnify you against, so my exposure on those claims would be open-ended. I'd suggest limiting the exclusion to a material confidentiality breach under Section 5 and keeping each party's indemnification obligations under Section 7 subject to the liability cap, so the cap applies consistently to both sides.\n\nHappy to talk it through on a call if that's easier. Thanks again, and I'm looking forward to getting started.\n\nBest regards,"
+   }
+  }
+ ],
+ "dropped": []
+}

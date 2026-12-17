@@ -1,0 +1,51 @@
+{
+ "id": "cuad:IMAGEWARESYSTEMSINC_12_20_1999-EX-10.22-MAINTENANCE AGREEMENT",
+ "chars": 21778,
+ "findings": [
+  {
+   "category": "ip_transfer_before_payment",
+   "risk_level": "high",
+   "quoted_text": "(c)  give title to all modifications and improvements to the PSS           Software which XIMAGE generally makes available to its other           customers (at no additional Charge) under standard software           maintenance agreements relating to the Software.",
+   "start": 6173,
+   "end": 6437
+  }
+ ],
+ "email": true,
+ "seconds": 54.0,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 10576,
+   "prompt_tokens": 6263,
+   "output_tokens": 4313,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 48.28,
+   "content": {
+    "findings": [
+     {
+      "category": "ip_transfer_before_payment",
+      "risk_level": "high",
+      "quoted_text": "(c)  give title to all modifications and improvements to the PSS Software which XIMAGE generally makes available to its other customers (at no additional Charge) under standard software maintenance agreements relating to the Software.",
+      "explanation": "You have to hand over ownership of the software modifications and improvements you develop, and nothing ties that transfer to the client paying you. If the client stops paying or falls into arrears, it can still own your improvements.",
+      "suggested_change": "XIMAGE shall provide MORPHO with title to all modifications and improvements to the Program that XIMAGE generally makes available to its other customers under standard software maintenance agreements, provided that this transfer takes effect only once all charges due for the modifications and improvements and under this Agreement have been paid in full; until then, such modifications and improvements remain the property of XIMAGE."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "client_email",
+   "tokens": 1091,
+   "prompt_tokens": 538,
+   "output_tokens": 553,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 5.69,
+   "content": {
+    "subject": "Proposed changes to the agreement",
+    "body": "Hi,\n\nThanks for sending the agreement across — I've read through it and I'm happy with most of it. Before signing, there's one point in the relevant clause I'd like to raise:\n\n- The clause currently passes ownership of all modifications and improvements to the software to the client, without any connection to payment. In plain terms, that means if any fees were unpaid or overdue, the client could still end up owning the improvements. I'd suggest making the transfer conditional: title to those modifications and improvements would pass only once all charges due for them, and under the agreement, have been paid in full, and until then they would remain the property of the freelancer. This keeps the arrangement fair for both sides without changing anything else in the clause.\n\nThat's my only request — everything else looks good to me. Let me know if you'd like to talk it through, and I'll get it signed straight away otherwise.\n\nThanks again,\n\n"
+   }
+  }
+ ],
+ "dropped": []
+}

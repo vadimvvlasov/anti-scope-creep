@@ -1,0 +1,65 @@
+{
+ "id": "freelance:P1",
+ "chars": 19386,
+ "findings": [
+  {
+   "category": "scope_creep",
+   "risk_level": "high",
+   "quoted_text": "Any material change to scope, assumptions, dependencies, technical requirements, or delivery sequence should be documented in writing. A change request may describe additional fees, revised dates, or other effects before the changed work begins.",
+   "start": 2021,
+   "end": 2266
+  },
+  {
+   "category": "unfavorable_payment_terms",
+   "risk_level": "high",
+   "quoted_text": "Invoices are payable Net 90.",
+   "start": 3810,
+   "end": 3838
+  }
+ ],
+ "email": true,
+ "seconds": 22.1,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 8414,
+   "prompt_tokens": 5891,
+   "output_tokens": 2523,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 17.52,
+   "content": {
+    "findings": [
+     {
+      "category": "scope_creep",
+      "risk_level": "high",
+      "quoted_text": "Any material change to scope, assumptions, dependencies, technical requirements, or delivery sequence should be documented in writing. A change request may describe additional fees, revised dates, or other effects before the changed work begins.",
+      "explanation": "The change clause only says changes \"should\" be written down and that a change request \"may\" set extra fees, so nothing obliges the Client to pay for extra or changed work. You could be asked to do additional work with no guaranteed additional payment unless you negotiate a price yourself.",
+      "suggested_change": "Any change to scope, assumptions, dependencies, technical requirements, or delivery sequence shall be documented in a written change request approved by both parties stating any additional fees and revised delivery dates, and the Contractor shall not be required to perform the changed work until that change request is signed."
+     },
+     {
+      "category": "unfavorable_payment_terms",
+      "risk_level": "high",
+      "quoted_text": "Invoices are payable Net 90.",
+      "explanation": "You wait up to three months after invoicing to be paid, which ties up your cash and pushes the payment risk onto you. A payment period this long is far beyond the normal 30-day term.",
+      "suggested_change": "Invoices are payable within 30 days of the invoice date."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "client_email",
+   "tokens": 1328,
+   "prompt_tokens": 628,
+   "output_tokens": 700,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 4.49,
+   "content": {
+    "subject": "Proposed changes to the agreement",
+    "body": "Hello,\n\nThank you for sending the agreement over — I'm happy with most of it and keen to move forward. Before signing, there are two points I'd like to raise, each with a suggested adjustment:\n\n- The relevant clause on changes says that changes \"should\" be recorded in writing and that a change request \"may\" set out additional fees. As written, this leaves it open to be asked to take on extra or altered work without any firm commitment that it will be paid for. I'd suggest making the process binding: \"Any change to scope, assumptions, dependencies, technical requirements, or delivery sequence shall be documented in a written change request approved by both parties stating any additional fees and revised delivery dates, and the Contractor shall not be required to perform the changed work until that change request is signed.\"\n\n- The relevant clause sets invoice payment terms at Net 90, meaning payment can arrive up to three months after invoicing. That is a long period to carry the cash-flow on the project. I'd propose instead: \"Invoices are payable within 30 days of the invoice date.\" I'd also note the related point that any change request should be agreed and priced before the additional work starts.\n\nBoth points are common in this kind of arrangement, and I'm glad to talk either through if something is unclear. Thanks again, and I look forward to hearing your thoughts."
+   }
+  }
+ ],
+ "dropped": []
+}

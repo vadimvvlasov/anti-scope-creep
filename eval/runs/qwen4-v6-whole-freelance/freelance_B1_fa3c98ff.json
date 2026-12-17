@@ -1,0 +1,79 @@
+{
+ "id": "freelance:B1",
+ "chars": 19237,
+ "findings": [
+  {
+   "category": "scope_creep",
+   "risk_level": "high",
+   "quoted_text": "Contractor shall also perform any additional services [CLIENT_NAME] reasonably requests during the Term at no additional charge.",
+   "start": 2001,
+   "end": 2129
+  },
+  {
+   "category": "scope_creep",
+   "risk_level": "medium",
+   "quoted_text": "Requests that introduce new functionality, new content, or a materially different design are performed as part of the Services.",
+   "start": 4690,
+   "end": 4817
+  },
+  {
+   "category": "unlimited_revisions",
+   "risk_level": "high",
+   "quoted_text": "[CLIENT_NAME] may request unlimited revisions until [CLIENT_NAME] is fully satisfied with each Deliverable.",
+   "start": 4823,
+   "end": 4930
+  }
+ ],
+ "email": true,
+ "seconds": 40.5,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 9494,
+   "prompt_tokens": 5852,
+   "output_tokens": 3642,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 33.49,
+   "content": {
+    "findings": [
+     {
+      "category": "scope_creep",
+      "risk_level": "high",
+      "quoted_text": "Contractor shall also perform any additional services [CLIENT_NAME] reasonably requests during the Term at no additional charge.",
+      "explanation": "The Client can ask you to do any extra work during the contract and you must do it for free, and the agreement has no change-order process to price extra work. Your effort can grow well beyond the estimated USD 24,875 with no extra payment.",
+      "suggested_change": "Contractor shall perform additional services requested by the Client only where both parties have signed a written change order describing the additional services and setting the additional fees and any adjusted delivery dates; without a signed change order, Contractor is not obliged to perform the additional services."
+     },
+     {
+      "category": "scope_creep",
+      "risk_level": "medium",
+      "quoted_text": "Requests that introduce new functionality, new content, or a materially different design are performed as part of the Services.",
+      "explanation": "New features, new content or a different design count as ordinary Services rather than extra work, so you must absorb that extra effort within the same fee even though it goes beyond the agreed specifications.",
+      "suggested_change": "Requests that introduce new functionality, new content, or a materially different design fall outside the Services and will be performed only if the parties agree in a written change order on additional fees and any adjusted delivery dates."
+     },
+     {
+      "category": "unlimited_revisions",
+      "risk_level": "high",
+      "quoted_text": "[CLIENT_NAME] may request unlimited revisions until [CLIENT_NAME] is fully satisfied with each Deliverable.",
+      "explanation": "There is no cap on revision rounds, so the Client can keep sending changes until it is personally satisfied and your time and cost on each Deliverable stay open-ended. The commercial schedule repeats \"Revision allowance: unlimited\", confirming there is no limit.",
+      "suggested_change": "Client may request up to two rounds of revisions to each Deliverable, and any further rounds will be performed only where the parties agree in writing on additional fees and delivery dates."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "client_email",
+   "tokens": 1527,
+   "prompt_tokens": 768,
+   "output_tokens": 759,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 6.94,
+   "content": {
+    "subject": "Proposed changes to the agreement",
+    "body": "Hello,\n\nThank you for sending the agreement over. I have read through it carefully and there are three points I would like to raise before signing.\n\n- The relevant clause states that any additional services reasonably requested during the term must be performed at no additional charge. In everyday terms, this means extra work can be requested at any time without any extra payment, and the agreement contains no process for pricing or approving it, so the effort involved can grow well beyond the agreed project estimate. I would suggest amending the relevant clause so that additional services are carried out only where both parties have signed a written change order describing the services and setting the additional fees and any adjusted delivery dates, and that without a signed change order there is no obligation to perform them.\n\n- The relevant clause treats requests that introduce new functionality, new content, or a materially different design as part of the ordinary Services. This means work that goes beyond the agreed specifications would be absorbed within the same fee. I would propose that such requests are described as falling outside the Services, and that they would be undertaken only if the parties agree in a written change order on the additional fees and any adjusted delivery dates.\n\n- The relevant clause allows unlimited revision requests until you are fully satisfied with each Deliverable, and the commercial schedule reflects the same position. In practice this leaves the time and cost of each Deliverable open-ended. I would suggest limiting the clause to two rounds of revisions per Deliverable, with any further rounds carried out where the parties agree in writing on additional fees and delivery dates.\n\nNone of these points change the scope or the value of the work I have agreed to take on; they simply set out how changes would be handled. I am happy to discuss any of them by phone if that is easier, and I look forward to getting started."
+   }
+  }
+ ],
+ "dropped": []
+}
