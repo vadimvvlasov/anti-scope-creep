@@ -1,0 +1,79 @@
+{
+ "id": "freelance:M6",
+ "chars": 19479,
+ "findings": [
+  {
+   "category": "one_sided_termination",
+   "risk_level": "low",
+   "quoted_text": "Client may terminate for convenience upon 20 days' written notice, subject to payment of fees for Services properly performed through the effective termination date. Contractor may terminate only for Client's material breach under Section 12.1.",
+   "start": 9026,
+   "end": 9270
+  },
+  {
+   "category": "unfavorable_payment_terms",
+   "risk_level": "low",
+   "quoted_text": "Invoices are payable Net 40.",
+   "start": 3790,
+   "end": 3818
+  },
+  {
+   "category": "unfavorable_payment_terms",
+   "risk_level": "low",
+   "quoted_text": "Payment period: Net 40",
+   "start": 13072,
+   "end": 13094
+  }
+ ],
+ "email": false,
+ "seconds": 28.1,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 6269,
+   "prompt_tokens": 4385,
+   "output_tokens": 1884,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 14.88,
+   "content": {
+    "findings": [
+     {
+      "category": "one_sided_termination",
+      "risk_level": "low",
+      "quoted_text": "Client may terminate for convenience upon 20 days' written notice, subject to payment of fees for Services properly performed through the effective termination date. Contractor may terminate only for Client's material breach under Section 12.1.",
+      "explanation": "Only you are locked in: the Client can walk away whenever it likes with 20 days' notice, while you can only walk away if the Client materially breaches. You do get paid for work done, so this is a lower-level imbalance, but you cannot exit a project that is going badly for non-payment-related reasons.",
+      "suggested_change": "Either party may terminate this Agreement for convenience upon 20 days' written notice, and the Client will pay the Contractor all fees for Services properly performed through the effective termination date, together with any approved expenses already committed before that date."
+     },
+     {
+      "category": "unfavorable_payment_terms",
+      "risk_level": "low",
+      "quoted_text": "Invoices are payable Net 40.",
+      "explanation": "You have to wait 40 days from the invoice before payment is due, which is longer than the 30-day norm and stretches your cash flow on each milestone.",
+      "suggested_change": "Invoices are payable Net 30. An invoice that remains unpaid after the due date may accrue interest at 1.0% per month to the extent permitted by applicable law."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "contract_findings",
+   "tokens": 5117,
+   "prompt_tokens": 3550,
+   "output_tokens": 1567,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 13.18,
+   "content": {
+    "findings": [
+     {
+      "category": "unfavorable_payment_terms",
+      "risk_level": "low",
+      "quoted_text": "Payment period: Net 40",
+      "explanation": "Your invoices, including the deposit and the three milestone payments, are payable 40 days after invoice rather than within 30 days. That stretches your cash flow on every payment beyond the normal 30-day window.",
+      "suggested_change": "Payment period: Client shall pay each invoice within thirty (30) days of the invoice date."
+     }
+    ]
+   }
+  }
+ ],
+ "dropped": []
+}

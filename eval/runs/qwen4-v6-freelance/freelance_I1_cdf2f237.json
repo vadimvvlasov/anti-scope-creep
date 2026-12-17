@@ -1,0 +1,91 @@
+{
+ "id": "freelance:I1",
+ "chars": 19463,
+ "findings": [
+  {
+   "category": "one_sided_termination",
+   "risk_level": "high",
+   "quoted_text": "12.2 Client may terminate this Agreement at any time, without notice and without further payment.",
+   "start": 9157,
+   "end": 9254
+  },
+  {
+   "category": "ip_transfer_before_payment",
+   "risk_level": "high",
+   "quoted_text": "6.1 All intellectual property rights in each Deliverable transfer to Client upon delivery.",
+   "start": 5328,
+   "end": 5418
+  },
+  {
+   "category": "scope_creep",
+   "risk_level": "low",
+   "quoted_text": "2.3 Any material change to scope, assumptions, dependencies, technical requirements, or delivery sequence should be documented in writing. A change request may describe additional fees, revised dates, or other effects before the changed work begins.",
+   "start": 2208,
+   "end": 2457
+  }
+ ],
+ "email": true,
+ "seconds": 38.0,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 6831,
+   "prompt_tokens": 4384,
+   "output_tokens": 2447,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 22.5,
+   "content": {
+    "findings": [
+     {
+      "category": "one_sided_termination",
+      "risk_level": "high",
+      "quoted_text": "12.2 Client may terminate this Agreement at any time, without notice and without further payment.",
+      "explanation": "The Client can walk away at any moment, with no notice and no obligation to pay you for work you have already done. You could lose payment for completed milestones and for time already committed to the project.",
+      "suggested_change": "The Client may terminate this Agreement for convenience upon 30 days' prior written notice to the Contractor, and the Client shall pay the Contractor for all Services performed, Deliverables delivered, and costs and commitments incurred up to the effective date of termination."
+     },
+     {
+      "category": "ip_transfer_before_payment",
+      "risk_level": "high",
+      "quoted_text": "6.1 All intellectual property rights in each Deliverable transfer to Client upon delivery.",
+      "explanation": "Ownership of your work passes to the Client the moment you deliver it, even if the related invoice has not been paid. You would have handed over your rights while still owed money, leaving you to chase payment without leverage.",
+      "suggested_change": "All intellectual property rights in each Deliverable transfer to the Client upon payment in full of the fees payable for that Deliverable."
+     },
+     {
+      "category": "scope_creep",
+      "risk_level": "low",
+      "quoted_text": "2.3 Any material change to scope, assumptions, dependencies, technical requirements, or delivery sequence should be documented in writing. A change request may describe additional fees, revised dates, or other effects before the changed work begins.",
+      "explanation": "The change process is optional language (\"should\", \"may\"), so it is not clear that extra work must be documented and priced before you do it. This leaves room for the Client to ask for added work without agreeing to pay for it.",
+      "suggested_change": "Any material change to scope, assumptions, dependencies, technical requirements, or delivery sequence shall be documented in a written change request signed by both parties, which shall state any additional fees and revised delivery dates, and the changed work shall commence only after the change request is signed."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "contract_findings",
+   "tokens": 4808,
+   "prompt_tokens": 3550,
+   "output_tokens": 1258,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 10.74,
+   "content": {
+    "findings": []
+   }
+  },
+  {
+   "schema": "client_email",
+   "tokens": 1127,
+   "prompt_tokens": 605,
+   "output_tokens": 522,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 4.74,
+   "content": {
+    "subject": "Proposed changes to the agreement",
+    "body": "Hello,\n\nThank you for sending the agreement across. I've had a read through and have two suggestions I'd like to raise before signing.\n\n- The relevant clause currently allows termination at any time, without notice and with no further payment. In plain terms, that would leave work already completed and time already committed to the project unpaid. I'd propose that either party may terminate for convenience on 30 days' prior written notice, and that payment covers all services performed, deliverables delivered, and costs and commitments incurred up to the effective date of termination.\n- The relevant clause passes ownership of each deliverable on delivery, which means rights would move over before the related invoice has been settled. I'd propose that intellectual property in each deliverable transfers once the fees payable for that deliverable have been paid in full.\n\nNeither change alters the scope of the work; they're simply about timing and fairness for both sides. I'm happy to talk it through if that's easier, and glad to sign as soon as we've agreed these points.\n\nThanks very much,\n"
+   }
+  }
+ ],
+ "dropped": []
+}

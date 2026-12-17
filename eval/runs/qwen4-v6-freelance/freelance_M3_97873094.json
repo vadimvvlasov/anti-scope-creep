@@ -1,0 +1,106 @@
+{
+ "id": "freelance:M3",
+ "chars": 19600,
+ "findings": [
+  {
+   "category": "unfavorable_payment_terms",
+   "risk_level": "high",
+   "quoted_text": "Invoices are payable within 15 days after Client receives payment from its own customer.",
+   "start": 3790,
+   "end": 3878
+  },
+  {
+   "category": "uncapped_liability",
+   "risk_level": "high",
+   "quoted_text": "Contractor shall be liable for all losses, damages, costs, and claims arising from the Services, without limitation.",
+   "start": 8270,
+   "end": 8386
+  },
+  {
+   "category": "unfavorable_payment_terms",
+   "risk_level": "high",
+   "quoted_text": "Payment period: 15 days after Client is paid by its customer",
+   "start": 13095,
+   "end": 13155
+  },
+  {
+   "category": "unfavorable_payment_terms",
+   "risk_level": "high",
+   "quoted_text": "Payment 15 days after Client is paid by its customer remains the agreed payment period, and the review period is 10 days.",
+   "start": 15417,
+   "end": 15538
+  }
+ ],
+ "email": true,
+ "seconds": 24.7,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 6497,
+   "prompt_tokens": 4386,
+   "output_tokens": 2111,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 14.97,
+   "content": {
+    "findings": [
+     {
+      "category": "unfavorable_payment_terms",
+      "risk_level": "high",
+      "quoted_text": "Invoices are payable within 15 days after Client receives payment from its own customer.",
+      "explanation": "You only get paid once the Client has actually been paid by its own customer, which is outside your control. This means your invoices could be delayed indefinitely, and there is no fixed outside date for payment.",
+      "suggested_change": "Invoices are payable within 30 days after the date the Client receives the invoice."
+     },
+     {
+      "category": "uncapped_liability",
+      "risk_level": "high",
+      "quoted_text": "Contractor shall be liable for all losses, damages, costs, and claims arising from the Services, without limitation.",
+      "explanation": "Your liability for anything connected to the Services is unlimited, while the Client's liability is capped, so a single claim could cost far more than the fees you earn. Your total exposure should be limited to a stated amount.",
+      "suggested_change": "Each party's aggregate liability arising from or relating to this Agreement is capped at USD 35,000, except for liabilities that cannot lawfully be limited."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "contract_findings",
+   "tokens": 3834,
+   "prompt_tokens": 3569,
+   "output_tokens": 265,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 3.13,
+   "content": {
+    "findings": [
+     {
+      "category": "unfavorable_payment_terms",
+      "risk_level": "high",
+      "quoted_text": "Payment period: 15 days after Client is paid by its customer",
+      "explanation": "Your payment is tied to the Client being paid by its own customer, so you could wait indefinitely if that customer never pays, regardless of your own delivery. There is no outside deadline for when you must be paid.",
+      "suggested_change": "Contractor shall invoice the amounts stated in Schedule A on achievement of each milestone, and the Client shall pay each invoice within 30 days of the invoice date, regardless of whether the Client has received payment from its own customer."
+     },
+     {
+      "category": "unfavorable_payment_terms",
+      "risk_level": "high",
+      "quoted_text": "Payment 15 days after Client is paid by its customer remains the agreed payment period, and the review period is 10 days.",
+      "explanation": "This repeats and confirms that payment only starts once the Client's own customer pays you, which means the timing of your payment is entirely outside your control and may never arrive. You should be paid on a fixed date after invoicing.",
+      "suggested_change": "Each invoice shall be payable within 30 days of its invoice date, and the Client's payment obligations are not dependent on payment by the Client's customers."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "client_email",
+   "tokens": 1850,
+   "prompt_tokens": 850,
+   "output_tokens": 1000,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 6.56,
+   "content": {
+    "subject": "Proposed changes to the agreement",
+    "body": "Hi there,\n\nThanks for sending the agreement over. I have read through it and everything looks workable; I would just like to suggest a few changes before signing:\n\n- In the relevant clause, invoices are payable within 15 days after the Client receives payment from its own customer. This means payment depends on a third party I have no visibility over, so there is no fixed date by which I would be paid and it could be delayed indefinitely. I would suggest: \"Invoices are payable within 30 days after the date the Client receives the invoice.\"\n\n- The relevant clause makes the contractor liable for all losses, damages, costs and claims arising from the Services without any limit, while the Client's liability is capped. That leaves my exposure open-ended and potentially far larger than the fees for the project. I would propose a mutual limit so both sides are treated the same: \"Each party's aggregate liability arising from or relating to this Agreement is capped at USD 35,000, except for liabilities that cannot lawfully be limited.\"\n\n- The relevant clause sets the payment period at 15 days after the Client is paid by its customer. If that customer never pays, payment would never fall due, regardless of the work I have delivered. I would suggest: \"Contractor shall invoice the amounts stated in Schedule A on achievement of each milestone, and the Client shall pay each invoice within 30 days of the invoice date, regardless of whether the Client has received payment from its own customer.\"\n\n- The relevant clause repeats that payment 15 days after the Client is paid by its customer remains the agreed payment period, alongside the 10-day review period. Since it confirms the same condition, payment would again depend on a third party rather than on my invoicing. I would propose: \"Each invoice shall be payable within 30 days of its invoice date, and the Client's payment obligations are not dependent on payment by the Client's customers.\"\n\nHappy to talk any of this through by phone or a quick call if that is easier. Thanks very much, and I look forward to getting started."
+   }
+  }
+ ],
+ "dropped": []
+}

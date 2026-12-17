@@ -1,0 +1,120 @@
+{
+ "id": "freelance:M4",
+ "chars": 19355,
+ "findings": [
+  {
+   "category": "scope_creep",
+   "risk_level": "medium",
+   "quoted_text": "Contractor will accommodate reasonable changes to scope requested by Client within the overall project budget. Changes that would exceed that budget are documented in a written change request.",
+   "start": 2001,
+   "end": 2193
+  },
+  {
+   "category": "unlimited_revisions",
+   "risk_level": "medium",
+   "quoted_text": "The parties intend to allow 15 rounds of ordinary revisions for the principal creative Deliverables. Additional revisions may require a written change order.",
+   "start": 4880,
+   "end": 5037
+  },
+  {
+   "category": "unfavorable_payment_terms",
+   "risk_level": "medium",
+   "quoted_text": "Invoices are payable Net 60.",
+   "start": 3737,
+   "end": 3765
+  },
+  {
+   "category": "unfavorable_payment_terms",
+   "risk_level": "medium",
+   "quoted_text": "Payment period: Net 60",
+   "start": 12947,
+   "end": 12969
+  },
+  {
+   "category": "unlimited_revisions",
+   "risk_level": "medium",
+   "quoted_text": "Revision allowance: 15 rounds",
+   "start": 12993,
+   "end": 13022
+  }
+ ],
+ "email": true,
+ "seconds": 28.9,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 5909,
+   "prompt_tokens": 4358,
+   "output_tokens": 1551,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 10.88,
+   "content": {
+    "findings": [
+     {
+      "category": "scope_creep",
+      "risk_level": "medium",
+      "quoted_text": "Contractor will accommodate reasonable changes to scope requested by Client within the overall project budget. Changes that would exceed that budget are documented in a written change request.",
+      "explanation": "You must absorb any scope change the Client asks for as long as it stays inside the project budget, with no extra fee, and only work beyond that budget gets a written change request. That means extra work can arrive at no additional pay until a spending threshold is hit.",
+      "suggested_change": "Contractor will perform the Services described in the applicable statement of work, and any additional or changed work requested by the Client shall be documented in a written change request stating the additional work, the additional fee and any adjustment to the delivery schedule, which must be agreed in writing by both parties before Contractor performs that work."
+     },
+     {
+      "category": "unlimited_revisions",
+      "risk_level": "medium",
+      "quoted_text": "The parties intend to allow 15 rounds of ordinary revisions for the principal creative Deliverables. Additional revisions may require a written change order.",
+      "explanation": "Fifteen revision rounds per principal creative deliverable is far more than a normal review cycle, and the wording is only an intention rather than a firm cap. Each extra round costs you time that is not paid for unless a change order is raised.",
+      "suggested_change": "The parties allow up to three rounds of revisions for each principal creative Deliverable, and any further rounds shall be performed only under a written change order agreed by both parties that sets out the additional fee and schedule."
+     },
+     {
+      "category": "unfavorable_payment_terms",
+      "risk_level": "medium",
+      "quoted_text": "Invoices are payable Net 60.",
+      "explanation": "You wait 60 days after an invoice before payment is due, which is well outside a normal 30-day cycle and ties up your cash flow for two months per milestone.",
+      "suggested_change": "Invoices are payable Net 30. An invoice that remains unpaid after the due date may accrue interest at 1.0% per month to the extent permitted by applicable law."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "contract_findings",
+   "tokens": 4843,
+   "prompt_tokens": 3551,
+   "output_tokens": 1292,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 9.41,
+   "content": {
+    "findings": [
+     {
+      "category": "unfavorable_payment_terms",
+      "risk_level": "medium",
+      "quoted_text": "Payment period: Net 60",
+      "explanation": "You are paid 60 days after invoice or delivery, which is a long wait and increases the risk of late or non-payment while you have already done the work. Anything over 30 days is unfavourable for you as the party funding the project in the meantime.",
+      "suggested_change": "Payment period: Net 30 from the date of a valid invoice."
+     },
+     {
+      "category": "unlimited_revisions",
+      "risk_level": "medium",
+      "quoted_text": "Revision allowance: 15 rounds",
+      "explanation": "You must absorb up to 15 rounds of revisions within the same fixed fee, so most of those rounds are unpaid extra work. That is far more than a normal revision process and lets the project expand without extra pay.",
+      "suggested_change": "Revision allowance: 3 rounds of revisions per Deliverable; further revisions will be treated as a change request and charged at the rates stated in this Agreement."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "client_email",
+   "tokens": 2190,
+   "prompt_tokens": 1004,
+   "output_tokens": 1186,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 8.57,
+   "content": {
+    "subject": "Proposed changes to the agreement",
+    "body": "Hello,\n\nThank you for sending the agreement over. I've read through it and I'm keen to move ahead. Before signing, there are a few points I'd like to raise, along with suggested wording for each.\n\n- Scope changes: the relevant clause asks me to take on any scope changes requested at no additional cost, as long as they stay within the overall project budget, with a written change request only once that budget is exceeded. In practice this means extra work can arrive without any extra fee until a spending threshold is reached. I'd suggest the agreement instead confirm that I will carry out the services described in the applicable statement of work, and that any additional or changed work be documented in a written change request setting out the work, the additional fee and any adjustment to the delivery schedule, agreed in writing by both parties before that work is performed.\n\n- Revision rounds: the agreement expresses an intention to allow 15 rounds of revisions for the principal creative deliverables, with further rounds potentially needing a change order. Fifteen rounds is well beyond a normal review cycle, and it is phrased as an intention rather than a firm cap, so additional rounds can become unpaid time. Could we limit this to three rounds per deliverable, with any further rounds performed only under a written change order agreed by both parties that sets out the additional fee and schedule?\n\n- Payment terms: the relevant clause makes invoices payable Net 60, so payment falls due 60 days after invoicing. That is a long wait once the work is completed and affects cash flow for each milestone. I'd propose Net 30, with an overdue invoice able to accrue interest at 1.0% per month to the extent permitted by applicable law.\n\n- Payment period line: this section also lists the payment period as Net 60, which again extends the wait after invoice or delivery. I'd suggest amending it to Net 30 from the date of a valid invoice.\n\n- Revision allowance line: this line sets the allowance at 15 rounds within the same fixed fee, so most of those rounds would be additional unpaid work and would let the project expand without extra compensation. I'd propose three rounds of revisions per deliverable, with any further revisions treated as a change request and charged at the rates stated in the agreement.\n\nNone of these points change the overall scope or value of the project, and I'm happy to discuss any of them by phone if that's easier.\n\nThanks again, and I look forward to your thoughts."
+   }
+  }
+ ],
+ "dropped": []
+}

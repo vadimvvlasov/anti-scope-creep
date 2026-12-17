@@ -1,0 +1,63 @@
+{
+ "id": "freelance:M8b",
+ "chars": 19491,
+ "findings": [
+  {
+   "category": "ip_transfer_before_payment",
+   "risk_level": "high",
+   "quoted_text": "Work Product, and every right in it, vests in Client as it is generated. Delivery of the native files, working layers and final masters will take place at project close-out, once Client's commercial obligations under this Agreement are satisfied.",
+   "start": 3628,
+   "end": 3874
+  }
+ ],
+ "email": true,
+ "seconds": 18.0,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 5372,
+   "prompt_tokens": 4389,
+   "output_tokens": 983,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 9.41,
+   "content": {
+    "findings": [
+     {
+      "category": "ip_transfer_before_payment",
+      "risk_level": "high",
+      "quoted_text": "Work Product, and every right in it, vests in Client as it is generated. Delivery of the native files, working layers and final masters will take place at project close-out, once Client's commercial obligations under this Agreement are satisfied.",
+      "explanation": "This makes the Client the owner of your work the moment you create it, with no link to payment. Even though the final files are handed over later, the Client already owns the rights during the project, so you have no ownership leverage if invoices go unpaid.",
+      "suggested_change": "All right, title, and interest in the Work Product will vest in the Client upon the Contractor's receipt of payment in full of the fees corresponding to that Work Product, and until then the Contractor grants the Client a non-exclusive license to use the Work Product for the purposes of this Agreement."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "contract_findings",
+   "tokens": 4208,
+   "prompt_tokens": 3550,
+   "output_tokens": 658,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 5.74,
+   "content": {
+    "findings": []
+   }
+  },
+  {
+   "schema": "client_email",
+   "tokens": 814,
+   "prompt_tokens": 538,
+   "output_tokens": 276,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 2.78,
+   "content": {
+    "subject": "Proposed changes to the agreement",
+    "body": "Hi,\n\nThank you for sending the agreement over — it looks good overall. I have one point I'd like to raise before signing:\n\n- The relevant clause states that ownership of the work passes to you as soon as it is created, with the final files delivered only once your payment obligations are met. In plain terms, this means the rights transfer during the project itself, regardless of whether invoices have been paid, which leaves me without ownership protection if payment is delayed. I would suggest that all right, title, and interest in the work product vest in the Client upon the Contractor's receipt of payment in full of the fees corresponding to that work product, and that until then the Contractor grants the Client a non-exclusive licence to use the work product for the purposes of the agreement.\n\nI hope that works for you — happy to discuss if it's easier by call. Thanks very much.\n\nBest regards"
+   }
+  }
+ ],
+ "dropped": []
+}
