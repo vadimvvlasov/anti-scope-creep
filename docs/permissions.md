@@ -24,12 +24,13 @@ instructions:
 
 | Rule | Enforced by |
 |---|---|
-| No AWS CLI (kept from the Lightsail period; the project no longer uses AWS) | `deny: Bash(aws:*)` in `.claude/settings.json`, and the guard hook for compound commands (`cd x && aws ...`) |
-| No merging pull requests, no GitHub secrets or tokens | `deny: Bash(gh pr merge:*)`, `Bash(gh secret:*)`, `Bash(gh auth token:*)`; the hook also stops `gh api .../secrets` |
-| Does not read or edit `.env` files or keys in `~/.config/*.env` | `deny: Read(./**/.env)`, `Read(~/.config/*.env)`, `Edit(./**/.env)`; the hook covers `.env.*` variants, private keys and shell reads (`cat`, `grep`, `head`) |
-| Does not print the environment | the hook stops `printenv`, a bare `env` and `echo $...KEY/TOKEN/SECRET/PASSWORD` |
+| No AWS CLI (kept from the Lightsail period; the project no longer uses AWS) | `deny: Bash(aws:*)` in `.claude/settings.json`, and the guard hook for compound and wrapped commands (`cd x && aws ...`, `bash -c "aws ..."`, `VAR=x aws`, `command aws`, `/usr/bin/aws`) |
+| No merging pull requests, no GitHub secrets or tokens | `deny: Bash(gh pr merge:*)`, `Bash(gh secret:*)`, `Bash(gh auth token:*)`; the hook also stops `gh api .../merge`, `gh api .../secrets`, `gh auth status --show-token` and reading the gh hosts file |
+| Does not read or edit `.env` files or keys in `~/.config/*.env` | `deny: Read(./**/.env)`, `Read(~/.config/*.env)`, `Edit(./**/.env)`; the hook covers `.env.*` variants, private keys, Grep with a `.env` glob and shell reads (`cat`, `grep`, `head`) of these files and of key files |
+| Does not print the environment | the hook stops `printenv`, a bare `env`, `set` or `export`, `export -p`, `declare -x`, `/proc/*/environ` and `echo $...KEY/TOKEN/SECRET/PASSWORD` |
 | May load a key for an eval run without printing it | `set -a; source ~/.config/gemini.env; set +a` is allowed on purpose |
-| Does not commit secrets or uploaded contracts | the hook checks `git add` arguments and the staged files on `git commit` (`.env`, `.pdf`, `.docx`, `.doc`) |
+| `git diff` is allowed without a prompt, but only to show changes | `allow: Bash(git diff:*)` is a prefix rule and cannot exclude flags, so the hook stops `--output` (writes a file) and `--no-index` (reads any file) |
+| Does not commit secrets or uploaded contracts | the hook checks `git add` arguments and what `git add --dry-run` would stage (`-A`, `.`), the staged files on `git commit`, and the changed tracked files on `git commit -a` (`.env`, `.pdf`, `.docx`, `.doc`) |
 | Works on a feature branch, asks before adding a dependency, keeps `openapi.yaml` in sync | `AGENTS.md`; the `main` ruleset; `tests/test_openapi_contract.py` in CI |
 | Pushes branches and opens pull requests | allowed: the developer reviews and merges |
 
@@ -63,8 +64,11 @@ deny rules apply to it as to the main session. It never edits files.
 - Returns findings (quoted clauses, explanations, suggestions) but never the full
   contract text or the email draft. Quoted clauses still reach the agent's model
   provider, which is why prod data is not the default.
-- Tool calls need approval: `.claude/settings.json` allows the three tools by name, and
-  `enableAllProjectMcpServers` is off, so the server itself must be approved once.
+- `get_findings` accepts only a contract UUID, so a crafted `contract_id` cannot turn the
+  call into a request for another API path.
+- The server needs approval, its tool calls do not: `enableAllProjectMcpServers` is off, so
+  the developer approves the `anti-scope-creep` server once in `/mcp`. After that
+  `.claude/settings.json` allows the three read-only tools by name, without a prompt per call.
 
 ## On-call agent
 

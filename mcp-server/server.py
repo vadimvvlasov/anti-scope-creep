@@ -11,6 +11,7 @@ Configuration (environment):
 """
 
 import os
+import re
 from typing import Any
 from urllib.parse import urlparse
 
@@ -21,6 +22,7 @@ from mcp.types import ToolAnnotations
 LOCAL_HOSTS = {"localhost", "127.0.0.1", "::1"}
 READ_ONLY = ToolAnnotations(readOnlyHint=True, destructiveHint=False, idempotentHint=True)
 SUMMARY_FIELDS = ("id", "title", "status", "overall_risk_level", "analyzed_at")
+CONTRACT_ID = re.compile(r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}", re.I)
 FINDING_FIELDS = ("category", "risk_level", "quoted_text", "explanation", "suggested_change")
 
 
@@ -75,6 +77,8 @@ def list_contracts(client: ApiClient, page: int = 1) -> dict[str, Any]:
 
 
 def get_findings(client: ApiClient, contract_id: str) -> dict[str, Any]:
+    if not CONTRACT_ID.fullmatch(contract_id):
+        raise ValueError("contract_id must be a contract UUID from list_contracts")
     data = client.get(f"/contracts/{contract_id}")
     return {
         **{k: data.get(k) for k in SUMMARY_FIELDS},
@@ -99,7 +103,8 @@ def build_server(client: ApiClient) -> MCPServer:
     @server.tool(name="get_findings", annotations=READ_ONLY)
     def _findings(contract_id: str) -> dict[str, Any]:
         """Findings of one contract from its last successful analysis: category, risk level,
-        quoted clause, explanation and suggested change. The full text is not returned."""
+        quoted clause, explanation and suggested change. The full text is not returned.
+        contract_id is the UUID from list_contracts."""
         return get_findings(client, contract_id)
 
     return server
