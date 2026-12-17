@@ -442,6 +442,19 @@ historical runs (`eval/runs/bonsai-q2-medium-*`), kept as a reference.
   decides whether the speed gain justifies a switch issue despite the failed point, or whether to rerun or ask for
   a prompt change first. Point 6 (license) is also still to check.
 
+**Qwen4, whole contract instead of 12,000-character chunks (rule written 2026-12-17, before the runs).** All 7
+`cuad-holdout` false alarms are on contracts split into 3-6 chunks, and both classes need another clause: an
+indemnity is not uncapped if the cap is in another chunk, a transfer is not before payment if the payment term is.
+Same settings as the gate except `--chunk-chars 60000` (every contract in these sets is at most 60,000 characters,
+so one request each). One run per set.
+
+1. **Dev** (prompt work is allowed here): `freelance` (19) whole, and `cuad` (28) both chunked and whole.
+   Whole goes on to held-out only if all hold: 0 failed and 0 invalid JSON; on `freelance` recall 1.0, severity
+   1.0, false alarms at most 1; on `cuad` false alarms not above chunked and recall not below chunked.
+2. **Held-out**, once: `cuad-holdout` (20) and `cuad-holdout-2` (the same 11), whole. Pass = the full gate above,
+   points 1-5, with the same thresholds and speed limits. Held-out gold is not changed and the prompt is not edited
+   after these runs.
+
 ## Run health
 
 | Run | Failed | Invalid JSON | `quote_not_found` | Tokens per contract, mean / max |
