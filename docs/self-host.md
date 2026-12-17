@@ -612,6 +612,12 @@ LOCAL_CHUNK_CHARS=60000
 LOCAL_API_KEY=<the model server's api_key>
 ```
 
+The server has one slot and answers without streaming, so `LOCAL_TIMEOUT` also counts the time a request waits
+in the server's queue, and a read timeout fails the analysis without a retry. With the whole contract in one
+request, the Nth analysis started at the same moment waits for N-1 whole contracts (24-64 s each for Qwen4 in the
+eval, docs/eval.md): about 14 at once still fit in 900 s. More at once needs a larger `LOCAL_TIMEOUT` (and
+`ANALYSIS_STALE_AFTER_SECONDS` above it plus 60 s).
+
 The pull timer applies it within 5 minutes, or at once:
 `sudo -u asc /home/asc/anti-scope-creep/scripts/server-pull.sh /home/asc/env/dev.env`. Check from inside the
 backend container that the model answers over its network: see [Checks](#checks).

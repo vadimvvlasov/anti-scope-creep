@@ -10,6 +10,7 @@ import pytest
 from app.analyzer import build_analyzer
 from app.config import Settings
 from app.groq_analyzer import GroqAnalyzer
+from app.pseudonymize import pseudonymize
 
 CONTRACT = (
     "This Services Agreement sets out how the work is done and paid.\n\n"
@@ -105,6 +106,15 @@ def _local_settings(url: str) -> Settings:
 def test_local_sends_a_contract_up_to_60000_chars_in_one_request(fake_server):
     contract = _contract_of(60_000)
     assert len(contract) == 60_000
+    build_analyzer(_local_settings(fake_server)).analyze(contract)
+    assert len(_findings_requests()) == 1
+
+
+def test_placeholders_do_not_push_a_contract_that_fits_into_a_second_chunk(fake_server):
+    emails = "\n\n".join(f"Notices to a{i}@x.io are valid." for i in range(40))
+    contract = emails + "\n\n" + _contract_of(60_000 - len(emails) - 2)
+    assert len(contract) == 60_000
+    assert len(pseudonymize(contract)[0]) > 60_000
     build_analyzer(_local_settings(fake_server)).analyze(contract)
     assert len(_findings_requests()) == 1
 

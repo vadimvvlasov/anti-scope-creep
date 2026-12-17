@@ -68,7 +68,11 @@ class GroqAnalyzer:
         guard = _Guard(is_current)
         with telemetry.span("analysis.pseudonymize", **{"source.chars": len(source_text)}):
             text, mapping = pseudonymize(source_text)
-        chunks = chunk_text(text, self._max_chunk_chars)
+        # The limit applies to the source text: placeholders can be longer than the names they replace, and a
+        # contract that fits must not spill into a second chunk because of them.
+        chunk_chars = max(self._max_chunk_chars, len(text)) if len(source_text) <= self._max_chunk_chars \
+            else self._max_chunk_chars
+        chunks = chunk_text(text, chunk_chars)
         drafts = []
         for index, chunk in enumerate(chunks):
             guard()
