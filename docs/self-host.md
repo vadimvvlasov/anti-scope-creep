@@ -585,7 +585,7 @@ Then, in `backend/` on the laptop (set `LOCAL_API_KEY` for the run, as in the Se
 
 ```bash
 uv run python -m evaluation run --set freelance --run <name> --provider local \
-  --reasoning-effort medium --max-output-tokens 16000
+  --reasoning-effort medium --max-output-tokens 16000 --chunk-chars 60000
 uv run python -m evaluation score --run <name> --set freelance
 ```
 
@@ -603,10 +603,20 @@ LOCAL_API_URL=http://strata:8080/v1/chat/completions
 # It must exceed LOCAL_TIMEOUT + 60 s (default 900 + 60): the backend refuses to start otherwise, because
 # no LLM call may outlive the stale limit (it stops starting new attempts LOCAL_TIMEOUT + 60 s before it).
 ANALYSIS_STALE_AFTER_SECONDS=1800
-# Optional: LOCAL_MODEL (the server's model name; the default bonsai-2-27b is historical), LOCAL_TIMEOUT (seconds per request, default 900),
-# LOCAL_MAX_OUTPUT_TOKENS (default 16000).
+# Qwen4 35B-A3B on strata-qwen4 (its /health names it). This is also the default.
+LOCAL_MODEL=qwen4-35b-a3b-ud-iq4_xs
+# A contract up to this many characters goes in one request; a longer one in chunks of this size. Qwen4 passed
+# the eval gate only with the whole contract (docs/eval.md, "Result, Qwen4 whole contract"). Also the default.
+LOCAL_CHUNK_CHARS=60000
+# Optional: LOCAL_TIMEOUT (seconds per request, default 900), LOCAL_MAX_OUTPUT_TOKENS (default 16000).
 LOCAL_API_KEY=<the model server's api_key>
 ```
+
+The server has one slot and answers without streaming, so `LOCAL_TIMEOUT` also counts the time a request waits
+in the server's queue, and a read timeout fails the analysis without a retry. With the whole contract in one
+request, the Nth analysis started at the same moment waits for N-1 whole contracts (24-64 s each for Qwen4 in the
+eval, docs/eval.md): about 14 at once still fit in 900 s. More at once needs a larger `LOCAL_TIMEOUT` (and
+`ANALYSIS_STALE_AFTER_SECONDS` above it plus 60 s).
 
 The pull timer applies it within 5 minutes, or at once:
 `sudo -u asc /home/asc/anti-scope-creep/scripts/server-pull.sh /home/asc/env/dev.env`. Check from inside the

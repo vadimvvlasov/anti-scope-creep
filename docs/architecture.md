@@ -151,6 +151,13 @@ Groq removed `llama-3.3-70b-versatile` and `llama-3.1-8b-instant` from its free 
 
 If the limits still hurt: use the CUAD/LoRA classifier to preselect candidate clauses and send only those to the LLM, or move to a paid Groq tier.
 
+### Local model (`ANALYZER=local`)
+
+The self-hosted environments run the same analyzer (same prompts, same client) on a local OpenAI-compatible server: PolyStrata's `strata-qwen4` with Qwen4 35B-A3B (`IQ4_XS`), model id `qwen4-35b-a3b-ud-iq4_xs` (`LOCAL_MODEL`, the default). Setup: [`self-host.md`](self-host.md), section 8.
+
+- **Whole contract, not 12,000-character chunks:** `LOCAL_CHUNK_CHARS` (default 60,000, the product limit) sends a contract up to that size in one request; a longer one is still split on paragraph boundaries at that size. The Groq limits above do not apply to a local server, and the chunks were the cause of the false alarms that failed the eval gate: an indemnity cap or a payment term in another chunk was not seen. With the whole contract Qwen4 passed the gate, 2.3-4.8x faster than Bonsai 2 27B ([`eval.md`](eval.md), "Result, Qwen4 whole contract"). Groq and Gemini keep 12,000.
+- The longest request in the eval was 25,620 tokens; the server reports a context of 262,144 tokens (`/health`, `max_context`, checked 2026-12-17).
+
 ### Data policy
 
 Contract text and history-query results are sent to Groq. Before the Groq analyzer is enabled, `docs/ai-data-policy.md` describes what is sent, to whom, retention on the provider side, and what the app stores. The Upload / Analyze screen states that text is sent to a third-party AI provider (spec requirement).
@@ -328,7 +335,10 @@ The image is a public package on `ghcr.io` (the repository is public too), so th
 | `GROQ_API_KEY` | backend | yes | Groq access. |
 | `GROQ_MODEL` | backend | no | Model ID, default `openai/gpt-oss-120b`. |
 | `GROQ_REASONING_EFFORT` | backend | no | `low`, `medium` (default) or `high`. |
-| `ANALYZER` | backend | no | `stub` or `groq`. |
+| `ANALYZER` | backend | no | `stub`, `groq` or `local`. |
+| `LOCAL_API_URL`, `LOCAL_API_KEY` | backend | key yes | The local model server (`ANALYZER=local`, `self-host.md` section 8). |
+| `LOCAL_MODEL` | backend | no | Default `qwen4-35b-a3b-ud-iq4_xs`. |
+| `LOCAL_CHUNK_CHARS` | backend | no | Default 60,000: a contract up to this size goes to the local model in one request. |
 | `ANALYSIS_STALE_AFTER_SECONDS` | backend | no | Default 600. |
 | `ANALYSIS_MAX_RESUMES` | backend | no | Default 3: how many times in a row a start of the backend takes up an interrupted analysis again; `0` turns it off. |
 | `CORS_ORIGINS` | backend | no | Comma-separated exact origins (the `workers.dev` frontend of the environment, `http://localhost:5173`). No wildcards. |

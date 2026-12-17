@@ -185,4 +185,4 @@ def _local_analyzer(settings: "Settings") -> Analyzer:
                         retry_read_timeouts=False,
                         call_budget_seconds=call_budget_for(settings.analysis_stale_after_seconds,
                                                             settings.local_timeout_seconds))
-    return GroqAnalyzer(client)
+    return GroqAnalyzer(client, max_chunk_chars=settings.local_chunk_chars)
