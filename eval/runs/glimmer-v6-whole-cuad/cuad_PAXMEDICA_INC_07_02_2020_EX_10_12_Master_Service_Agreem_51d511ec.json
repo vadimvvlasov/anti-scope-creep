@@ -1,0 +1,79 @@
+{
+ "id": "cuad:PAXMEDICA,INC_07_02_2020-EX-10.12-Master Service Agreement",
+ "chars": 16792,
+ "findings": [
+  {
+   "category": "one_sided_termination",
+   "risk_level": "low",
+   "quoted_text": "Client may terminate this Agreement on thirty (30) days written notice without cause.",
+   "start": 4137,
+   "end": 4222
+  },
+  {
+   "category": "ip_transfer_before_payment",
+   "risk_level": "high",
+   "quoted_text": "(b) that all deliverables and work products in the form of works of authorship developed by CRO in the performance of Services under this Agreement shall be deemed works made for hire, and shall belong fully and exclusively to Client; and that if by operation of law such deliverables or work products are not works made for hire, CRO agrees to, and does hereby, assign to Client all right, title, and interest in such deliverables or work product, including all copyrights therein;",
+   "start": 9350,
+   "end": 9832
+  },
+  {
+   "category": "uncapped_liability",
+   "risk_level": "medium",
+   "quoted_text": "Notwithstanding any other provision of this Agreement, each party's total liability in respect of damages under this Agreement, any regulation or common law shall be limited to the sum of all amounts received from Client in terms of this Agreement; provided, however, that this limitation shall not apply with respect to any claims arising out of or relating to clause 6 (Inventions and Proprietary Information), indemnification obligations or damages arising from a party's gross negligence or willful misconduct.",
+   "start": 6742,
+   "end": 7256
+  }
+ ],
+ "email": true,
+ "seconds": 50.9,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 7226,
+   "prompt_tokens": 5561,
+   "output_tokens": 1665,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 35.18,
+   "content": {
+    "findings": [
+     {
+      "category": "one_sided_termination",
+      "risk_level": "low",
+      "quoted_text": "Client may terminate this Agreement on thirty (30) days written notice without cause.",
+      "explanation": "Only you can be ended by the client on 30 days' notice without a reason, while you have no matching right to end it the same way. You are protected only because payment for work already done is promised.",
+      "suggested_change": "Either the Client or the Contractor may terminate this Agreement on thirty (30) days' written notice without cause, and the Client shall pay for all work performed up to the effective date of termination plus all reasonable costs committed in reliance on the Agreement."
+     },
+     {
+      "category": "ip_transfer_before_payment",
+      "risk_level": "high",
+      "quoted_text": "(b) that all deliverables and work products in the form of works of authorship developed by [PARTY_A] in the performance of Services under this Agreement shall be deemed works made for hire, and shall belong fully and exclusively to Client; and that if by operation of law such deliverables or work products are not works made for hire, [PARTY_A] agrees to, and does hereby, assign to Client all right, title, and interest in such deliverables or work product, including all copyrights therein;",
+      "explanation": "Your deliverables become the client's property as soon as you create them, with no condition that you have been paid first. You could lose ownership even if payment is delayed or never made.",
+      "suggested_change": "All deliverables and work products developed by the Contractor in the performance of the Services shall be assigned to the Client only upon the Client's full payment of all fees and amounts due for those deliverables or work products."
+     },
+     {
+      "category": "uncapped_liability",
+      "risk_level": "medium",
+      "quoted_text": "Notwithstanding any other provision of this Agreement, each party's total liability in respect of damages under this Agreement, any regulation or common law shall be limited to the sum of all amounts received from Client in terms of this Agreement; provided, however, that this limitation shall not apply with respect to any claims arising out of or relating to clause 6 (Inventions and Proprietary Information), indemnification obligations or damages arising from a party's gross negligence or willful misconduct.",
+      "explanation": "The cap on your liability does not apply to your indemnification obligations, so those claims have no ceiling at all. Your total exposure can therefore go well beyond the amount you are paid.",
+      "suggested_change": "Each party's total liability in respect of damages under this Agreement shall be limited to the sum of all amounts received from the Client in terms of this Agreement, including liability arising from indemnification obligations, except for liability arising from a party's gross negligence or willful misconduct."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "client_email",
+   "tokens": 1568,
+   "prompt_tokens": 792,
+   "output_tokens": 776,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 15.67,
+   "content": {
+    "subject": "Proposed changes to the agreement",
+    "body": "Hi there,\n\nThank you for sending over the draft agreement. Before I sign, I'd like to suggest a couple of small changes to the relevant clause so we're both clear:\n\n- The first point relates to ownership of my deliverables. As written, the agreement makes them yours as soon as I create them, even if payment hasn't been made yet. I'd propose we change the relevant clause so that ownership transfers only once you've made full payment for those deliverables.\n\n- The second point relates to limits on liability. As written, the cap on liability doesn't cover indemnification claims, which could leave that exposure uncapped. I'd propose we change the relevant clause so the same cap applies to indemnification as well, except in cases of gross negligence or willful misconduct.\n\nI hope these changes make sense, and I'm happy to talk them through. Thanks again for considering them.\n\nBest regards,"
+   }
+  }
+ ],
+ "dropped": []
+}

@@ -1,0 +1,22 @@
+{
+ "id": "cuad:ULTRAGENYXPHARMACEUTICALINC_12_23_2013-EX-10.9-SUPPLY AGREEMENT",
+ "chars": 14592,
+ "findings": [],
+ "email": false,
+ "seconds": 19.4,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 5417,
+   "prompt_tokens": 4983,
+   "output_tokens": 434,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 19.38,
+   "content": {
+    "findings": []
+   }
+  }
+ ],
+ "dropped": []
+}

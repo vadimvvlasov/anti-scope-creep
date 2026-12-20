@@ -1,0 +1,51 @@
+{
+ "id": "cuad:PelicanDeliversInc_20200211_S-1_EX-10.3_11975895_EX-10.3_Development Agreement2",
+ "chars": 32093,
+ "findings": [
+  {
+   "category": "ip_transfer_before_payment",
+   "risk_level": "high",
+   "quoted_text": "Except as otherwise detailed in this Agreement, the Parties acknowledge and agree that the Subject Program including without limitation the Deliverables and Documentation (collectively, the Works) are \"work made for hire\" in accordance with the U.S. Copyright Act, 17 U.S.C. § 101 et seq.",
+   "start": 11252,
+   "end": 11540
+  }
+ ],
+ "email": true,
+ "seconds": 37.9,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 9295,
+   "prompt_tokens": 8399,
+   "output_tokens": 896,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 29.28,
+   "content": {
+    "findings": [
+     {
+      "category": "ip_transfer_before_payment",
+      "risk_level": "high",
+      "quoted_text": "Except as otherwise detailed in this Agreement, the Parties acknowledge and agree that the Subject Program including without limitation the Deliverables and Documentation (collectively, the Works) are \"work made for hire\" in accordance with the U.S. Copyright Act, 17 U.S.C. § 101 et seq.",
+      "explanation": "This makes you the client’s work from creation, so you could lose ownership of your work before you are paid in full. The later promise to hand over the work after payment does not fix this, because ownership already passes under this wording.",
+      "suggested_change": "The Works created by the Contractor under this Agreement shall not be deemed works made for hire, and all right, title, and interest in the Works shall transfer to the Client only upon the Client’s full payment of all Fees and amounts then due for those Works."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "client_email",
+   "tokens": 1140,
+   "prompt_tokens": 560,
+   "output_tokens": 580,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 8.57,
+   "content": {
+    "subject": "Proposed changes to the agreement",
+    "body": "Hello,\n\nThank you for sharing the agreement. Before signing, I would like to propose one small change for clarity:\n\n- The relevant clause describes the work as the client's from the moment of creation, which could mean ownership passes before payment is complete. I would suggest changing the agreement so the work is not treated in that way, and ownership transfers to the client only once all fees for that work have been paid in full.\n\nThank you for considering this, and please let me know what you think."
+   }
+  }
+ ],
+ "dropped": []
+}

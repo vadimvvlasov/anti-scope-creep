@@ -1,0 +1,65 @@
+{
+ "id": "cuad:ClickstreamCorp_20200330_1-A_EX1A-6 MAT CTRCT_12089935_EX1A-6 MAT CTRCT_Development Agreement",
+ "chars": 34191,
+ "findings": [
+  {
+   "category": "one_sided_termination",
+   "risk_level": "low",
+   "quoted_text": "2. Client has the unilateral right to cancel this agreement at any time within a 7-day notice period. Further, Developer can only cancel due to lack of payment. Client will have a 30 day right to cure before a cancelation can occur.",
+   "start": 2336,
+   "end": 2568
+  },
+  {
+   "category": "ip_transfer_before_payment",
+   "risk_level": "high",
+   "quoted_text": "The Developer expressly acknowledges and agrees that any all proprietary materials prepared by the Developer under this Agreement shall be considered \"works for hire\" and the exclusive property of the Client unless otherwise specified.",
+   "start": 14104,
+   "end": 14339
+  }
+ ],
+ "email": true,
+ "seconds": 151.2,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 13305,
+   "prompt_tokens": 8862,
+   "output_tokens": 4443,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 116.9,
+   "content": {
+    "findings": [
+     {
+      "category": "one_sided_termination",
+      "risk_level": "low",
+      "quoted_text": "2. Client has the unilateral right to cancel this agreement at any time within a 7-day notice period. Further, Developer can only cancel due to lack of payment. Client will have a 30 day right to cure before a cancelation can occur.",
+      "explanation": "The Client can cancel after only 7 days, while you can cancel only for lack of payment after a 30-day cure period. That leaves you with less control over ending the work, even though you are paid for work already done.",
+      "suggested_change": "Either Party may terminate this Agreement without cause upon seven (7) days' written notice to the other Party, and the Client shall pay the Contractor for all Services rendered and costs incurred before the effective date of termination."
+     },
+     {
+      "category": "ip_transfer_before_payment",
+      "risk_level": "high",
+      "quoted_text": "The Developer expressly acknowledges and agrees that any all proprietary materials prepared by the Developer under this Agreement shall be considered \"works for hire\" and the exclusive property of the Client unless otherwise specified.",
+      "explanation": "This clause makes everything you create the Client's property as a work for hire, with no requirement that you be paid first. You could lose ownership of your work before receiving full payment.",
+      "suggested_change": "Ownership of work product created by the Contractor under this Agreement shall transfer to the Client only upon the Client's full payment of all amounts due for that work product."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "client_email",
+   "tokens": 2334,
+   "prompt_tokens": 505,
+   "output_tokens": 1829,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 34.25,
+   "content": {
+    "subject": "Proposed changes to the agreement",
+    "body": "Hello,\n\nThank you for sharing the agreement. Before signing, I would like to suggest a small change to the relevant clause:\n\n- The relevant clause currently treats work I create as a work for hire and your property from the start, without linking ownership to payment. I would suggest revising it so that ownership of work product transfers to you only upon full payment of all amounts due for that work product.\n\nThank you for considering this, and please let me know if you have any questions.\n\nBest regards"
+   }
+  }
+ ],
+ "dropped": []
+}

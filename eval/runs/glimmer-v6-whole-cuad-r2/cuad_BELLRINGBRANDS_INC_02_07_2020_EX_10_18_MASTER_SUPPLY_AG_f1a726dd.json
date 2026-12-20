@@ -1,0 +1,51 @@
+{
+ "id": "cuad:BELLRINGBRANDS,INC_02_07_2020-EX-10.18-MASTER SUPPLY AGREEMENT",
+ "chars": 37876,
+ "findings": [
+  {
+   "category": "uncapped_liability",
+   "risk_level": "medium",
+   "quoted_text": "The Liability Cap will not apply to any (1) material confidentiality breach under Section 5, and/or (2) indemnification obligations under Section 7.1.",
+   "start": 28036,
+   "end": 28186
+  }
+ ],
+ "email": true,
+ "seconds": 28.0,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 10129,
+   "prompt_tokens": 9277,
+   "output_tokens": 852,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 20.96,
+   "content": {
+    "findings": [
+     {
+      "category": "uncapped_liability",
+      "risk_level": "medium",
+      "quoted_text": "The Liability Cap will not apply to any (1) material confidentiality breach under Section 5, and/or (2) indemnification obligations under Section 7.1.",
+      "explanation": "You have a liability cap, but your indemnification duties under Section 7.1 are taken out of it and have no separate limit. That means your exposure for third-party claims you indemnify can be unlimited.",
+      "suggested_change": "The Liability Cap will apply to all claims arising under this Agreement, including indemnification obligations under Section 7.1, subject to the Liability Cap in each case."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "client_email",
+   "tokens": 1210,
+   "prompt_tokens": 509,
+   "output_tokens": 701,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 6.99,
+   "content": {
+    "subject": "Proposed changes to the agreement",
+    "body": "Hi there,\n\nThank you for sending over the draft agreement. I have reviewed it and would like to suggest one small change before signing.\n\n- The relevant clause in the agreement states that the liability cap will not apply to indemnification obligations under Section 7.1, which could leave my exposure for third-party claims unlimited. I would propose that the liability cap apply to all claims arising under the agreement, including indemnification obligations under Section 7.1.\n\nThanks so much for considering this. I look forward to hearing your thoughts.\n\nBest regards"
+   }
+  }
+ ],
+ "dropped": []
+}

@@ -1,0 +1,79 @@
+{
+ "id": "freelance:B1",
+ "chars": 19237,
+ "findings": [
+  {
+   "category": "scope_creep",
+   "risk_level": "high",
+   "quoted_text": "Contractor shall also perform any additional services [CLIENT_NAME] reasonably requests during the Term at no additional charge.",
+   "start": 2001,
+   "end": 2129
+  },
+  {
+   "category": "scope_creep",
+   "risk_level": "high",
+   "quoted_text": "Requests that introduce new functionality, new content, or a materially different design are performed as part of the Services.",
+   "start": 4690,
+   "end": 4817
+  },
+  {
+   "category": "unlimited_revisions",
+   "risk_level": "high",
+   "quoted_text": "[CLIENT_NAME] may request unlimited revisions until [CLIENT_NAME] is fully satisfied with each Deliverable.",
+   "start": 4823,
+   "end": 4930
+  }
+ ],
+ "email": true,
+ "seconds": 30.6,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 6491,
+   "prompt_tokens": 5522,
+   "output_tokens": 969,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 20.77,
+   "content": {
+    "findings": [
+     {
+      "category": "scope_creep",
+      "risk_level": "high",
+      "quoted_text": "Contractor shall also perform any additional services [CLIENT_NAME] reasonably requests during the Term at no additional charge.",
+      "explanation": "You must do any extra work the Client reasonably asks for during the Term without being paid extra for it. This lets the Client expand the job at no additional cost.",
+      "suggested_change": "Any additional services beyond the agreed scope will be performed only under a written change order stating the revised scope, price, and delivery dates, signed by both the Client and the Contractor."
+     },
+     {
+      "category": "scope_creep",
+      "risk_level": "high",
+      "quoted_text": "Requests that introduce new functionality, new content, or a materially different design are performed as part of the Services.",
+      "explanation": "You must treat requests for new functionality, new content, or a different design as already included work. That means you can be asked to do substantially more work without extra payment.",
+      "suggested_change": "Requests that introduce new functionality, new content, or a materially different design will be treated as additional services and performed only under a written change order stating the revised scope, price, and delivery dates."
+     },
+     {
+      "category": "unlimited_revisions",
+      "risk_level": "high",
+      "quoted_text": "[CLIENT_NAME] may request unlimited revisions until [CLIENT_NAME] is fully satisfied with each Deliverable.",
+      "explanation": "The Client can keep asking for revisions with no limit until it is fully satisfied. You could have to rework a Deliverable indefinitely without a clear end.",
+      "suggested_change": "The Client may request up to three rounds of revisions for each Deliverable. Additional revision rounds will be performed only under a written change order stating the scope and price."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "client_email",
+   "tokens": 1483,
+   "prompt_tokens": 716,
+   "output_tokens": 767,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 9.76,
+   "content": {
+    "subject": "Proposed changes to the agreement",
+    "body": "Hi,\n\nThanks for sharing the agreement. Before signing, I wanted to flag a few points in the relevant clauses that I'd like to adjust:\n\n- The relevant clause covers additional services requested during the term at no extra charge. In plain terms, that would mean doing extra work beyond the agreed scope without extra payment. I suggest we change it so any additional services beyond the agreed scope are performed only under a written change order stating the revised scope, price, and delivery dates, signed by both parties.\n- The relevant clause treats requests for new functionality, new content, or a materially different design as part of the original services. That would mean substantially more work could be requested without extra payment. I suggest we change it so those requests are treated as additional services and performed only under a written change order stating the revised scope, price, and delivery dates.\n- The relevant clause allows unlimited revisions until you are fully satisfied with each deliverable. That leaves no clear end point for rework. I suggest we change it so up to three rounds of revisions are included for each deliverable, with additional rounds performed only under a written change order stating the scope and price.\n\nPlease let me know if that works for you. Happy to discuss further.\n\nBest regards"
+   }
+  }
+ ],
+ "dropped": []
+}

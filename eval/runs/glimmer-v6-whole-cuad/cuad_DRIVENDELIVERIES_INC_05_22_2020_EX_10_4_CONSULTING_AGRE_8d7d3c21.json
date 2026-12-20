@@ -1,0 +1,51 @@
+{
+ "id": "cuad:DRIVENDELIVERIES,INC_05_22_2020-EX-10.4-CONSULTING AGREEMENT",
+ "chars": 27899,
+ "findings": [
+  {
+   "category": "ip_transfer_before_payment",
+   "risk_level": "high",
+   "quoted_text": "Consultant agrees that all right, title, and interest in and to any material, notes, records, drawings, designs, inventions, improvements, developments, discoveries and trade secrets conceived, discovered, authored, invented, developed or reduced to practice by Consultant, solely or in collaboration with others, whether or not patentable or copyrightable, during the term of this Agreement and arising out of, or in connection with, performing the Services under this Agreement and any copyrights, patents, trade secrets, mask work rights or other intellectual property rights relating to the foregoing (collectively, \"Inventions\"), are the sole property of the Company.",
+   "start": 7391,
+   "end": 8063
+  }
+ ],
+ "email": true,
+ "seconds": 42.1,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 8271,
+   "prompt_tokens": 7278,
+   "output_tokens": 993,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 28.77,
+   "content": {
+    "findings": [
+     {
+      "category": "ip_transfer_before_payment",
+      "risk_level": "high",
+      "quoted_text": "Consultant agrees that all right, title, and interest in and to any material, notes, records, drawings, designs, inventions, improvements, developments, discoveries and trade secrets conceived, discovered, authored, invented, developed or reduced to practice by Consultant, solely or in collaboration with others, whether or not patentable or copyrightable, during the term of this Agreement and arising out of, or in connection with, performing the Services under this Agreement and any copyrights, patents, trade secrets, mask work rights or other intellectual property rights relating to the foregoing (collectively, \"Inventions\"), are the sole property of the Company.",
+      "explanation": "You give the client full ownership of your work as soon as you create it, with no requirement that the client pay you first. That means the client can own and use your work even if it never pays you.",
+      "suggested_change": "All right, title, and interest in Inventions shall be assigned to the Client only upon the Client's full payment of all amounts due for those Inventions."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "client_email",
+   "tokens": 1314,
+   "prompt_tokens": 602,
+   "output_tokens": 712,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 13.33,
+   "content": {
+    "subject": "Proposed changes to the agreement",
+    "body": "Hi there,\n\nThank you for sending over the agreement for review. Before signing, I wanted to flag one point for discussion:\n\n- The relevant clause in the agreement would give the client full ownership of the work as soon as it is created, even if payment has not yet been made. I would suggest modifying it so that ownership transfers only once all amounts due for that work have been paid in full.\n\nThanks again for considering this — I look forward to hearing your thoughts."
+   }
+  }
+ ],
+ "dropped": []
+}

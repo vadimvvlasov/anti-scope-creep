@@ -1,0 +1,79 @@
+{
+ "id": "cuad:MEDALISTDIVERSIFIEDREIT,INC_05_18_2020-EX-10.1-CONSULTING AGREEMENT",
+ "chars": 24315,
+ "findings": [
+  {
+   "category": "scope_creep",
+   "risk_level": "high",
+   "quoted_text": "CONSULTANT shall have the duties, authorities and responsibilities as are required by CONSULTANT's position commensurate with the duties, authorities and responsibilities of persons in similar capacities in similarly sized companies, and such other duties, authorities and responsibilities as may reasonably be assigned to CONSULTANT as the Chief Executive Officer or the Board of Directors of the REIT (the \"Board of Directors\" or the \"Board\") shall designate from time to time that are not inconsistent with CONSULTANT's position and that are consistent with the bylaws of the REIT and/or the limited partnership agreement of the REIT's operating partnership, Medalist Diversified Holdings, L.P., each as may be amended from time to time, including, but not limited to, managing the affairs of the Company.",
+   "start": 22452,
+   "end": 23260
+  },
+  {
+   "category": "unlimited_revisions",
+   "risk_level": "high",
+   "quoted_text": "CONSULTANT agrees to make all revisions, additions, deletions or alterations as requested by the Company.",
+   "start": 2533,
+   "end": 2638
+  },
+  {
+   "category": "ip_transfer_before_payment",
+   "risk_level": "high",
+   "quoted_text": "CONSULTANT acknowledges that CONSULTANT's rights in all discoveries, concepts, ideas, inventions, innovations, improvements, developments, methods, designs, analyses, drawings, reports, patent applications, copyrightable work and mask work (whether or not including any Proprietary Information) and all registrations or applications related thereto, all other proprietary information and all similar or related information (whether or not patentable) which relate to the Company's actual or anticipated business, research and development or existing or future products or services and which were or are conceived, developed, contributed to or made or reduced to practice by CONSULTANT (whether alone or jointly with others) while under contract with the Company, whether before or after the date of this Agreement (\"Work Product\"), belong to the Company.",
+   "start": 5822,
+   "end": 6676
+  }
+ ],
+ "email": true,
+ "seconds": 54.0,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 8579,
+   "prompt_tokens": 6667,
+   "output_tokens": 1912,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 40.31,
+   "content": {
+    "findings": [
+     {
+      "category": "scope_creep",
+      "risk_level": "high",
+      "quoted_text": "CONSULTANT shall have the duties, authorities and responsibilities as are required by CONSULTANT's position commensurate with the duties, authorities and responsibilities of persons in similar capacities in similarly sized companies, and such other duties, authorities and responsibilities as may reasonably be assigned to CONSULTANT as the Chief Executive Officer or the Board of Directors of the REIT (the \"Board of Directors\" or the \"Board\") shall designate from time to time that are not inconsistent with CONSULTANT's position and that are consistent with the bylaws of the REIT and/or the limited partnership agreement of the REIT's operating partnership, Medalist Diversified Holdings, L.P., each as may be amended from time to time, including, but not limited to, managing the affairs of the Company.",
+      "explanation": "You must take on any extra duties the client assigns from time to time, with no requirement for a written change order or extra pay for that additional work.",
+      "suggested_change": "The Contractor shall perform only the duties described in the Statement of Work. Any additional duties must be agreed in a written change order signed by both parties before work begins, stating the revised duties, timeline, and additional compensation."
+     },
+     {
+      "category": "unlimited_revisions",
+      "risk_level": "high",
+      "quoted_text": "CONSULTANT agrees to make all revisions, additions, deletions or alterations as requested by the Company.",
+      "explanation": "You must make every revision the client requests, with no limit on rounds, so the work can continue indefinitely without extra payment.",
+      "suggested_change": "The Contractor shall provide up to three (3) rounds of revisions for each deliverable. Additional revision rounds beyond the third shall be performed only under a written change order stating the additional scope and compensation."
+     },
+     {
+      "category": "ip_transfer_before_payment",
+      "risk_level": "high",
+      "quoted_text": "CONSULTANT acknowledges that CONSULTANT's rights in all discoveries, concepts, ideas, inventions, innovations, improvements, developments, methods, designs, analyses, drawings, reports, patent applications, copyrightable work and mask work (whether or not including any Proprietary Information) and all registrations or applications related thereto, all other proprietary information and all similar or related information (whether or not patentable) which relate to the Company's actual or anticipated business, research and development or existing or future products or services and which were or are conceived, developed, contributed to or made or reduced to practice by CONSULTANT (whether alone or jointly with others) while under contract with the Company, whether before or after the date of this Agreement (\"Work Product\"), belong to the Company.",
+      "explanation": "Your work is treated as belonging to the client as soon as you create it, with no condition that you be paid first, so you can lose ownership even if payment is delayed or withheld.",
+      "suggested_change": "Ownership of Work Product shall transfer to the Client only upon the Client's full payment of all amounts due for that Work Product. Until such payment, the Contractor retains all rights in the Work Product."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "client_email",
+   "tokens": 1695,
+   "prompt_tokens": 991,
+   "output_tokens": 704,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 13.67,
+   "content": {
+    "subject": "Proposed changes to the agreement",
+    "body": "Hi,\n\nThank you for sending over the draft of the agreement. I have reviewed it and would like to suggest a few changes before signing:\n\n- In plain English, the relevant clause allows extra duties to be assigned at any time without a written agreement or extra pay. I would suggest limiting the work to the duties described in the Statement of Work, with any additional duties agreed in a written change order signed by both parties before the work begins, stating the revised duties, timeline, and additional compensation.\n\n- In plain English, the relevant clause requires unlimited revisions with no set number of rounds and no extra payment for ongoing changes. I would suggest providing up to three rounds of revisions for each deliverable, with additional rounds performed only under a written change order stating the additional scope and compensation.\n\n- In plain English, the relevant clause treats work as belonging to the client as soon as it is created, even if payment has not yet been made. I would suggest that ownership transfer only upon full payment of all amounts due for that work, with rights retained until such payment.\n\nThank you for considering these suggestions — I look forward to hearing your thoughts."
+   }
+  }
+ ],
+ "dropped": []
+}

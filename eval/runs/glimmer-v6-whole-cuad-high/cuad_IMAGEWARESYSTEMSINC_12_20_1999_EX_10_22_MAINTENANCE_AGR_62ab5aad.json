@@ -1,0 +1,51 @@
+{
+ "id": "cuad:IMAGEWARESYSTEMSINC_12_20_1999-EX-10.22-MAINTENANCE AGREEMENT",
+ "chars": 21778,
+ "findings": [
+  {
+   "category": "ip_transfer_before_payment",
+   "risk_level": "high",
+   "quoted_text": "(c)  give title to all modifications and improvements to the PSS           Software which XIMAGE generally makes available to its other           customers (at no additional Charge) under standard software           maintenance agreements relating to the Software.",
+   "start": 6173,
+   "end": 6437
+  }
+ ],
+ "email": true,
+ "seconds": 195.9,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 12202,
+   "prompt_tokens": 6035,
+   "output_tokens": 6167,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 163.44,
+   "content": {
+    "findings": [
+     {
+      "category": "ip_transfer_before_payment",
+      "risk_level": "high",
+      "quoted_text": "(c)  give title to all modifications and improvements to the PSS Software which XIMAGE generally makes available to its other customers (at no additional Charge) under standard software maintenance agreements relating to the Software.",
+      "explanation": "You must give the client ownership of all modifications and improvements you make available, with no condition that you be paid first. That means the client can own your work while payment is still outstanding.",
+      "suggested_change": "The Contractor shall retain ownership of all modifications and improvements until the Client has paid all amounts due for those modifications in full, at which point ownership shall transfer to the Client."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "client_email",
+   "tokens": 2432,
+   "prompt_tokens": 511,
+   "output_tokens": 1921,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 32.43,
+   "content": {
+    "subject": "Proposed changes to the agreement",
+    "body": "Hello,\n\nThank you for sending over the agreement. Before signing, I wanted to flag one clause for a possible change:\n\n- The relevant clause currently appears to require transfer of ownership of modifications and improvements to the software, without linking that transfer to payment. I would suggest retaining ownership until all amounts due for those modifications have been paid in full, after which ownership would transfer.\n\nThank you for considering this, and please let me know your thoughts."
+   }
+  }
+ ],
+ "dropped": []
+}

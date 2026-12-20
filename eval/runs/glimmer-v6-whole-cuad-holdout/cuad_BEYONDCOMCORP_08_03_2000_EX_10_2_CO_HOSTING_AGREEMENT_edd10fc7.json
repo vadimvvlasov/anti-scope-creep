@@ -1,0 +1,79 @@
+{
+ "id": "cuad:BEYONDCOMCORP_08_03_2000-EX-10.2-CO-HOSTING AGREEMENT",
+ "chars": 58300,
+ "findings": [
+  {
+   "category": "uncapped_liability",
+   "risk_level": "medium",
+   "quoted_text": "EXCEPT FOR CLAIMS UNDER SECTION 9 HEREOF, THE      LIABILITY OF A PARTY TO THE OTHER FOR DIRECT DAMAGES SHALL NOT EXCEED      FIFTEEN MILLION DOLLARS.",
+   "start": 25569,
+   "end": 25719
+  },
+  {
+   "category": "unfavorable_payment_terms",
+   "risk_level": "medium",
+   "quoted_text": "A non-refundable initial payment of Two Million Five Hundred Thousand           Dollars ($2,500,000) payable as follows: $2,000,000 on or before\n\n\n\n\n\n       September 30, 1998, and the balance within sixty (60) days of the           execution of this Agreement.",
+   "start": 31847,
+   "end": 32108
+  },
+  {
+   "category": "unfavorable_payment_terms",
+   "risk_level": "high",
+   "quoted_text": "(ii) if the Minimum Revenue           Target (as defined in Part 2 of this Exhibit \"A\") for the first year           of the Term is not achieved by the first anniversary of the Effective           Date, in which case no quarterly payments are payable until such time           as the Minimum Revenue Target for the first year of the Term is           achieved at which point Co-Host will resume making future quarterly           payments on the schedule and in the amount set forth above for the           duration of the Term",
+   "start": 32595,
+   "end": 33121
+  }
+ ],
+ "email": true,
+ "seconds": 56.6,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 14756,
+   "prompt_tokens": 12881,
+   "output_tokens": 1875,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 46.82,
+   "content": {
+    "findings": [
+     {
+      "category": "uncapped_liability",
+      "risk_level": "medium",
+      "quoted_text": "EXCEPT FOR CLAIMS UNDER SECTION 9 HEREOF, THE LIABILITY OF A PARTY TO THE OTHER FOR DIRECT DAMAGES SHALL NOT EXCEED FIFTEEN MILLION DOLLARS.",
+      "explanation": "You have a $15 million cap, but claims under Section 9 — including your indemnification and IP-infringement obligations — are taken out of that cap with no separate limit. That leaves your exposure for those claims unlimited.",
+      "suggested_change": "The liability of a party to the other for direct damages shall not exceed the total fees paid under this Agreement, except for liability for confidentiality breaches, gross negligence, willful misconduct, or fraud, which shall be subject to a separate cap of two times the total fees paid under this Agreement."
+     },
+     {
+      "category": "unfavorable_payment_terms",
+      "risk_level": "medium",
+      "quoted_text": "A non-refundable initial payment of Two Million Five Hundred Thousand Dollars ($2,500,000) payable as follows: $2,000,000 on or before September 30, 1998, and the balance within sixty (60) days of the execution of this Agreement.",
+      "explanation": "Part of your initial fee is not due for 60 days after execution, well past the usual 30-day payment period. That delays when you get paid for work you have already provided.",
+      "suggested_change": "The Client shall pay the Contractor the initial payment of Two Million Five Hundred Thousand Dollars ($2,500,000) within thirty (30) days of the execution of this Agreement."
+     },
+     {
+      "category": "unfavorable_payment_terms",
+      "risk_level": "high",
+      "quoted_text": "(ii) if the Minimum Revenue Target (as defined in Part 2 of this Exhibit \"A\") for the first year of the Term is not achieved by the first anniversary of the Effective Date, in which case no quarterly payments are payable until such time as the Minimum Revenue Target for the first year of the Term is achieved at which point Co-Host will resume making future quarterly payments on the schedule and in the amount set forth above for the duration of the Term",
+      "explanation": "Your quarterly fees can be withheld indefinitely until the Client reaches its revenue target, even though you continue to provide the marketing consideration. You have no control over whether or when that target is met.",
+      "suggested_change": "The Client shall pay the Contractor each quarterly payment of $312,500 on the scheduled dates during the Term, regardless of whether any revenue target has been achieved."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "client_email",
+   "tokens": 1565,
+   "prompt_tokens": 881,
+   "output_tokens": 684,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 9.7,
+   "content": {
+    "subject": "Proposed changes to the agreement",
+    "body": "Hello,\n\nThank you for sharing the draft agreement. I appreciate the opportunity to review it, and I would like to discuss a few points before signing.\n\n- The relevant clause sets a cap on direct damages, but it excludes certain claims, including indemnification and intellectual property claims, with no separate limit. That could leave exposure unlimited for those claims. I would propose capping direct damages at the total fees paid under the agreement, with a separate cap of two times the total fees paid for confidentiality breaches, gross negligence, willful misconduct, or fraud.\n\n- The relevant clause allows part of the initial payment to be paid up to 60 days after execution. I would propose that the full initial payment of $2,500,000 be paid within 30 days of execution.\n\n- The relevant clause allows quarterly payments to be withheld until a revenue target is achieved, even though services continue to be provided. I would propose that each quarterly payment of $312,500 be paid on the scheduled dates during the term, regardless of whether any revenue target has been achieved.\n\nPlease let me know your thoughts. I hope we can reach agreement soon.\n\nMany thanks,"
+   }
+  }
+ ],
+ "dropped": []
+}

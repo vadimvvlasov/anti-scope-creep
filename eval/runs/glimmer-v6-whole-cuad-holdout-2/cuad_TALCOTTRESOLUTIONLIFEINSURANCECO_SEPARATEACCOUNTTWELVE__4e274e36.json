@@ -1,0 +1,22 @@
+{
+ "id": "cuad:TALCOTTRESOLUTIONLIFEINSURANCECO-SEPARATEACCOUNTTWELVE_04_30_2020-EX-99.8(L)-SERVICE AGREEMENT",
+ "chars": 29797,
+ "findings": [],
+ "email": false,
+ "seconds": 17.4,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 7979,
+   "prompt_tokens": 7629,
+   "output_tokens": 350,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 17.4,
+   "content": {
+    "findings": []
+   }
+  }
+ ],
+ "dropped": []
+}

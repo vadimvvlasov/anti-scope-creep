@@ -1,0 +1,34 @@
+{
+ "id": "cuad:WEBHELPCOMINC_03_22_2000-EX-10.8-HOSTING AGREEMENT",
+ "chars": 19257,
+ "findings": [],
+ "email": false,
+ "seconds": 47.7,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 5133,
+   "prompt_tokens": 4283,
+   "output_tokens": 850,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 24.55,
+   "content": {
+    "findings": []
+   }
+  },
+  {
+   "schema": "contract_findings",
+   "tokens": 3694,
+   "prompt_tokens": 3344,
+   "output_tokens": 350,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 23.11,
+   "content": {
+    "findings": []
+   }
+  }
+ ],
+ "dropped": []
+}

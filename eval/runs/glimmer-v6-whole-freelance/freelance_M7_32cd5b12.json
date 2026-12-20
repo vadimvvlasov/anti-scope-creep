@@ -1,0 +1,65 @@
+{
+ "id": "freelance:M7",
+ "chars": 3042,
+ "findings": [
+  {
+   "category": "unfavorable_payment_terms",
+   "risk_level": "high",
+   "quoted_text": "Client shall pay each milestone amount within ninety (90) days after Client's final acceptance of the complete Software.",
+   "start": 921,
+   "end": 1041
+  },
+  {
+   "category": "ip_transfer_before_payment",
+   "risk_level": "high",
+   "quoted_text": "Upon delivery of each Milestone, Developer assigns to Client all right, title, and interest, including copyrights and patent rights, in and to the custom software code, database schemas, and visual assets developed under this Agreement.",
+   "start": 1928,
+   "end": 2164
+  }
+ ],
+ "email": true,
+ "seconds": 22.6,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 3646,
+   "prompt_tokens": 2638,
+   "output_tokens": 1008,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 12.94,
+   "content": {
+    "findings": [
+     {
+      "category": "unfavorable_payment_terms",
+      "risk_level": "high",
+      "quoted_text": "Client shall pay each milestone amount within ninety (90) days after Client's final acceptance of the complete Software.",
+      "explanation": "You must wait at least 90 days after final acceptance before you get paid, and early milestones are tied to completion of the whole project. That leaves you carrying the cost of work for a long time.",
+      "suggested_change": "The Client shall pay each milestone amount within thirty (30) days after the Contractor's delivery of the applicable Milestone and invoice therefor."
+     },
+     {
+      "category": "ip_transfer_before_payment",
+      "risk_level": "high",
+      "quoted_text": "Upon delivery of each Milestone, Developer assigns to Client all right, title, and interest, including copyrights and patent rights, in and to the custom software code, database schemas, and visual assets developed under this Agreement.",
+      "explanation": "Ownership passes to the client as soon as you deliver each milestone, even if you have not been paid for it. You could lose your rights in the work before receiving payment.",
+      "suggested_change": "Upon receipt of payment in full for each Milestone, the Contractor shall assign to the Client all right, title, and interest, including copyrights and patent rights, in and to the custom software code, database schemas, and visual assets delivered for that Milestone."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "client_email",
+   "tokens": 1507,
+   "prompt_tokens": 646,
+   "output_tokens": 861,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 9.68,
+   "content": {
+    "subject": "Proposed changes to the agreement",
+    "body": "Hi there,\n\nThanks for sending over the agreement. I would like to suggest a couple of small tweaks to the relevant clause(s) before signing:\n\n- The agreement currently ties payment to final acceptance of the complete software, with payment due within ninety (90) days, so early milestones could be paid for a long time after delivery. I would propose instead that each milestone amount be payable within thirty (30) days after delivery of that milestone and the related invoice.\n- The agreement currently transfers ownership of the delivered work as soon as each milestone is delivered, even if payment has not yet been received. I would propose instead that ownership transfer for a milestone take place upon receipt of payment in full for that milestone.\n\nThanks very much for considering these points — I am happy to discuss them further.\n\nBest regards,"
+   }
+  }
+ ],
+ "dropped": []
+}

@@ -1,0 +1,22 @@
+{
+ "id": "cuad:PacificapEntertainmentHoldingsInc_20051115_8-KA_EX-1.01_4300894_EX-1.01_Content License Agreement",
+ "chars": 18138,
+ "findings": [],
+ "email": false,
+ "seconds": 25.6,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 6484,
+   "prompt_tokens": 5806,
+   "output_tokens": 678,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 25.58,
+   "content": {
+    "findings": []
+   }
+  }
+ ],
+ "dropped": []
+}

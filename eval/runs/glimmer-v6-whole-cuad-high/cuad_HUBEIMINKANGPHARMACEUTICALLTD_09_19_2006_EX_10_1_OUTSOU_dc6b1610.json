@@ -1,0 +1,22 @@
+{
+ "id": "cuad:HUBEIMINKANGPHARMACEUTICALLTD_09_19_2006-EX-10.1-OUTSOURCING AGREEMENT",
+ "chars": 11322,
+ "findings": [],
+ "email": false,
+ "seconds": 67.5,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 7000,
+   "prompt_tokens": 4291,
+   "output_tokens": 2709,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 67.53,
+   "content": {
+    "findings": []
+   }
+  }
+ ],
+ "dropped": []
+}

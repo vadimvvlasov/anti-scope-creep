@@ -1,0 +1,72 @@
+{
+ "id": "cuad:MEDALISTDIVERSIFIEDREIT,INC_05_18_2020-EX-10.1-CONSULTING AGREEMENT",
+ "chars": 24315,
+ "findings": [
+  {
+   "category": "scope_creep",
+   "risk_level": "high",
+   "quoted_text": "CONSULTANT agrees to make all revisions, additions, deletions or alterations as requested by the Company.",
+   "start": 2533,
+   "end": 2638
+  },
+  {
+   "category": "ip_transfer_before_payment",
+   "risk_level": "high",
+   "quoted_text": "CONSULTANT hereby assigns and agrees to assign to the Company all right, title and interest, including a copyright, in and to such copyrightable work.",
+   "start": 7414,
+   "end": 7564
+  }
+ ],
+ "email": true,
+ "seconds": 49.4,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 7877,
+   "prompt_tokens": 6667,
+   "output_tokens": 1210,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 34.74,
+   "content": {
+    "findings": [
+     {
+      "category": "scope_creep",
+      "risk_level": "high",
+      "quoted_text": "CONSULTANT agrees to make all revisions, additions, deletions or alterations as requested by the Company.",
+      "explanation": "You must make any revisions, additions, deletions or alterations the Client asks for, with no change-order process and no extra pay for the extra work.",
+      "suggested_change": "The Contractor shall make revisions, additions, deletions or alterations only as set out in a written change order signed by both parties stating the revised scope and any additional fee."
+     },
+     {
+      "category": "unlimited_revisions",
+      "risk_level": "high",
+      "quoted_text": "CONSULTANT agrees to make all revisions, additions, deletions or alterations as requested by the Company.",
+      "explanation": "There is no limit on how many revision rounds the Client can request, so you could be revising the work indefinitely at no additional charge.",
+      "suggested_change": "The Client may request up to three rounds of revisions within the agreed scope, and any further rounds shall be charged at the agreed hourly rate."
+     },
+     {
+      "category": "ip_transfer_before_payment",
+      "risk_level": "high",
+      "quoted_text": "CONSULTANT hereby assigns and agrees to assign to the Company all right, title and interest, including a copyright, in and to such copyrightable work.",
+      "explanation": "You assign ownership of your work to the Client immediately upon creation, with no condition that you be paid first, so the Client owns the work even if payment is delayed or not made.",
+      "suggested_change": "All right, title and interest in copyrightable work created under this Agreement shall transfer to the Client only upon the Client's receipt of full payment for that work."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "client_email",
+   "tokens": 1289,
+   "prompt_tokens": 605,
+   "output_tokens": 684,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 14.67,
+   "content": {
+    "subject": "Proposed changes to the agreement",
+    "body": "Hello,\n\nThank you for sharing the agreement. I have reviewed the relevant clauses and would like to suggest a couple of small changes before signing.\n\n- The relevant clause currently appears to require unlimited revisions, additions, deletions or alterations at no extra cost. I would like to propose that such changes be made only as set out in a written change order signed by both parties, stating the revised scope and any additional fee.\n- The relevant clause currently appears to transfer ownership of the work as soon as it is created, even if payment has not yet been received. I would like to propose that ownership transfer to you only upon receipt of full payment for that work.\n\nThank you very much for considering these suggestions. I look forward to hearing your thoughts.\n\nBest regards"
+   }
+  }
+ ],
+ "dropped": []
+}

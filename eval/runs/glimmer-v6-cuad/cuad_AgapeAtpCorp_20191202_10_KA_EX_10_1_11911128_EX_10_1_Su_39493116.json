@@ -1,0 +1,34 @@
+{
+ "id": "cuad:AgapeAtpCorp_20191202_10-KA_EX-10.1_11911128_EX-10.1_Supply Agreement",
+ "chars": 20693,
+ "findings": [],
+ "email": false,
+ "seconds": 34.3,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 4854,
+   "prompt_tokens": 4425,
+   "output_tokens": 429,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 16.06,
+   "content": {
+    "findings": []
+   }
+  },
+  {
+   "schema": "contract_findings",
+   "tokens": 4235,
+   "prompt_tokens": 3751,
+   "output_tokens": 484,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 18.2,
+   "content": {
+    "findings": []
+   }
+  }
+ ],
+ "dropped": []
+}

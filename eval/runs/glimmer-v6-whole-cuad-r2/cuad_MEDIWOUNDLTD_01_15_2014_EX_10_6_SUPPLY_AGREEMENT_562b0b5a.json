@@ -1,0 +1,51 @@
+{
+ "id": "cuad:MEDIWOUNDLTD_01_15_2014-EX-10.6-SUPPLY AGREEMENT",
+ "chars": 49915,
+ "findings": [
+  {
+   "category": "unfavorable_payment_terms",
+   "risk_level": "high",
+   "quoted_text": "For avoidance of doubt, payments will be made only after receiving exemption from tax deduction approval from the tax authority in Israel.",
+   "start": 13986,
+   "end": 14124
+  }
+ ],
+ "email": true,
+ "seconds": 39.1,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 13145,
+   "prompt_tokens": 12282,
+   "output_tokens": 863,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 28.09,
+   "content": {
+    "findings": [
+     {
+      "category": "unfavorable_payment_terms",
+      "risk_level": "high",
+      "quoted_text": "For avoidance of doubt, payments will be made only after receiving exemption from tax deduction approval from the tax authority in Israel.",
+      "explanation": "You may not be paid until the client obtains a tax exemption, and delay for that reason is excused. That makes payment conditional and indefinite, rather than due on a fixed date after delivery.",
+      "suggested_change": "Payments shall be made within 30 days after the invoice date, without condition on obtaining a tax exemption, and any taxes required to be withheld shall be deducted from the payment and remitted by the Client to the applicable tax authority."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "client_email",
+   "tokens": 1365,
+   "prompt_tokens": 508,
+   "output_tokens": 857,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 10.93,
+   "content": {
+    "subject": "Proposed changes to the agreement",
+    "body": "Hi,\n\nThank you for sending the agreement. I would like to suggest a small change to one clause before signing.\n\n- The relevant clause makes payment depend on first obtaining a tax exemption approval, so there is no fixed date for payment after invoicing. I would propose changing it so that payments are made within 30 days after the invoice date, without that condition, and any taxes required to be withheld are deducted from the payment and remitted by you to the applicable tax authority.\n\nPlease let me know if this works for you. Thank you for considering it."
+   }
+  }
+ ],
+ "dropped": []
+}

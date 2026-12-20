@@ -1,0 +1,22 @@
+{
+ "id": "cuad:PhoenixNewMediaLtd_20110421_F-1_EX-10.17_6958322_EX-10.17_Content License Agreement",
+ "chars": 25060,
+ "findings": [],
+ "email": false,
+ "seconds": 23.1,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 7667,
+   "prompt_tokens": 7185,
+   "output_tokens": 482,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 23.07,
+   "content": {
+    "findings": []
+   }
+  }
+ ],
+ "dropped": []
+}

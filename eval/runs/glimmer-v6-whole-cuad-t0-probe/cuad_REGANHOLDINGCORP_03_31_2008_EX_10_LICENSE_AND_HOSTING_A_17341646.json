@@ -1,0 +1,22 @@
+{
+ "id": "cuad:REGANHOLDINGCORP_03_31_2008-EX-10-LICENSE AND HOSTING AGREEMENT",
+ "chars": 55889,
+ "findings": [],
+ "email": false,
+ "seconds": 28.1,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 13307,
+   "prompt_tokens": 12918,
+   "output_tokens": 389,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 28.08,
+   "content": {
+    "findings": []
+   }
+  }
+ ],
+ "dropped": []
+}

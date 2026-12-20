@@ -1,0 +1,51 @@
+{
+ "id": "cuad:GlobalTechnologiesGroupInc_20050928_10KSB_EX-10.9_4148808_EX-10.9_Content License Agreement",
+ "chars": 39596,
+ "findings": [
+  {
+   "category": "unfavorable_payment_terms",
+   "risk_level": "high",
+   "quoted_text": "All payments hereunder shall be payable to IMNTV in United States Dollars on a quarterly basis upon receipt from the wireless carriers in the Territory, except as follows:",
+   "start": 18598,
+   "end": 18769
+  }
+ ],
+ "email": true,
+ "seconds": 52.5,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 11490,
+   "prompt_tokens": 10332,
+   "output_tokens": 1158,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 41.84,
+   "content": {
+    "findings": [
+     {
+      "category": "unfavorable_payment_terms",
+      "risk_level": "high",
+      "quoted_text": "All payments hereunder shall be payable to IMNTV in United States Dollars on a quarterly basis upon receipt from the wireless carriers in the Territory, except as follows:",
+      "explanation": "You are paid only after, and only when, the distributor receives money from the carriers, so you have no fixed deadline for payment and the timing depends on the distributor. This can leave you waiting indefinitely for royalties for work already supplied.",
+      "suggested_change": "All payments hereunder shall be payable to the Contractor in United States Dollars within thirty (30) days after the end of each calendar quarter, regardless of when the Client receives payment from any carrier or third party."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "client_email",
+   "tokens": 1147,
+   "prompt_tokens": 522,
+   "output_tokens": 625,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 10.64,
+   "content": {
+    "subject": "Proposed changes to the agreement",
+    "body": "Hi there,\n\nThanks so much for sharing the agreement — I appreciate you sending it over.\n\nBefore signing, I wanted to raise one point for your consideration:\n\n- The relevant clause currently links payment to when the distributor receives money from carriers, so there is no fixed deadline for payment and the timing depends on payments I don't control. I would propose instead that payment be made within thirty (30) days after the end of each calendar quarter, regardless of when payment is received from any carrier or third party.\n\nWould you be open to discussing this wording? I want to make sure the agreement works well for both of us.\n\nThanks again, and I look forward to hearing your thoughts."
+   }
+  }
+ ],
+ "dropped": []
+}

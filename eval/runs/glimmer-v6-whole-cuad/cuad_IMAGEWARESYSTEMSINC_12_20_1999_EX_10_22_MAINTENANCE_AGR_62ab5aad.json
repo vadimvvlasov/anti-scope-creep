@@ -1,0 +1,22 @@
+{
+ "id": "cuad:IMAGEWARESYSTEMSINC_12_20_1999-EX-10.22-MAINTENANCE AGREEMENT",
+ "chars": 21778,
+ "findings": [],
+ "email": false,
+ "seconds": 27.4,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 6709,
+   "prompt_tokens": 6035,
+   "output_tokens": 674,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 27.38,
+   "content": {
+    "findings": []
+   }
+  }
+ ],
+ "dropped": []
+}

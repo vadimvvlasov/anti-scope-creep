@@ -1,0 +1,51 @@
+{
+ "id": "cuad:LegacyEducationAllianceInc_20200330_10-K_EX-10.18_12090678_EX-10.18_Development Agreement",
+ "chars": 46255,
+ "findings": [
+  {
+   "category": "ip_transfer_before_payment",
+   "risk_level": "high",
+   "quoted_text": "For the avoidance of doubt, T&B shall remain the owner of all right, title and interest in and to the Derivative Works from inception.",
+   "start": 8668,
+   "end": 8802
+  }
+ ],
+ "email": true,
+ "seconds": 47.4,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 13370,
+   "prompt_tokens": 11982,
+   "output_tokens": 1388,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 36.34,
+   "content": {
+    "findings": [
+     {
+      "category": "ip_transfer_before_payment",
+      "risk_level": "high",
+      "quoted_text": "For the avoidance of doubt, T&B shall remain the owner of all right, title and interest in and to the Derivative Works from inception.",
+      "explanation": "You create the Derivative Works, but ownership belongs to T&B from the moment they are created, regardless of whether you have been paid. You can lose control of your work before payment is made.",
+      "suggested_change": "The Contractor shall own all Derivative Works it creates, and ownership of such Derivative Works shall transfer to the Client only upon the Client's full payment for the work to which the Derivative Works relate."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "client_email",
+   "tokens": 1368,
+   "prompt_tokens": 504,
+   "output_tokens": 864,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 10.97,
+   "content": {
+    "subject": "Proposed changes to the agreement",
+    "body": "Hello,\n\nThank you for sending over the agreement. Before I sign, I'd like to raise one point for discussion:\n\n- The relevant clause says ownership of derivative works passes immediately when they are created, even if payment hasn't been made yet. To be clearer and fairer, I suggest that I retain ownership until payment for that work has been made in full, at which point ownership would transfer to you under the agreement.\n\nThank you for considering this — I look forward to your thoughts."
+   }
+  }
+ ],
+ "dropped": []
+}

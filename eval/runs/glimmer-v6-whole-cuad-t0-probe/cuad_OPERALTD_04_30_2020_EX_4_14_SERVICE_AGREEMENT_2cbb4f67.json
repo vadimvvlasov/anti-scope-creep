@@ -1,0 +1,51 @@
+{
+ "id": "cuad:OPERALTD_04_30_2020-EX-4.14-SERVICE AGREEMENT",
+ "chars": 20983,
+ "findings": [
+  {
+   "category": "unfavorable_payment_terms",
+   "risk_level": "medium",
+   "quoted_text": "After PC Financial confirms that invoice contents are correct, PC Financial shall pay within 45 days after confirming thus.",
+   "start": 12262,
+   "end": 12385
+  }
+ ],
+ "email": true,
+ "seconds": 20.1,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 7046,
+   "prompt_tokens": 6279,
+   "output_tokens": 767,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 12.6,
+   "content": {
+    "findings": [
+     {
+      "category": "unfavorable_payment_terms",
+      "risk_level": "medium",
+      "quoted_text": "After PC Financial confirms that invoice contents are correct, PC Financial shall pay within 45 days after confirming thus.",
+      "explanation": "You must wait up to 45 days after the client confirms the invoice, which is longer than the standard 30-day payment period and gives the client control over when payment starts.",
+      "suggested_change": "The Client shall pay each invoice within 30 days after receipt of the invoice from the Contractor."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "client_email",
+   "tokens": 1183,
+   "prompt_tokens": 476,
+   "output_tokens": 707,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 7.49,
+   "content": {
+    "subject": "Proposed changes to the agreement",
+    "body": "Hi,\n\nThanks for sending over the agreement. I’ve had a quick read through and there’s just one small change I’d like to suggest before signing:\n\n- The relevant clause currently allows payment up to 45 days after the invoice is confirmed, which is longer than the usual 30-day period and makes the start of the payment clock dependent on confirmation. I’d propose changing it so that payment is due within 30 days after receipt of the invoice.\n\nThanks so much for considering this — I’m happy to move ahead once we’ve finalised the agreement."
+   }
+  }
+ ],
+ "dropped": []
+}

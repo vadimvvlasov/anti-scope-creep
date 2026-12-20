@@ -1,0 +1,79 @@
+{
+ "id": "freelance:M5",
+ "chars": 19432,
+ "findings": [
+  {
+   "category": "one_sided_termination",
+   "risk_level": "medium",
+   "quoted_text": "Client may terminate for convenience upon 20 days' written notice. Contractor may not terminate for convenience. Fees for Services in progress at the effective termination date are not payable.",
+   "start": 9030,
+   "end": 9223
+  },
+  {
+   "category": "ip_transfer_before_payment",
+   "risk_level": "medium",
+   "quoted_text": "Upon payment of the first milestone invoice, Client owns all rights in all Deliverables, including Deliverables delivered after that payment.",
+   "start": 5121,
+   "end": 5262
+  },
+  {
+   "category": "uncapped_liability",
+   "risk_level": "medium",
+   "quoted_text": "The aggregate liability of either party arising from this Agreement is capped at USD 35,000, except that Contractor's indemnification obligations under Section 11 are not subject to this cap.",
+   "start": 8103,
+   "end": 8294
+  }
+ ],
+ "email": true,
+ "seconds": 23.6,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 6708,
+   "prompt_tokens": 5558,
+   "output_tokens": 1150,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 16.09,
+   "content": {
+    "findings": [
+     {
+      "category": "one_sided_termination",
+      "risk_level": "medium",
+      "quoted_text": "Client may terminate for convenience upon 20 days' written notice. Contractor may not terminate for convenience. Fees for Services in progress at the effective termination date are not payable.",
+      "explanation": "You cannot end the contract for convenience, but the client can on 20 days' notice and does not have to pay for work in progress when it stops.",
+      "suggested_change": "Either party may terminate this Agreement for convenience upon 20 days' written notice, and the Contractor shall be paid for Services performed and expenses incurred through the effective termination date."
+     },
+     {
+      "category": "ip_transfer_before_payment",
+      "risk_level": "medium",
+      "quoted_text": "Upon payment of the first milestone invoice, Client owns all rights in all Deliverables, including Deliverables delivered after that payment.",
+      "explanation": "You lose ownership of all your work, including work not yet delivered, after just the first milestone payment instead of after you are paid in full.",
+      "suggested_change": "Ownership of Deliverables shall transfer to the Client only upon receipt by the Contractor of full payment for those Deliverables."
+     },
+     {
+      "category": "uncapped_liability",
+      "risk_level": "medium",
+      "quoted_text": "The aggregate liability of either party arising from this Agreement is capped at USD 35,000, except that Contractor's indemnification obligations under Section 11 are not subject to this cap.",
+      "explanation": "Your total liability is capped, but your indemnification obligations are left out of that cap with no separate limit, so those claims could be unlimited.",
+      "suggested_change": "The aggregate liability of either party arising from this Agreement is capped at USD 35,000, including the Contractor's indemnification obligations under Section 11."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "client_email",
+   "tokens": 1343,
+   "prompt_tokens": 719,
+   "output_tokens": 624,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 7.51,
+   "content": {
+    "subject": "Proposed changes to the agreement",
+    "body": "Hi there,\n\nThanks for sending over the agreement. Before I sign, I wanted to suggest a few small changes to the relevant clauses:\n\n- On termination, the agreement currently allows only the client to end it for convenience on 20 days' notice, and work in progress at that point would not be payable. I would suggest that either party may terminate for convenience on 20 days' written notice, with payment for services performed and expenses incurred through the effective termination date.\n- On ownership, the relevant clause currently transfers all rights in all deliverables after the first milestone payment, even for work not yet delivered. I would suggest ownership transfers only upon receipt of full payment for those specific deliverables.\n- On liability, the agreement caps aggregate liability at USD 35,000, but excludes the contractor's indemnification obligations from that cap, leaving them unlimited. I would suggest the USD 35,000 cap apply to all obligations, including indemnification.\n\nThanks so much for considering these — happy to talk it through if helpful."
+   }
+  }
+ ],
+ "dropped": []
+}

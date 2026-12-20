@@ -1,0 +1,65 @@
+{
+ "id": "freelance:M3",
+ "chars": 19600,
+ "findings": [
+  {
+   "category": "uncapped_liability",
+   "risk_level": "high",
+   "quoted_text": "Contractor shall be liable for all losses, damages, costs, and claims arising from the Services, without limitation.",
+   "start": 8270,
+   "end": 8386
+  },
+  {
+   "category": "unfavorable_payment_terms",
+   "risk_level": "high",
+   "quoted_text": "Invoices are payable within 15 days after Client receives payment from its own customer.",
+   "start": 3790,
+   "end": 3878
+  }
+ ],
+ "email": true,
+ "seconds": 20.2,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 6307,
+   "prompt_tokens": 5585,
+   "output_tokens": 722,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 12.36,
+   "content": {
+    "findings": [
+     {
+      "category": "uncapped_liability",
+      "risk_level": "high",
+      "quoted_text": "Contractor shall be liable for all losses, damages, costs, and claims arising from the Services, without limitation.",
+      "explanation": "Your liability is stated to be unlimited, so you could be responsible for amounts far beyond what the client pays you. There is no ceiling protecting you if a claim arises.",
+      "suggested_change": "The Contractor's aggregate liability arising from this Agreement shall not exceed the total fees paid by the Client under this Agreement, except for fraud, willful misconduct, or amounts the Client owes the Contractor."
+     },
+     {
+      "category": "unfavorable_payment_terms",
+      "risk_level": "high",
+      "quoted_text": "Invoices are payable within 15 days after Client receives payment from its own customer.",
+      "explanation": "You are not paid on a fixed schedule, but only after the client receives payment from its own customer. That leaves your payment conditional and indefinite if the client delays or fails to get paid.",
+      "suggested_change": "Invoices shall be payable within 15 days after the invoice date, regardless of whether the Client has been paid by its own customer."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "client_email",
+   "tokens": 1276,
+   "prompt_tokens": 598,
+   "output_tokens": 678,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 7.83,
+   "content": {
+    "subject": "Proposed changes to the agreement",
+    "body": "Hi,\n\nThank you for sending over the agreement. Before signing, I wanted to raise two points and suggest a small adjustment to each of the relevant clauses.\n\n- The relevant clause on liability currently makes it unlimited, so I could be responsible for amounts far beyond what is paid under the agreement. Could we change it so that my aggregate liability is capped at the total fees paid by you under the agreement, except for fraud, willful misconduct, or amounts you owe me?\n\n- The relevant clause on payment currently links my invoice to when you are paid by your own customer, which leaves the timing indefinite. Could we change it so invoices are payable within 15 days after the invoice date, regardless of whether you have been paid by your own customer?\n\nThanks so much for considering this — happy to discuss if helpful.\n\nBest regards"
+   }
+  }
+ ],
+ "dropped": []
+}

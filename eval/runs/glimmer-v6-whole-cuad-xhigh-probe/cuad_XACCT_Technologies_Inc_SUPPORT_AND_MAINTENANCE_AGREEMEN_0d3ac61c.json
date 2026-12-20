@@ -1,0 +1,22 @@
+{
+ "id": "cuad:XACCT Technologies, Inc.SUPPORT AND MAINTENANCE AGREEMENT",
+ "chars": 14193,
+ "findings": [],
+ "email": false,
+ "seconds": 19.2,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 5109,
+   "prompt_tokens": 4466,
+   "output_tokens": 643,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 19.19,
+   "content": {
+    "findings": []
+   }
+  }
+ ],
+ "dropped": []
+}

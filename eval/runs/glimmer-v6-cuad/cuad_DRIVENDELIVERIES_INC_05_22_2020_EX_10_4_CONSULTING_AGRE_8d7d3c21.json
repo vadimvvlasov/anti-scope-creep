@@ -1,0 +1,90 @@
+{
+ "id": "cuad:DRIVENDELIVERIES,INC_05_22_2020-EX-10.4-CONSULTING AGREEMENT",
+ "chars": 27899,
+ "findings": [
+  {
+   "category": "ip_transfer_before_payment",
+   "risk_level": "high",
+   "quoted_text": "Consultant also agrees to promptly make full written disclosure to the Company of any Inventions and to deliver and assign (or cause to be assigned) and irrevocably assigns fully to the Company all right, title and interest in and to the Inventions.",
+   "start": 8064,
+   "end": 8313
+  },
+  {
+   "category": "ip_transfer_before_payment",
+   "risk_level": "high",
+   "quoted_text": "Such records are and remain the sole property of the Company at all times and upon Company's request, Consultant shall deliver (or cause to be delivered) the same.",
+   "start": 10897,
+   "end": 11060
+  }
+ ],
+ "email": true,
+ "seconds": 76.4,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 4377,
+   "prompt_tokens": 3465,
+   "output_tokens": 912,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 19.09,
+   "content": {
+    "findings": [
+     {
+      "category": "ip_transfer_before_payment",
+      "risk_level": "high",
+      "quoted_text": "Consultant also agrees to promptly make full written disclosure to the Company of any Inventions and to deliver and assign (or cause to be assigned) and irrevocably assigns fully to the Company all right, title and interest in and to the Inventions.",
+      "explanation": "You assign ownership of your work to the client immediately as you create it, with no requirement that you be paid first. You can lose the rights to your work even if the client never pays you.",
+      "suggested_change": "All right, title, and interest in Inventions created by the Contractor under this Agreement shall transfer to the Client upon receipt by the Contractor of full payment for the Services to which those Inventions relate."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "contract_findings",
+   "tokens": 4761,
+   "prompt_tokens": 3634,
+   "output_tokens": 1127,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 30.19,
+   "content": {
+    "findings": [
+     {
+      "category": "ip_transfer_before_payment",
+      "risk_level": "high",
+      "quoted_text": "Such records are and remain the sole property of the Company at all times and upon Company's request, Consultant shall deliver (or cause to be delivered) the same.",
+      "explanation": "You create the records while working, but they belong to the client immediately, regardless of whether you have been paid. That means you lose ownership of your work product before payment is complete.",
+      "suggested_change": "The Contractor shall retain ownership of its work records until the Company has paid all amounts due for the Services to which the records relate, and shall deliver copies of such records to the Company upon such payment."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "contract_findings",
+   "tokens": 4410,
+   "prompt_tokens": 4004,
+   "output_tokens": 406,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 14.54,
+   "content": {
+    "findings": []
+   }
+  },
+  {
+   "schema": "client_email",
+   "tokens": 1305,
+   "prompt_tokens": 663,
+   "output_tokens": 642,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 12.58,
+   "content": {
+    "subject": "Proposed changes to the agreement",
+    "body": "Hello,\n\nThank you for sending over the agreement. I have reviewed the relevant clauses and would like to propose a couple of small changes before signing.\n\n- Regarding the relevant clause on Inventions: as written, ownership of my work would pass to you as soon as I create it, even if payment has not yet been made. I would like to propose that ownership transfer instead takes place upon receipt of full payment for the services to which those Inventions relate.\n\n- Regarding the relevant clause on records: as written, the records I create would belong to you immediately, regardless of whether payment has been completed. I would like to propose that I retain ownership of my work records until all amounts due for the related services have been paid, and then deliver copies of those records to you upon such payment.\n\nThank you for considering these suggestions, and I look forward to hearing your thoughts."
+   }
+  }
+ ],
+ "dropped": []
+}

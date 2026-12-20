@@ -1,0 +1,22 @@
+{
+ "id": "cuad:WEBHELPCOMINC_03_22_2000-EX-10.8-HOSTING AGREEMENT",
+ "chars": 19257,
+ "findings": [],
+ "email": false,
+ "seconds": 85.6,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 8454,
+   "prompt_tokens": 5711,
+   "output_tokens": 2743,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 85.61,
+   "content": {
+    "findings": []
+   }
+  }
+ ],
+ "dropped": []
+}

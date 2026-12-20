@@ -1,0 +1,51 @@
+{
+ "id": "cuad:XACCT Technologies, Inc.SUPPORT AND MAINTENANCE AGREEMENT",
+ "chars": 14193,
+ "findings": [
+  {
+   "category": "one_sided_termination",
+   "risk_level": "medium",
+   "quoted_text": "The Agreement will be automatically          renewed for additional one (1) year terms (subject to applicable fee          adjustments) unless thirty (30) days prior to the anniversary of the          Effective Date Licensee gives written notice to XACCT of its intention          not to renew.",
+   "start": 9162,
+   "end": 9456
+  }
+ ],
+ "email": true,
+ "seconds": 146.3,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 9097,
+   "prompt_tokens": 4466,
+   "output_tokens": 4631,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 111.25,
+   "content": {
+    "findings": [
+     {
+      "category": "one_sided_termination",
+      "risk_level": "medium",
+      "quoted_text": "The Agreement will be automatically renewed for additional one (1) year terms (subject to applicable fee adjustments) unless thirty (30) days prior to the anniversary of the Effective Date Licensee gives written notice to XACCT of its intention not to renew.",
+      "explanation": "The client can opt out of renewal without giving a reason on 30 days' notice, while you can only refuse to renew if you stop generally providing the services. You are locked into auto-renewal with no matching right to end the agreement without cause, and nothing requires payment for costs already committed.",
+      "suggested_change": "Either party may elect not to renew this Agreement by giving at least thirty (30) days' written notice prior to the end of the then-current term, and the Client shall pay all fees for services provided through the end of that term."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "client_email",
+   "tokens": 2516,
+   "prompt_tokens": 559,
+   "output_tokens": 1957,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 35.06,
+   "content": {
+    "subject": "Proposed changes to the agreement",
+    "body": "Hi there,\n\nThank you for sharing the agreement. I've reviewed it and would like to suggest a small change before signing:\n\n- The relevant clause provides for automatic renewal for further one-year terms unless the client gives 30 days' notice before the anniversary not to renew. In plain terms, that gives the client a right to opt out without a reason, but does not give me the same right, which could leave me committed to renewals I may not want. I would suggest instead that either party may elect not to renew by giving at least 30 days' written notice before the end of the then-current term, with payment due for all services provided through the end of that term.\n\nThanks very much for considering this, and I'm happy to discuss it further.\n\nBest wishes"
+   }
+  }
+ ],
+ "dropped": []
+}

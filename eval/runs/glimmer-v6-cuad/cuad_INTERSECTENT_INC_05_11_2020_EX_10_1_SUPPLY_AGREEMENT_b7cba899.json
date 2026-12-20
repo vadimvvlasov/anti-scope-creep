@@ -1,0 +1,58 @@
+{
+ "id": "cuad:INTERSECTENT,INC_05_11_2020-EX-10.1-SUPPLY AGREEMENT",
+ "chars": 37970,
+ "findings": [],
+ "email": false,
+ "seconds": 48.0,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 4675,
+   "prompt_tokens": 4400,
+   "output_tokens": 275,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 12.49,
+   "content": {
+    "findings": []
+   }
+  },
+  {
+   "schema": "contract_findings",
+   "tokens": 4005,
+   "prompt_tokens": 3736,
+   "output_tokens": 269,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 10.28,
+   "content": {
+    "findings": []
+   }
+  },
+  {
+   "schema": "contract_findings",
+   "tokens": 4965,
+   "prompt_tokens": 4396,
+   "output_tokens": 569,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 17.85,
+   "content": {
+    "findings": []
+   }
+  },
+  {
+   "schema": "contract_findings",
+   "tokens": 3395,
+   "prompt_tokens": 3258,
+   "output_tokens": 137,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 7.3,
+   "content": {
+    "findings": []
+   }
+  }
+ ],
+ "dropped": []
+}

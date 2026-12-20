@@ -1,0 +1,38 @@
+{
+ "id": "cuad:FUSIONPHARMACEUTICALSINC_06_05_2020-EX-10.17-Supply Agreement - FUSION",
+ "chars": 40597,
+ "findings": [
+  {
+   "category": "one_sided_termination",
+   "risk_level": "low",
+   "quoted_text": "7.1 Termination by FUSION, Without Cause. FUSION may terminate this Agreement by providing written notice to the CPDC where: (a) [***] following the Effective Date of this Supply Agreement, FUSION may terminate this Agreement without cause by providing CPDC with [***] prior written notice.",
+   "start": 24844,
+   "end": 25134
+  }
+ ],
+ "email": false,
+ "seconds": 124.3,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 15071,
+   "prompt_tokens": 10405,
+   "output_tokens": 4666,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 124.22,
+   "content": {
+    "findings": [
+     {
+      "category": "one_sided_termination",
+      "risk_level": "low",
+      "quoted_text": "7.1 Termination by FUSION, Without Cause. FUSION may terminate this Agreement by providing written notice to the CPDC where: (a) [***] following the Effective Date of this Supply Agreement, FUSION may terminate this Agreement without cause by providing CPDC with [***] prior written notice.",
+      "explanation": "Only FUSION can end the agreement without cause on written notice, while you may terminate only for cause. That leaves you exposed to losing the work at the client's choice, even though amounts already chargeable can still be invoiced.",
+      "suggested_change": "Either the Client or the Contractor may terminate this Agreement without cause by providing the other party with 30 days' prior written notice, and the Contractor shall be paid for all work performed and costs incurred up to the effective date of termination."
+     }
+    ]
+   }
+  }
+ ],
+ "dropped": []
+}

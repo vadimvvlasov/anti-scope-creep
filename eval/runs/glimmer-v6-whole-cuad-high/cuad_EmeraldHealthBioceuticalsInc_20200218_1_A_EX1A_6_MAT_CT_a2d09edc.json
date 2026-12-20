@@ -1,0 +1,65 @@
+{
+ "id": "cuad:EmeraldHealthBioceuticalsInc_20200218_1-A_EX1A-6 MAT CTRCT_11987205_EX1A-6 MAT CTRCT_Development Agreement",
+ "chars": 16459,
+ "findings": [
+  {
+   "category": "scope_creep",
+   "risk_level": "low",
+   "quoted_text": "(c) Provide such other services related to the foregoing as EHS may reasonably request from time to time.",
+   "start": 1200,
+   "end": 1305
+  },
+  {
+   "category": "ip_transfer_before_payment",
+   "risk_level": "high",
+   "quoted_text": "EHS and EHN shall have the exclusive rights in and to all ingredients, product specifications, goodwill, and all other intellectual property rights associated with any Product(s); provided, however, that EHS and EHN shall not have any rights in or to Dr. Murray's name or likeness except as expressly granted in writing herein or via electronic transmission by Dr. Murray.",
+   "start": 2618,
+   "end": 2990
+  }
+ ],
+ "email": true,
+ "seconds": 177.9,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 11086,
+   "prompt_tokens": 5555,
+   "output_tokens": 5531,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 142.11,
+   "content": {
+    "findings": [
+     {
+      "category": "scope_creep",
+      "risk_level": "low",
+      "quoted_text": "(c) Provide such other services related to the foregoing as EHS may reasonably request from time to time.",
+      "explanation": "You must provide any other related services the client reasonably asks for, with no clear limit on what counts or how much extra work that covers. That can expand your duties beyond the services listed without a separate agreement on pay.",
+      "suggested_change": "The Contractor shall provide the services described in paragraphs (a) and (b) above. Any additional services requested by the Client that are not described in those paragraphs shall be provided only under a written change order stating the scope and the additional compensation."
+     },
+     {
+      "category": "ip_transfer_before_payment",
+      "risk_level": "high",
+      "quoted_text": "EHS and EHN shall have the exclusive rights in and to all ingredients, product specifications, goodwill, and all other intellectual property rights associated with any Product(s); provided, however, that EHS and EHN shall not have any rights in or to Dr. Murray's name or likeness except as expressly granted in writing herein or via electronic transmission by Dr. Murray.",
+      "explanation": "This gives the client exclusive rights to all intellectual property for products with no condition that you have been paid in full. You could lose ownership of your work even if payment is still owed.",
+      "suggested_change": "All intellectual property created by the Contractor under this Agreement shall be assigned to the Client only upon receipt by the Contractor of full payment for the work to which that intellectual property relates. Until that payment is made, the Contractor retains ownership of that intellectual property."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "client_email",
+   "tokens": 2618,
+   "prompt_tokens": 561,
+   "output_tokens": 2057,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 35.83,
+   "content": {
+    "subject": "Proposed changes to the agreement",
+    "body": "Hi there,\n\nThank you for sharing the draft agreement. I would be glad to proceed once we have made one small adjustment:\n\n- The relevant clause in the agreement gives the client exclusive rights to all intellectual property for the products, with no link to payment. In plain English, this could mean I lose ownership of my work even if payment is still outstanding. I would suggest that ownership transfer only when I have received full payment for the related work, with me retaining ownership until then.\n\nThank you very much for your understanding, and I look forward to your thoughts."
+   }
+  }
+ ],
+ "dropped": []
+}

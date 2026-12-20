@@ -1,0 +1,58 @@
+{
+ "id": "cuad:AlliedEsportsEntertainmentInc_20190815_8-K_EX-10.19_11788293_EX-10.19_Content License Agreement",
+ "chars": 35504,
+ "findings": [],
+ "email": false,
+ "seconds": 50.2,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 4671,
+   "prompt_tokens": 4234,
+   "output_tokens": 437,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 15.54,
+   "content": {
+    "findings": []
+   }
+  },
+  {
+   "schema": "contract_findings",
+   "tokens": 4903,
+   "prompt_tokens": 4418,
+   "output_tokens": 485,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 14.76,
+   "content": {
+    "findings": []
+   }
+  },
+  {
+   "schema": "contract_findings",
+   "tokens": 4562,
+   "prompt_tokens": 4360,
+   "output_tokens": 202,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 10.38,
+   "content": {
+    "findings": []
+   }
+  },
+  {
+   "schema": "contract_findings",
+   "tokens": 2611,
+   "prompt_tokens": 2164,
+   "output_tokens": 447,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 9.49,
+   "content": {
+    "findings": []
+   }
+  }
+ ],
+ "dropped": []
+}

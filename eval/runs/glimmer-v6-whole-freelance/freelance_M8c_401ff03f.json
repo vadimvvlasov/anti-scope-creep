@@ -1,0 +1,51 @@
+{
+ "id": "freelance:M8c",
+ "chars": 19492,
+ "findings": [
+  {
+   "category": "ip_transfer_before_payment",
+   "risk_level": "high",
+   "quoted_text": "Work Product created in the course of the project is the property of Client throughout. Contractor will transfer the Work Product to Client upon completion of the project, once Client has met all of its commercial obligations under this Agreement.",
+   "start": 5121,
+   "end": 5368
+  }
+ ],
+ "email": true,
+ "seconds": 27.6,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 6199,
+   "prompt_tokens": 5566,
+   "output_tokens": 633,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 16.31,
+   "content": {
+    "findings": [
+     {
+      "category": "ip_transfer_before_payment",
+      "risk_level": "high",
+      "quoted_text": "Work Product created in the course of the project is the property of Client throughout. Contractor will transfer the Work Product to Client upon completion of the project, once Client has met all of its commercial obligations under this Agreement.",
+      "explanation": "You would lose ownership of your work as soon as you create it, even if the Client has not paid you yet. The later promise to hand it over after payment does not protect your ownership.",
+      "suggested_change": "Title to Work Product shall pass to the Client only upon receipt by the Client and full payment by the Client for the relevant Work Product, and until then the Contractor shall retain ownership."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "client_email",
+   "tokens": 1371,
+   "prompt_tokens": 517,
+   "output_tokens": 854,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 11.2,
+   "content": {
+    "subject": "Proposed changes to the agreement",
+    "body": "Hello,\n\nThank you for sharing the agreement. Before signing, I would like to suggest one small change to the relevant clause:\n\n- The relevant clause currently states that Work Product belongs to the Client as soon as it is created, even if payment has not yet been made. In plain English, that would mean ownership passes immediately and is not linked to payment. I would propose instead that title to the Work Product pass to the Client only upon receipt and full payment for the relevant Work Product, with the Contractor retaining ownership until then.\n\nThank you for considering this, and I look forward to hearing from you."
+   }
+  }
+ ],
+ "dropped": []
+}

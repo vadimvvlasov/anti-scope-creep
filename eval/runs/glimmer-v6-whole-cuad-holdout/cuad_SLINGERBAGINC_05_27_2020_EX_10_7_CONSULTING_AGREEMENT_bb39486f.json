@@ -1,0 +1,65 @@
+{
+ "id": "cuad:SLINGERBAGINC_05_27_2020-EX-10.7-CONSULTING AGREEMENT",
+ "chars": 33425,
+ "findings": [
+  {
+   "category": "scope_creep",
+   "risk_level": "high",
+   "quoted_text": "the Consultant will provide any other services not specifically mentioned herein, but which by reason of the Consultant's capability, the Consultant knows or ought to know to be necessary to ensure that the best interests of the Company are maintained",
+   "start": 2351,
+   "end": 2602
+  },
+  {
+   "category": "scope_creep",
+   "risk_level": "high",
+   "quoted_text": "The Consultant will assume, obey, implement and execute such duties, directions, responsibilities, procedures, policies and lawful orders as may be determined or given from time to time by the Company.",
+   "start": 2608,
+   "end": 2809
+  }
+ ],
+ "email": true,
+ "seconds": 51.1,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 9961,
+   "prompt_tokens": 8650,
+   "output_tokens": 1311,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 37.3,
+   "content": {
+    "findings": [
+     {
+      "category": "scope_creep",
+      "risk_level": "high",
+      "quoted_text": "The Consultant will provide any other services not specifically mentioned herein, but which by reason of the Consultant's capability, the Consultant knows or ought to know to be necessary to ensure that the best interests of the Company are maintained.",
+      "explanation": "You must provide any extra services the Company thinks you should know are needed, even if they are not listed in the contract, with no written change order or extra pay. You could be required to do unpaid work beyond the agreed scope.",
+      "suggested_change": "The Contractor shall provide only the services expressly described in this Agreement, and any additional services shall be subject to a written change order stating the scope, price and timeline, signed by both parties before the work begins."
+     },
+     {
+      "category": "scope_creep",
+      "risk_level": "high",
+      "quoted_text": "The Consultant will assume, obey, implement and execute such duties, directions, responsibilities, procedures, policies and lawful orders as may be determined or given from time to time by the Company.",
+      "explanation": "You must accept new duties and directions from the Company at any time, with no limit and no extra pay. The Company can expand your work beyond the original services at no additional cost.",
+      "suggested_change": "The Contractor shall follow reasonable directions that are within the scope of services described in this Agreement; any direction that expands the scope shall be confirmed in a written change order stating the scope, price and timeline, signed by both parties before the work begins."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "client_email",
+   "tokens": 1423,
+   "prompt_tokens": 678,
+   "output_tokens": 745,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 13.72,
+   "content": {
+    "subject": "Proposed changes to the agreement",
+    "body": "Hi there,\n\nThank you for sending the agreement over. Before I sign, I wanted to raise a couple of points for your consideration:\n\n- The relevant clause in the agreement covers extra services that are not specifically listed, based on what the freelancer is expected to know is needed. In plain English, this could mean doing work beyond the agreed scope without a written change order or additional pay. I would propose that the freelancer provide only the services expressly described in the agreement, and that any additional services be covered by a written change order stating the scope, price and timeline, signed by both parties before the work begins.\n- Another relevant clause in the agreement asks the freelancer to accept duties and directions from time to time. In plain English, this could allow new work to be added at any time, with no limit and no additional pay. I would propose that the freelancer follow reasonable directions that are within the scope of services described in the agreement, and that any direction expanding that scope be confirmed in a written change order stating the scope, price and timeline, signed by both parties before the work begins.\n\nI would be happy to discuss these suggestions and look forward to getting this agreed.\n\nMany thanks,"
+   }
+  }
+ ],
+ "dropped": []
+}

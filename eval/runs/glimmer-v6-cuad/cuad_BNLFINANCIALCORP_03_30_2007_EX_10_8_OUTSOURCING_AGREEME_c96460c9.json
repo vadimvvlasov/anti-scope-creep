@@ -1,0 +1,87 @@
+{
+ "id": "cuad:BNLFINANCIALCORP_03_30_2007-EX-10.8-OUTSOURCING AGREEMENT",
+ "chars": 39863,
+ "findings": [
+  {
+   "category": "uncapped_liability",
+   "risk_level": "medium",
+   "quoted_text": "other than claims covered by paragraph 8(b) or paragraph 6(a) of this agreement (which claims are excluded from this paragraph 9(f) limitation), the liability of VIP to BNL for any reason and upon any cause of action or claim in contract, tort or otherwise shall be limited to the amount paid by BNL to VIP in the twelve (12) month period prior to the accrual of the action or claim for the specific service which is the subject of the action or claim",
+   "start": 18964,
+   "end": 19415
+  }
+ ],
+ "email": true,
+ "seconds": 69.0,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 4581,
+   "prompt_tokens": 4286,
+   "output_tokens": 295,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 12.88,
+   "content": {
+    "findings": []
+   }
+  },
+  {
+   "schema": "contract_findings",
+   "tokens": 5290,
+   "prompt_tokens": 4264,
+   "output_tokens": 1026,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 21.46,
+   "content": {
+    "findings": [
+     {
+      "category": "uncapped_liability",
+      "risk_level": "medium",
+      "quoted_text": "other than claims covered by paragraph 8(b) or paragraph 6(a) of this agreement (which claims are excluded from this paragraph 9(f) limitation), the liability of VIP to BNL for any reason and upon any cause of action or claim in contract, tort or otherwise shall be limited to the amount paid by BNL to VIP in the twelve (12) month period prior to the accrual of the action or claim for the specific service which is the subject of the action or claim",
+      "explanation": "Your liability is capped, but IP infringement claims under paragraph 8(b) are taken out of that cap with no separate limit. That leaves you with unlimited exposure for those claims.",
+      "suggested_change": "The liability of the Contractor to the Client for any reason and upon any cause of action or claim in contract, tort or otherwise, including claims under paragraph 8(b), shall be limited in the aggregate to the amount paid by the Client to the Contractor in the twelve (12) month period prior to the accrual of the action or claim for the specific service which is the subject of the action or claim."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "contract_findings",
+   "tokens": 4459,
+   "prompt_tokens": 4152,
+   "output_tokens": 307,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 13.06,
+   "content": {
+    "findings": []
+   }
+  },
+  {
+   "schema": "contract_findings",
+   "tokens": 3614,
+   "prompt_tokens": 3279,
+   "output_tokens": 335,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 11.99,
+   "content": {
+    "findings": []
+   }
+  },
+  {
+   "schema": "client_email",
+   "tokens": 1235,
+   "prompt_tokens": 616,
+   "output_tokens": 619,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 9.54,
+   "content": {
+    "subject": "Proposed changes to the agreement",
+    "body": "Hello,\n\nThank you for sending over the agreement. Before I sign, I wanted to raise one point I would like to discuss.\n\n- The relevant clause caps liability based on the fees paid in the twelve months before a claim arises, but it excludes certain intellectual property-related claims from that cap, leaving those claims without a limit. I would suggest applying the same cap to all claims, including the intellectual property-related ones, so that the limit in the agreement applies consistently.\n\nThank you very much for considering this. I look forward to hearing your thoughts."
+   }
+  }
+ ],
+ "dropped": []
+}

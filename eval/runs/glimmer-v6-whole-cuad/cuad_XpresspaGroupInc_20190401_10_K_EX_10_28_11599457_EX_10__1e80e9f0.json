@@ -1,0 +1,51 @@
+{
+ "id": "cuad:XpresspaGroupInc_20190401_10-K_EX-10.28_11599457_EX-10.28_Marketing Agreement",
+ "chars": 52106,
+ "findings": [
+  {
+   "category": "uncapped_liability",
+   "risk_level": "medium",
+   "quoted_text": "EXCEPT WITH RESPECT TO EACH PARTY'S INDEMNIFICATION OBLIGATIONS UNDER THIS AGREEMENT, (A) UNDER NO CIRCUMSTANCE AND UNDER NO LEGAL THEORY (TORT, CONTRACT, OR OTHERWISE), SHALL EITHER PARTY BE LIABLE TO THE OTHER PARTY FOR ANY LOST PROFITS, LOSS OF OPPORTUNITY OR OTHER SPECIAL, PUNITIVE, INDIRECT, OR CONSEQUENTIAL DAMAGES SUFFERED BY THE OTHER PARTY ARISING IN CONNECTION WITH THIS AGREEMENT; AND (B) THE MAXIMUM LIABILITY OF EACH PARTY IN ANY WAY RELATED TO THIS AGREEMENT SHALL NOT EXCEED $2,000,000.00 (EXCLUDING ANY AMOUNTS DUE AND PAYABLE PURSUANT TO SECTION ​8 HEREUNDER).",
+   "start": 37771,
+   "end": 38350
+  }
+ ],
+ "email": true,
+ "seconds": 71.1,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 14842,
+   "prompt_tokens": 13084,
+   "output_tokens": 1758,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 62.06,
+   "content": {
+    "findings": [
+     {
+      "category": "uncapped_liability",
+      "risk_level": "medium",
+      "quoted_text": "EXCEPT WITH RESPECT TO EACH PARTY'S INDEMNIFICATION OBLIGATIONS UNDER THIS AGREEMENT, (A) UNDER NO CIRCUMSTANCE AND UNDER NO LEGAL THEORY (TORT, CONTRACT, OR OTHERWISE), SHALL EITHER PARTY BE LIABLE TO THE OTHER PARTY FOR ANY LOST PROFITS, LOSS OF OPPORTUNITY OR OTHER SPECIAL, PUNITIVE, INDIRECT, OR CONSEQUENTIAL DAMAGES SUFFERED BY THE OTHER PARTY ARISING IN CONNECTION WITH THIS AGREEMENT; AND (B) THE MAXIMUM LIABILITY OF EACH PARTY IN ANY WAY RELATED TO THIS AGREEMENT SHALL NOT EXCEED $2,000,000.00 (EXCLUDING ANY AMOUNTS DUE AND PAYABLE PURSUANT TO SECTION ​8 HEREUNDER).",
+      "explanation": "You have a $2,000,000 cap, but indemnification claims are expressly taken out of it with no separate ceiling. That leaves you exposed to unlimited indemnity costs, including product liability and breach claims.",
+      "suggested_change": "The maximum liability of each Party in any way related to this Agreement shall not exceed $2,000,000.00, including indemnification obligations, except for amounts due and payable under Section 8."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "client_email",
+   "tokens": 1162,
+   "prompt_tokens": 643,
+   "output_tokens": 519,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 8.94,
+   "content": {
+    "subject": "Proposed changes to the agreement",
+    "body": "Hi there,\n\nThank you for sending over the agreement for review. Before signing, I’d like to suggest one small change for clarity.\n\n- The relevant clause sets a $2,000,000 limit on liability, but it excludes indemnification obligations from that limit, which could leave indemnity costs without a ceiling. I’d propose that the maximum liability of each party in any way related to the agreement shall not exceed $2,000,000.00, including indemnification obligations, except for amounts due and payable under Section 8.\n\nThanks so much, and I look forward to hearing your thoughts."
+   }
+  }
+ ],
+ "dropped": []
+}

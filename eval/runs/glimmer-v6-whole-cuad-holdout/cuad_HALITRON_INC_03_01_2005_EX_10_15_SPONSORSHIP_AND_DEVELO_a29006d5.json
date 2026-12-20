@@ -1,0 +1,51 @@
+{
+ "id": "cuad:HALITRON,INC_03_01_2005-EX-10.15-SPONSORSHIP AND DEVELOPMENT AGREEMENT",
+ "chars": 30102,
+ "findings": [
+  {
+   "category": "ip_transfer_before_payment",
+   "risk_level": "high",
+   "quoted_text": "All right, title and interest in and to the Results and Proceeds and to the Advertising Materials (as defined below) shall be and remain the absolute property of TDA forever (but which may only be used during the Term and, subject to the limitations and conditions set forth in this Agreement, thereafter).",
+   "start": 16228,
+   "end": 16534
+  }
+ ],
+ "email": true,
+ "seconds": 34.7,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 8583,
+   "prompt_tokens": 7787,
+   "output_tokens": 796,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 24.79,
+   "content": {
+    "findings": [
+     {
+      "category": "ip_transfer_before_payment",
+      "risk_level": "high",
+      "quoted_text": "All right, title and interest in and to the Results and Proceeds and to the Advertising Materials (as defined below) shall be and remain the absolute property of TDA forever (but which may only be used during the Term and, subject to the limitations and conditions set forth in this Agreement, thereafter).",
+      "explanation": "You give the client ownership of your work as soon as it is created, with no requirement that you be paid first. The client could own and use the work even if payment is delayed or never made.",
+      "suggested_change": "All right, title and interest in and to the Results and Proceeds and Advertising Materials created by the Contractor shall transfer to the Client only upon the Client's full payment of all amounts due for those materials."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "client_email",
+   "tokens": 1063,
+   "prompt_tokens": 543,
+   "output_tokens": 520,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 9.95,
+   "content": {
+    "subject": "Proposed changes to the agreement",
+    "body": "Hi there,\n\nThanks for sending over the agreement. Before signing, I wanted to suggest one small change:\n\n- The relevant clause currently gives ownership of the work to you as soon as it is created, without linking that transfer to payment. In plain English, that could mean the work is owned and used even if payment is delayed or not made in full. I would propose that ownership transfer only once all amounts due for those materials have been paid in full.\n\nThanks again, and I look forward to hearing what you think."
+   }
+  }
+ ],
+ "dropped": []
+}

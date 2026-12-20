@@ -1,0 +1,46 @@
+{
+ "id": "cuad:PhoenixNewMediaLtd_20110421_F-1_EX-10.17_6958322_EX-10.17_Content License Agreement",
+ "chars": 25060,
+ "findings": [],
+ "email": false,
+ "seconds": 32.3,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 4839,
+   "prompt_tokens": 4446,
+   "output_tokens": 393,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 14.53,
+   "content": {
+    "findings": []
+   }
+  },
+  {
+   "schema": "contract_findings",
+   "tokens": 4815,
+   "prompt_tokens": 4491,
+   "output_tokens": 324,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 13.69,
+   "content": {
+    "findings": []
+   }
+  },
+  {
+   "schema": "contract_findings",
+   "tokens": 2210,
+   "prompt_tokens": 2073,
+   "output_tokens": 137,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 4.01,
+   "content": {
+    "findings": []
+   }
+  }
+ ],
+ "dropped": []
+}

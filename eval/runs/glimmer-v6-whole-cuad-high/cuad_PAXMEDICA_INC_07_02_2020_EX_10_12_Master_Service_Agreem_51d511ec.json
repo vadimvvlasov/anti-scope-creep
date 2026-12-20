@@ -1,0 +1,79 @@
+{
+ "id": "cuad:PAXMEDICA,INC_07_02_2020-EX-10.12-Master Service Agreement",
+ "chars": 16792,
+ "findings": [
+  {
+   "category": "one_sided_termination",
+   "risk_level": "low",
+   "quoted_text": "Client may terminate this Agreement on thirty (30) days written notice without cause. In the event of termination by Client for reasons other than default by CRO, Client shall pay all sums owing to CRO, but unpaid, for work performed to date of receipt of termination notice, and all reasonable and necessary costs associated with the termination itself or to which CRO is committed to pay.",
+   "start": 4137,
+   "end": 4527
+  },
+  {
+   "category": "ip_transfer_before_payment",
+   "risk_level": "high",
+   "quoted_text": "(b) that all deliverables and work products in the form of works of authorship developed by CRO in the performance of Services under this Agreement shall be deemed works made for hire, and shall belong fully and exclusively to Client; and that if by operation of law such deliverables or work products are not works made for hire, CRO agrees to, and does hereby, assign to Client all right, title, and interest in such deliverables or work product, including all copyrights therein;",
+   "start": 9350,
+   "end": 9832
+  },
+  {
+   "category": "uncapped_liability",
+   "risk_level": "medium",
+   "quoted_text": "Notwithstanding any other provision of this Agreement, each party's total liability in respect of damages under this Agreement, any regulation or common law shall be limited to the sum of all amounts received from Client in terms of this Agreement; provided, however, that this limitation shall not apply with respect to any claims arising out of or relating to clause 6 (Inventions and Proprietary Information), indemnification obligations or damages arising from a party's gross negligence or willful misconduct.",
+   "start": 6742,
+   "end": 7256
+  }
+ ],
+ "email": true,
+ "seconds": 148.3,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 10197,
+   "prompt_tokens": 5561,
+   "output_tokens": 4636,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 113.63,
+   "content": {
+    "findings": [
+     {
+      "category": "one_sided_termination",
+      "risk_level": "low",
+      "quoted_text": "Client may terminate this Agreement on thirty (30) days written notice without cause. In the event of termination by Client for reasons other than default by [PARTY_A], Client shall pay all sums owing to [PARTY_A], but unpaid, for work performed to date of receipt of termination notice, and all reasonable and necessary costs associated with the termination itself or to which [PARTY_A] is committed to pay.",
+      "explanation": "Only the client can end the contract without cause on 30 days' notice, while you have no equivalent right. Although work already done is paid, you still bear the risk of losing the engagement at the client's sole choice.",
+      "suggested_change": "Either party may terminate this Agreement on thirty (30) days written notice without cause. Upon termination, the Client shall pay the Contractor for all work performed up to the effective date of termination and all reasonable and necessary committed costs."
+     },
+     {
+      "category": "ip_transfer_before_payment",
+      "risk_level": "high",
+      "quoted_text": "(b) that all deliverables and work products in the form of works of authorship developed by [PARTY_A] in the performance of Services under this Agreement shall be deemed works made for hire, and shall belong fully and exclusively to Client; and that if by operation of law such deliverables or work products are not works made for hire, [PARTY_A] agrees to, and does hereby, assign to Client all right, title, and interest in such deliverables or work product, including all copyrights therein;",
+      "explanation": "Your deliverables are treated as the client's property as soon as you create them, with no condition that you be paid first. That means the client could own and use your work even if payment is delayed or withheld.",
+      "suggested_change": "The Contractor shall retain ownership of all deliverables and work products created under this Agreement until the Client has paid the Contractor in full for those deliverables and work products, at which time ownership shall transfer to the Client."
+     },
+     {
+      "category": "uncapped_liability",
+      "risk_level": "medium",
+      "quoted_text": "Notwithstanding any other provision of this Agreement, each party's total liability in respect of damages under this Agreement, any regulation or common law shall be limited to the sum of all amounts received from Client in terms of this Agreement; provided, however, that this limitation shall not apply with respect to any claims arising out of or relating to clause 6 (Inventions and Proprietary Information), indemnification obligations or damages arising from a party's gross negligence or willful misconduct.",
+      "explanation": "The liability cap does not cover indemnification obligations or claims under the inventions and proprietary information clause, and those have no separate limit. Your exposure for those claims could therefore exceed the amounts you received.",
+      "suggested_change": "Each party's total liability in respect of damages under this Agreement shall be limited to the sum of all amounts received from the Client in terms of this Agreement, and this limitation shall apply to all claims, including claims arising from indemnification obligations and claims relating to inventions and proprietary information."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "client_email",
+   "tokens": 2624,
+   "prompt_tokens": 802,
+   "output_tokens": 1822,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 34.66,
+   "content": {
+    "subject": "Proposed changes to the agreement",
+    "body": "Hello,\n\nThank you for sharing the agreement. Before signing, I wanted to raise a couple of points and suggest a few adjustments:\n\n- The relevant clause in the agreement currently makes deliverables your property as soon as they are created, without any condition about payment. In plain terms, you could own and use the work even if payment is delayed or withheld. I would propose that I retain ownership until payment for those deliverables is received in full, at which time ownership would transfer to you.\n- Another relevant clause in the agreement caps total liability, but excludes indemnification claims and claims relating to inventions and proprietary information, so those would have no limit. I would propose that the cap apply to all claims, including those two categories.\n\nThank you for considering this, and I look forward to your thoughts."
+   }
+  }
+ ],
+ "dropped": []
+}

@@ -1,0 +1,79 @@
+{
+ "id": "cuad:BLUEFLYINC_03_27_2002-EX-10.27-e-business Hosting Agreement",
+ "chars": 37351,
+ "findings": [
+  {
+   "category": "one_sided_termination",
+   "risk_level": "low",
+   "quoted_text": "Customer may terminate this Agreement (including all Service Option Attachments) or any Service Option Attachment (with the exception of any Service Option Attachment that is a prerequisite for the provision of Services under a non-terminated Service Option Attachment) for convenience at the end of any calendar month by:",
+   "start": 7027,
+   "end": 7349
+  },
+  {
+   "category": "ip_transfer_before_payment",
+   "risk_level": "high",
+   "quoted_text": "Type I Materials are those, created during the Service performance period,       in which Customer will have all right, title, and interest (including       ownership of copyright).",
+   "start": 14141,
+   "end": 14322
+  },
+  {
+   "category": "uncapped_liability",
+   "risk_level": "medium",
+   "quoted_text": "IBM is liable for no more than:\n\na.    indemnification payments as provided in Section 8.1;",
+   "start": 20377,
+   "end": 20468
+  }
+ ],
+ "email": true,
+ "seconds": 157.8,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 13248,
+   "prompt_tokens": 8844,
+   "output_tokens": 4404,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 110.72,
+   "content": {
+    "findings": [
+     {
+      "category": "one_sided_termination",
+      "risk_level": "low",
+      "quoted_text": "Customer may terminate this Agreement (including all Service Option Attachments) or any Service Option Attachment (with the exception of any Service Option Attachment that is a prerequisite for the provision of Services under a non-terminated Service Option Attachment) for convenience at the end of any calendar month by:",
+      "explanation": "Only the client can end the contract without cause, while you can only end it for breach. You are protected by accrued charges becoming payable, so the risk is the one-sided right itself.",
+      "suggested_change": "Either the Client or the Contractor may terminate this Agreement for convenience at the end of any calendar month by providing at least one month's prior written notice to the other party and paying all charges accrued through the termination date."
+     },
+     {
+      "category": "ip_transfer_before_payment",
+      "risk_level": "high",
+      "quoted_text": "Type I Materials are those, created during the Service performance period, in which Customer will have all right, title, and interest (including ownership of copyright).",
+      "explanation": "The work you create becomes the client's property during the project, with no condition that you be paid in full first. You could lose ownership before receiving payment.",
+      "suggested_change": "Ownership of Type I Materials created by the Contractor shall transfer to the Client only upon the Client's full payment of all charges for the Services to which those Materials relate."
+     },
+     {
+      "category": "uncapped_liability",
+      "risk_level": "medium",
+      "quoted_text": "IBM is liable for no more than:\n\na.    indemnification payments as provided in Section 8.1;",
+      "explanation": "Your liability cap does not cover indemnification payments, including IP-infringement claims, and no separate limit applies to them. Your exposure for those claims can therefore be unlimited.",
+      "suggested_change": "The Contractor's total liability under this Agreement, including indemnification payments and IP-infringement claims, shall not exceed the greater of $100,000 or the charges paid by the Client to the Contractor for the Services in the twelve (12) months immediately preceding the accrual of the first claim."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "client_email",
+   "tokens": 2943,
+   "prompt_tokens": 637,
+   "output_tokens": 2306,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 47.04,
+   "content": {
+    "subject": "Proposed changes to the agreement",
+    "body": "Hi there,\n\nThanks for sending over the agreement ahead of signing. I've had a quick read and there are two points I'd like to suggest we tweak before we sign, just to make things clearer for both of us:\n\n- The relevant clause on Type I Materials currently says the work I create becomes yours during the project, with no link to payment. In plain terms, I could lose ownership before I've been paid in full. I'd suggest we change it so ownership transfers to you only once you've paid in full for the services those materials relate to.\n- The relevant clause on liability doesn't include indemnification payments, including claims about intellectual property infringement, within any cap, so my exposure for those claims could be unlimited. I'd suggest we cap my total liability under the agreement, including those payments, at the greater of $100,000 or the fees you've paid me in the twelve months before the first claim arises.\n\nThanks again for understanding — please let me know what you think."
+   }
+  }
+ ],
+ "dropped": []
+}

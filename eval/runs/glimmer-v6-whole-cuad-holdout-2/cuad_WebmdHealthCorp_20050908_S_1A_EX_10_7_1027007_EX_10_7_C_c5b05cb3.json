@@ -1,0 +1,22 @@
+{
+ "id": "cuad:WebmdHealthCorp_20050908_S-1A_EX-10.7_1027007_EX-10.7_Content License Agreement",
+ "chars": 14993,
+ "findings": [],
+ "email": false,
+ "seconds": 27.9,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 6163,
+   "prompt_tokens": 5206,
+   "output_tokens": 957,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 27.83,
+   "content": {
+    "findings": []
+   }
+  }
+ ],
+ "dropped": []
+}

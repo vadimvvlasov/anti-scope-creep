@@ -1,0 +1,65 @@
+{
+ "id": "cuad:ClickstreamCorp_20200330_1-A_EX1A-6 MAT CTRCT_12089935_EX1A-6 MAT CTRCT_Development Agreement",
+ "chars": 34191,
+ "findings": [
+  {
+   "category": "one_sided_termination",
+   "risk_level": "low",
+   "quoted_text": "Client has the unilateral right to cancel this agreement at any time within a 7-day notice period. Further, Developer can only cancel due to lack of payment. Client will have a 30 day right to cure before a cancelation can occur.",
+   "start": 2339,
+   "end": 2568
+  },
+  {
+   "category": "ip_transfer_before_payment",
+   "risk_level": "high",
+   "quoted_text": "The Developer expressly acknowledges and agrees that any all proprietary materials prepared by the Developer under this Agreement shall be considered \"works for hire\" and the exclusive property of the Client unless otherwise specified.",
+   "start": 14104,
+   "end": 14339
+  }
+ ],
+ "email": true,
+ "seconds": 56.0,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 10366,
+   "prompt_tokens": 8862,
+   "output_tokens": 1504,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 45.56,
+   "content": {
+    "findings": [
+     {
+      "category": "one_sided_termination",
+      "risk_level": "low",
+      "quoted_text": "Client has the unilateral right to cancel this agreement at any time within a 7-day notice period. Further, Developer can only cancel due to lack of payment. Client will have a 30 day right to cure before a cancelation can occur.",
+      "explanation": "You can only end the contract for lack of payment after a 30-day cure period, while the client can cancel at any time on 7 days' notice. This gives the client much easier exit terms than you have.",
+      "suggested_change": "Either party may terminate this Agreement without cause upon seven (7) days' written notice to the other party, and the Client shall pay the Contractor for all Services performed and costs incurred through the effective date of termination."
+     },
+     {
+      "category": "ip_transfer_before_payment",
+      "risk_level": "high",
+      "quoted_text": "The Developer expressly acknowledges and agrees that any all proprietary materials prepared by the Developer under this Agreement shall be considered \"works for hire\" and the exclusive property of the Client unless otherwise specified.",
+      "explanation": "This makes your work belong to the client as soon as you create it, before you are paid. You would lose ownership even if payment is later delayed or withheld.",
+      "suggested_change": "All work product created under this Agreement shall remain the property of the Contractor until the Client has paid in full for the applicable deliverable, at which time ownership of that deliverable shall transfer to the Client."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "client_email",
+   "tokens": 1161,
+   "prompt_tokens": 510,
+   "output_tokens": 651,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 10.35,
+   "content": {
+    "subject": "Proposed changes to the agreement",
+    "body": "Hello,\n\nThank you for sending over the agreement. I would like to suggest a small change before signing:\n\n- The relevant clause currently treats work as belonging to the client as soon as it is created, even if payment for that work has not yet been received. I would propose instead that work remain with me until payment in full has been received for the applicable deliverable, at which time ownership of that deliverable would transfer to the client.\n\nThank you for considering this, and I look forward to your thoughts.\n\nBest regards,"
+   }
+  }
+ ],
+ "dropped": []
+}

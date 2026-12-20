@@ -1,0 +1,22 @@
+{
+ "id": "cuad:AgapeAtpCorp_20191202_10-KA_EX-10.1_11911128_EX-10.1_Supply Agreement",
+ "chars": 20693,
+ "findings": [],
+ "email": false,
+ "seconds": 20.2,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 6720,
+   "prompt_tokens": 6260,
+   "output_tokens": 460,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 20.18,
+   "content": {
+    "findings": []
+   }
+  }
+ ],
+ "dropped": []
+}

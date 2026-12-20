@@ -1,0 +1,51 @@
+{
+ "id": "cuad:CcRealEstateIncomeFundadv_20181205_POS 8C_EX-99.(H)(3)_11447739_EX-99.(H)(3)_Marketing Agreement",
+ "chars": 30127,
+ "findings": [
+  {
+   "category": "unfavorable_payment_terms",
+   "risk_level": "high",
+   "quoted_text": "No compensation with respect to a Fund shall be due and owing hereunder until the Distributor actually receives payments from such Fund, to the extent applicable.",
+   "start": 9808,
+   "end": 9970
+  }
+ ],
+ "email": true,
+ "seconds": 110.2,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 10882,
+   "prompt_tokens": 8202,
+   "output_tokens": 2680,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 75.44,
+   "content": {
+    "findings": [
+     {
+      "category": "unfavorable_payment_terms",
+      "risk_level": "high",
+      "quoted_text": "No compensation with respect to a Fund shall be due and owing hereunder until the Distributor actually receives payments from such Fund, to the extent applicable.",
+      "explanation": "You will not be owed pay for your marketing work until the Distributor first receives money from a Fund, so the Distributor can delay payment by controlling when it collects. This leaves you doing work with no guarantee of when, or if, you will be paid.",
+      "suggested_change": "The Client shall pay all compensation earned by the Contractor under this Agreement within thirty (30) days after receipt of a proper invoice, regardless of whether the Client has received payment from any Fund or other third party."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "client_email",
+   "tokens": 2443,
+   "prompt_tokens": 524,
+   "output_tokens": 1919,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 34.76,
+   "content": {
+    "subject": "Proposed changes to the agreement",
+    "body": "Hello,\n\nThank you for sending over the agreement. Before signing, I wanted to flag one point I would like to discuss.\n\n- The relevant clause ties payment to the client first receiving money from a Fund, which in plain English means I could do the work with no guarantee of when, or if, I will be paid, since timing would depend on collections outside my control. I would suggest changing it so that all compensation earned is paid within thirty days after receipt of a proper invoice, regardless of whether the client has received payment from any Fund or other third party.\n\nThank you for considering this — I look forward to your reply."
+   }
+  }
+ ],
+ "dropped": []
+}

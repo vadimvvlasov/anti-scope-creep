@@ -1,0 +1,65 @@
+{
+ "id": "freelance:M1",
+ "chars": 19216,
+ "findings": [
+  {
+   "category": "scope_creep",
+   "risk_level": "high",
+   "quoted_text": "Contractor shall also perform any additional services Client reasonably requests during the Term at no additional charge.",
+   "start": 2001,
+   "end": 2122
+  },
+  {
+   "category": "unlimited_revisions",
+   "risk_level": "high",
+   "quoted_text": "Client may request unlimited revisions until Client is fully satisfied with each Deliverable.",
+   "start": 4816,
+   "end": 4909
+  }
+ ],
+ "email": true,
+ "seconds": 21.1,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 6576,
+   "prompt_tokens": 5513,
+   "output_tokens": 1063,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 14.26,
+   "content": {
+    "findings": [
+     {
+      "category": "scope_creep",
+      "risk_level": "high",
+      "quoted_text": "Contractor shall also perform any additional services Client reasonably requests during the Term at no additional charge.",
+      "explanation": "You must do any extra services the Client asks for during the term without extra payment. This means the scope can grow indefinitely at no additional cost to the Client.",
+      "suggested_change": "Additional services requested by the Client beyond the agreed scope shall be performed only under a written change order stating the additional scope, fee, and revised timing, and the Contractor shall not be required to perform such additional services before that change order is signed."
+     },
+     {
+      "category": "unlimited_revisions",
+      "risk_level": "high",
+      "quoted_text": "Client may request unlimited revisions until Client is fully satisfied with each Deliverable.",
+      "explanation": "You could be asked to revise a deliverable without any limit on how many rounds are required, continuing until the Client is satisfied. This leaves your revision work open-ended.",
+      "suggested_change": "The Client may request up to three (3) rounds of revisions for each Deliverable within the agreed review period. Additional revision rounds shall be performed only under a written change order stating the additional scope and fee."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "client_email",
+   "tokens": 1294,
+   "prompt_tokens": 613,
+   "output_tokens": 681,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 6.83,
+   "content": {
+    "subject": "Proposed changes to the agreement",
+    "body": "Hi there,\n\nThank you for sending over the agreement. Before signing, I wanted to flag two small points in the relevant clauses and suggest a way to clarify them.\n\n- The agreement currently asks for any extra services requested during the term to be provided without additional charge, which could leave the scope open-ended. I would propose that additional services beyond the agreed scope only be done under a written change order stating the additional scope, fee, and revised timing, and not be required before that change order is signed.\n\n- The agreement currently allows unlimited revisions until you are fully satisfied with each deliverable, which could leave revision work open-ended. I would propose limiting this to up to three rounds of revisions for each deliverable within the agreed review period, with any additional rounds handled under a written change order stating the additional scope and fee.\n\nThank you for considering these changes — happy to discuss if helpful."
+   }
+  }
+ ],
+ "dropped": []
+}

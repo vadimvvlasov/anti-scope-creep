@@ -1,0 +1,51 @@
+{
+ "id": "cuad:DRAGONSYSTEMSINC_01_08_1999-EX-10.17-OUTSOURCING AGREEMENT",
+ "chars": 8599,
+ "findings": [
+  {
+   "category": "one_sided_termination",
+   "risk_level": "medium",
+   "quoted_text": "Dragon may terminate this agreement without cause by giving sixty (60) days written notice to MMI.",
+   "start": 6266,
+   "end": 6364
+  }
+ ],
+ "email": true,
+ "seconds": 40.9,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 4774,
+   "prompt_tokens": 3610,
+   "output_tokens": 1164,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 28.06,
+   "content": {
+    "findings": [
+     {
+      "category": "one_sided_termination",
+      "risk_level": "medium",
+      "quoted_text": "Dragon may terminate this agreement without cause by giving sixty (60) days written notice to [PARTY_B].",
+      "explanation": "Only the client can end the agreement without cause, while you cannot do the same. The clause also does not say you will be paid for work already done or costs you have committed to.",
+      "suggested_change": "Either party may terminate this Agreement without cause by giving sixty (60) days' written notice to the other party, and the Contractor shall be paid in full for all Services performed and all costs incurred up to the effective date of termination."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "client_email",
+   "tokens": 1330,
+   "prompt_tokens": 507,
+   "output_tokens": 823,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 12.81,
+   "content": {
+    "subject": "Proposed changes to the agreement",
+    "body": "Hi there,\n\nThank you for sending over the draft agreement. I'm keen to get started, and I just wanted to raise one point I'd like to clarify before signing:\n\n- The relevant clause currently allows only one side to end the agreement without cause, while the other side cannot do the same, and it does not make clear that payment will be made for work already done or costs already committed. I would suggest changing it so that either party may terminate the agreement without cause by giving sixty (60) days' written notice to the other party, and payment will be made in full for all services performed and all costs incurred up to the effective date of termination.\n\nThanks again for considering this — I look forward to your thoughts."
+   }
+  }
+ ],
+ "dropped": []
+}

@@ -1,0 +1,51 @@
+{
+ "id": "freelance:M8",
+ "chars": 19554,
+ "findings": [
+  {
+   "category": "ip_transfer_before_payment",
+   "risk_level": "high",
+   "quoted_text": "All intellectual property rights in the Deliverables belong to Client from the moment they are created during the project.",
+   "start": 5121,
+   "end": 5243
+  }
+ ],
+ "email": true,
+ "seconds": 20.1,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 6193,
+   "prompt_tokens": 5576,
+   "output_tokens": 617,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 14.26,
+   "content": {
+    "findings": [
+     {
+      "category": "ip_transfer_before_payment",
+      "risk_level": "high",
+      "quoted_text": "All intellectual property rights in the Deliverables belong to Client from the moment they are created during the project.",
+      "explanation": "You would lose ownership of your work as soon as you create it, even before the client pays you. The later promise to hand over files after payment does not protect your ownership.",
+      "suggested_change": "Ownership of intellectual property rights in the Deliverables transfers to the Client only upon the Client's full payment for those Deliverables."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "client_email",
+   "tokens": 1020,
+   "prompt_tokens": 481,
+   "output_tokens": 539,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 5.8,
+   "content": {
+    "subject": "Proposed changes to the agreement",
+    "body": "Hello,\n\nThank you for sharing the draft agreement. I have reviewed it and would like to suggest a small change before signing.\n\n- The relevant clause currently gives ownership of intellectual property rights in the Deliverables to the client as soon as work is created, even before payment is received. I would suggest that the agreement be changed so that ownership transfers to the client only upon the client's full payment for those Deliverables.\n\nPlease let me know your thoughts. Many thanks."
+   }
+  }
+ ],
+ "dropped": []
+}

@@ -153,10 +153,10 @@ If the limits still hurt: use the CUAD/LoRA classifier to preselect candidate cl
 
 ### Local model (`ANALYZER=local`)
 
-The self-hosted environments run the same analyzer (same prompts, same client) on a local OpenAI-compatible server: PolyStrata's `strata-qwen4` with Qwen4 35B-A3B (`IQ4_XS`), model id `qwen4-35b-a3b-ud-iq4_xs` (`LOCAL_MODEL`, the default). Setup: [`self-host.md`](self-host.md), section 8.
+The self-hosted environments run the same analyzer (same prompts, same client) on a local OpenAI-compatible server: the standalone `strata-glimmer` container with Muse Glimmer 1.5 30B (`UD-Q4_K_XL`, `q8_0` KV cache, 512K context), model id `muse-glimmer-1.5-30b` (`LOCAL_MODEL`, the default). Setup: [`self-host.md`](self-host.md), section 8.
 
-- **Whole contract, not 12,000-character chunks:** `LOCAL_CHUNK_CHARS` (default 60,000, the product limit) sends a contract up to that size in one request; a longer one is still split on paragraph boundaries at that size. The Groq limits above do not apply to a local server, and the chunks were the cause of the false alarms that failed the eval gate: an indemnity cap or a payment term in another chunk was not seen. With the whole contract Qwen4 passed the gate, 2.3-4.8x faster than Bonsai 2 27B ([`eval.md`](eval.md), "Result, Qwen4 whole contract"). Groq and Gemini keep 12,000.
-- The longest request in the eval was 25,620 tokens; the server reports a context of 262,144 tokens (`/health`, `max_context`, checked 2026-12-17).
+- **Whole contract, not 12,000-character chunks:** `LOCAL_CHUNK_CHARS` (default 60,000, the product limit) sends a contract up to that size in one request; a longer one is still split on paragraph boundaries at that size. The Groq limits above do not apply to a local server, and the chunks were the cause of the false alarms that failed the eval gate: an indemnity cap or a payment term in another chunk was not seen. With the whole contract Glimmer passed the gate in 19.5-38.1 s per contract against 24.4-63.8 s for Qwen4 and 123.4-219.0 s for Bonsai 2 27B ([`eval.md`](eval.md), "Muse Glimmer 1.5 30B"). Groq and Gemini keep 12,000.
+- The server reports a context of 524,288 tokens (`n_ctx`; `/props`, checked 2026-12-20) and used 21,310 MiB of the 24 GB VRAM after load; the longest request in the eval had 15,224 prompt tokens.
 
 ### Data policy
 
@@ -337,7 +337,7 @@ The image is a public package on `ghcr.io` (the repository is public too), so th
 | `GROQ_REASONING_EFFORT` | backend | no | `low`, `medium` (default) or `high`. |
 | `ANALYZER` | backend | no | `stub`, `groq` or `local`. |
 | `LOCAL_API_URL`, `LOCAL_API_KEY` | backend | key yes | The local model server (`ANALYZER=local`, `self-host.md` section 8). |
-| `LOCAL_MODEL` | backend | no | Default `qwen4-35b-a3b-ud-iq4_xs`. |
+| `LOCAL_MODEL` | backend | no | Default `muse-glimmer-1.5-30b`. |
 | `LOCAL_CHUNK_CHARS` | backend | no | Default 60,000: a contract up to this size goes to the local model in one request. |
 | `ANALYSIS_STALE_AFTER_SECONDS` | backend | no | Default 600. |
 | `ANALYSIS_MAX_RESUMES` | backend | no | Default 3: how many times in a row a start of the backend takes up an interrupted analysis again; `0` turns it off. |

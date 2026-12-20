@@ -1,0 +1,79 @@
+{
+ "id": "freelance:M4",
+ "chars": 19355,
+ "findings": [
+  {
+   "category": "scope_creep",
+   "risk_level": "medium",
+   "quoted_text": "Contractor will accommodate reasonable changes to scope requested by Client within the overall project budget.",
+   "start": 2001,
+   "end": 2111
+  },
+  {
+   "category": "unlimited_revisions",
+   "risk_level": "medium",
+   "quoted_text": "The parties intend to allow 15 rounds of ordinary revisions for the principal creative Deliverables.",
+   "start": 4880,
+   "end": 4980
+  },
+  {
+   "category": "unfavorable_payment_terms",
+   "risk_level": "medium",
+   "quoted_text": "Invoices are payable Net 60.",
+   "start": 3737,
+   "end": 3765
+  }
+ ],
+ "email": true,
+ "seconds": 23.3,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 6379,
+   "prompt_tokens": 5538,
+   "output_tokens": 841,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 14.39,
+   "content": {
+    "findings": [
+     {
+      "category": "scope_creep",
+      "risk_level": "medium",
+      "quoted_text": "Contractor will accommodate reasonable changes to scope requested by Client within the overall project budget.",
+      "explanation": "You must accept extra changes at no additional pay as long as they fit inside the existing budget. You only get a written change request once the budget is exceeded.",
+      "suggested_change": "The Client may request changes to the scope in writing. The Contractor will confirm any change in writing, including any additional fee and revised timetable, and the Client must approve it before the Contractor performs the changed work."
+     },
+     {
+      "category": "unlimited_revisions",
+      "risk_level": "medium",
+      "quoted_text": "The parties intend to allow 15 rounds of ordinary revisions for the principal creative Deliverables.",
+      "explanation": "You may be asked to make 15 revision rounds, far more than a normal review process. That can mean a large amount of unpaid rework for the same fee.",
+      "suggested_change": "The Client may request up to three rounds of revisions for each principal creative Deliverable. Additional revisions will be performed under a written change request stating the fee and timetable."
+     },
+     {
+      "category": "unfavorable_payment_terms",
+      "risk_level": "medium",
+      "quoted_text": "Invoices are payable Net 60.",
+      "explanation": "You have to wait up to 60 days after invoicing to be paid. That ties up your cash for twice the usual period.",
+      "suggested_change": "Invoices are payable within 30 days of the invoice date."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "client_email",
+   "tokens": 1416,
+   "prompt_tokens": 667,
+   "output_tokens": 749,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 8.87,
+   "content": {
+    "subject": "Proposed changes to the agreement",
+    "body": "Hello,\n\nThank you for sending the agreement. Before I sign, I would like to raise a few points for discussion:\n\n- The relevant clause on scope changes would require extra work at no additional fee as long as it fits within the existing budget. I would propose that changes be requested and confirmed in writing, including any additional fee and revised timetable, with approval before the changed work begins.\n- The relevant clause allows for 15 rounds of ordinary revisions for the principal creative Deliverables, which could mean a large amount of unpaid rework. I would propose limiting this to three rounds per Deliverable, with any additional revisions handled under a written change request stating the fee and timetable.\n- The relevant clause sets payment at Net 60, meaning payment could be delayed for up to 60 days after invoicing. I would propose that invoices be payable within 30 days of the invoice date.\n\nThank you for considering these suggestions. I look forward to hearing from you."
+   }
+  }
+ ],
+ "dropped": []
+}

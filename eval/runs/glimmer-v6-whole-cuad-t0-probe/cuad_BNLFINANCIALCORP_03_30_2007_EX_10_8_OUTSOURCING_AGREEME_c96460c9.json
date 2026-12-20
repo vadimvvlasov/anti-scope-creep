@@ -1,0 +1,51 @@
+{
+ "id": "cuad:BNLFINANCIALCORP_03_30_2007-EX-10.8-OUTSOURCING AGREEMENT",
+ "chars": 39863,
+ "findings": [
+  {
+   "category": "uncapped_liability",
+   "risk_level": "medium",
+   "quoted_text": "other than claims covered by paragraph 8(b) or paragraph 6(a) of this agreement (which claims are excluded from this paragraph 9(f) limitation), the liability of VIP to BNL for any reason and upon any cause of action or claim in contract, tort or otherwise shall be limited to the amount paid by BNL to VIP in the twelve (12) month period prior to the accrual of the action or claim for the specific service which is the subject of the action or claim",
+   "start": 18964,
+   "end": 19415
+  }
+ ],
+ "email": true,
+ "seconds": 49.5,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 11648,
+   "prompt_tokens": 10247,
+   "output_tokens": 1401,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 35.29,
+   "content": {
+    "findings": [
+     {
+      "category": "uncapped_liability",
+      "risk_level": "medium",
+      "quoted_text": "other than claims covered by paragraph 8(b) or paragraph 6(a) of this agreement (which claims are excluded from this paragraph 9(f) limitation), the liability of VIP to BNL for any reason and upon any cause of action or claim in contract, tort or otherwise shall be limited to the amount paid by BNL to VIP in the twelve (12) month period prior to the accrual of the action or claim for the specific service which is the subject of the action or claim",
+      "explanation": "You have a cap on most liability, but IP-infringement claims under paragraph 8(b) are taken out of that cap with no separate limit. That leaves you exposed to unlimited costs for those claims.",
+      "suggested_change": "The liability of the Contractor to the Client for any reason and upon any cause of action or claim in contract, tort or otherwise, including claims under paragraph 8(b), shall be limited to the amount paid by the Client to the Contractor in the twelve (12) month period prior to the accrual of the action or claim for the specific service which is the subject of the action or claim."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "client_email",
+   "tokens": 1408,
+   "prompt_tokens": 619,
+   "output_tokens": 789,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 14.17,
+   "content": {
+    "subject": "Proposed changes to the agreement",
+    "body": "Hello,\n\nThank you for sending over the agreement for review. Before signing, I wanted to raise one point for consideration:\n\n- The relevant clause sets a cap on most liability based on the amount paid in the twelve months before a claim arises, but it takes IP-infringement claims under paragraph 8(b) out of that cap with no separate limit. I would like to propose that the same twelve-month cap apply to those claims as well, so the position is consistent across the agreement.\n\nThanks very much for considering this, and I look forward to hearing your thoughts."
+   }
+  }
+ ],
+ "dropped": []
+}

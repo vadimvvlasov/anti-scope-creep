@@ -1,0 +1,65 @@
+{
+ "id": "freelance:I3",
+ "chars": 19468,
+ "findings": [
+  {
+   "category": "one_sided_termination",
+   "risk_level": "high",
+   "quoted_text": "Client may terminate this Agreement at any time, without notice and without further payment.",
+   "start": 9167,
+   "end": 9259
+  },
+  {
+   "category": "ip_transfer_before_payment",
+   "risk_level": "high",
+   "quoted_text": "All intellectual property rights in each Deliverable transfer to Client upon delivery.",
+   "start": 5337,
+   "end": 5423
+  }
+ ],
+ "email": true,
+ "seconds": 29.0,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 6267,
+   "prompt_tokens": 5568,
+   "output_tokens": 699,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 17.72,
+   "content": {
+    "findings": [
+     {
+      "category": "one_sided_termination",
+      "risk_level": "high",
+      "quoted_text": "Client may terminate this Agreement at any time, without notice and without further payment.",
+      "explanation": "You can be stopped immediately by the client with no notice and no payment for work already done, while you do not have the same right to walk away without cause.",
+      "suggested_change": "Either party may terminate this Agreement without cause upon 20 days' written notice, and the Client shall pay for all Services performed and expenses incurred up to the effective date of termination."
+     },
+     {
+      "category": "ip_transfer_before_payment",
+      "risk_level": "high",
+      "quoted_text": "All intellectual property rights in each Deliverable transfer to Client upon delivery.",
+      "explanation": "You give up ownership of your work as soon as you deliver it, even if the client has not paid you yet, so the client can use the work without paying.",
+      "suggested_change": "All intellectual property rights in each Deliverable shall transfer to the Client only upon receipt by the Contractor of full payment for that Deliverable."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "client_email",
+   "tokens": 1450,
+   "prompt_tokens": 582,
+   "output_tokens": 868,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 11.27,
+   "content": {
+    "subject": "Proposed changes to the agreement",
+    "body": "Hello,\n\nThank you for sharing the agreement. Before signing, I would like to suggest a couple of small adjustments to the relevant clauses:\n\n- Termination: The relevant clause currently allows the client to end the agreement at any time without notice and without payment for work already done. I propose that either party may terminate without cause on 20 days' written notice, with payment for all services performed and expenses incurred up to the effective date.\n\n- Intellectual property: The relevant clause currently transfers ownership of deliverables on delivery, even before payment is received. I propose that ownership transfer only upon receipt of full payment for that deliverable.\n\nI hope these suggestions are helpful, and I look forward to your thoughts."
+   }
+  }
+ ],
+ "dropped": []
+}

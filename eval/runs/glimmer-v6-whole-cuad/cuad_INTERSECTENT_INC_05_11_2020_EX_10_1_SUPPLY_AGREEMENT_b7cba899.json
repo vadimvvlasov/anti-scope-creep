@@ -1,0 +1,22 @@
+{
+ "id": "cuad:INTERSECTENT,INC_05_11_2020-EX-10.1-SUPPLY AGREEMENT",
+ "chars": 37970,
+ "findings": [],
+ "email": false,
+ "seconds": 34.0,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 10762,
+   "prompt_tokens": 10056,
+   "output_tokens": 706,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 33.98,
+   "content": {
+    "findings": []
+   }
+  }
+ ],
+ "dropped": []
+}

@@ -1,0 +1,65 @@
+{
+ "id": "cuad:ReedsInc_20191113_10-Q_EX-10.4_11888303_EX-10.4_Development Agreement",
+ "chars": 28331,
+ "findings": [
+  {
+   "category": "ip_transfer_before_payment",
+   "risk_level": "high",
+   "quoted_text": "Company will and hereby does, without further consideration, irrevocably assign to Reed's any and all worldwide right, title or interest that Company may now or hereafter possess in or to the Deliverables in perpetuity (or the maximum period permitted by Applicable Laws and Regulations) and Reed's accepts such assignment.",
+   "start": 8373,
+   "end": 8696
+  },
+  {
+   "category": "ip_transfer_before_payment",
+   "risk_level": "high",
+   "quoted_text": "Company acknowledges and agrees that all Intellectual Property created by Company, its affiliates, representatives, or agents in connection with or resulting from any work or services related to the Products, including the Deliverables (\"Work Product\"), but excluding the Neutral Alcohol Beverage Base and excluding the Company's general know-how and independently developed production processes not specifically related to the Products, have been specially ordered and commissioned by Reed's, are works-made-for-hire from the moment of creation and that all such Work Product is and will be the sole and exclusive property of Reed's.",
+   "start": 10186,
+   "end": 10820
+  }
+ ],
+ "email": true,
+ "seconds": 48.1,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 9144,
+   "prompt_tokens": 7693,
+   "output_tokens": 1451,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 34.06,
+   "content": {
+    "findings": [
+     {
+      "category": "ip_transfer_before_payment",
+      "risk_level": "high",
+      "quoted_text": "Company will and hereby does, without further consideration, irrevocably assign to [PARTY_D] any and all worldwide right, title or interest that Company may now or hereafter possess in or to the Deliverables in perpetuity (or the maximum period permitted by Applicable Laws and Regulations) and [PARTY_D] accepts such assignment.",
+      "explanation": "You give up ownership of the Deliverables immediately by this present assignment, with no condition that you be paid first. You lose the work even if the client never pays for it.",
+      "suggested_change": "The Client shall acquire ownership of the Deliverables only upon receipt of full payment for the work relating to those Deliverables, and the Contractor hereby assigns such ownership at that time."
+     },
+     {
+      "category": "ip_transfer_before_payment",
+      "risk_level": "high",
+      "quoted_text": "Company acknowledges and agrees that all Intellectual Property created by Company, its affiliates, representatives, or agents in connection with or resulting from any work or services related to the Products, including the Deliverables (\"Work Product\"), but excluding the Neutral Alcohol Beverage Base and excluding the Company's general know-how and independently developed production processes not specifically related to the Products, have been specially ordered and commissioned by [PARTY_D], are works-made-for-hire from the moment of creation and that all such Work Product is and will be the sole and exclusive property of [PARTY_D].",
+      "explanation": "The clause makes your work the client's property from the moment you create it, before any payment. You have no ownership leverage if payment is delayed or withheld.",
+      "suggested_change": "All Work Product created by the Contractor shall remain the Contractor's property until the Client has paid in full for the work relating to that Work Product, at which time ownership shall transfer to the Client."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "client_email",
+   "tokens": 1508,
+   "prompt_tokens": 747,
+   "output_tokens": 761,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 14.03,
+   "content": {
+    "subject": "Proposed changes to the agreement",
+    "body": "Hello,\n\nThank you for sending the agreement over. I am keen to proceed, and before signing I wanted to raise two points I would like to adjust.\n\n- The relevant clause currently assigns ownership of the Deliverables to you immediately, without making that transfer depend on payment. In plain English, this means I could lose ownership of the work even if payment has not been received. I would propose changing it so that ownership transfers to you only once you have paid in full for the work relating to those Deliverables.\n\n- The relevant clause also treats Work Product as your property from the moment it is created, before any payment. I would propose changing it so that Work Product remains my property until you have paid in full for the work relating to that Work Product, at which time ownership would transfer to you.\n\nI hope these changes are workable, and I am happy to discuss them further.\n\nMany thanks for considering these points."
+   }
+  }
+ ],
+ "dropped": []
+}

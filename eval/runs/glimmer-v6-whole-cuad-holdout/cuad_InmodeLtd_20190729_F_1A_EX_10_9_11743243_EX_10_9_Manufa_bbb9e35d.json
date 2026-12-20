@@ -1,0 +1,51 @@
+{
+ "id": "cuad:InmodeLtd_20190729_F-1A_EX-10.9_11743243_EX-10.9_Manufacturing Agreement",
+ "chars": 39588,
+ "findings": [
+  {
+   "category": "ip_transfer_before_payment",
+   "risk_level": "high",
+   "quoted_text": "Upon delivery or the placement of an invoice by Contractor, whichever is earlier, Risk of loss and title will pass to Customer.",
+   "start": 19406,
+   "end": 19533
+  }
+ ],
+ "email": true,
+ "seconds": 38.6,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 10639,
+   "prompt_tokens": 9999,
+   "output_tokens": 640,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 28.14,
+   "content": {
+    "findings": [
+     {
+      "category": "ip_transfer_before_payment",
+      "risk_level": "high",
+      "quoted_text": "Upon delivery or the placement of an invoice by Contractor, whichever is earlier, Risk of loss and title will pass to Customer.",
+      "explanation": "You lose ownership as soon as you deliver or invoice, even before the Client pays you. That means the Client owns the work while payment is still outstanding.",
+      "suggested_change": "Title to Products shall pass to the Client only upon the Client's full payment of the invoice for such Products."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "client_email",
+   "tokens": 1176,
+   "prompt_tokens": 477,
+   "output_tokens": 699,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 10.41,
+   "content": {
+    "subject": "Proposed changes to the agreement",
+    "body": "Hi there,\n\nThank you for sharing the agreement. I’ve had a read through and would like to suggest one small change before signing:\n\n- The relevant clause in the agreement currently says ownership passes as soon as the work is delivered or invoiced, whichever comes first. In plain English, that means you would own the work even while payment is still outstanding. I would propose changing it so that title passes to you only once the invoice for that work has been paid in full.\n\nThanks so much for understanding — please let me know if this works for you, and I’m happy to discuss it further.\n\nBest regards"
+   }
+  }
+ ],
+ "dropped": []
+}

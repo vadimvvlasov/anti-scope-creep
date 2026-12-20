@@ -1,0 +1,91 @@
+{
+ "id": "cuad:EmeraldHealthBioceuticalsInc_20200218_1-A_EX1A-6 MAT CTRCT_11987205_EX1A-6 MAT CTRCT_Development Agreement",
+ "chars": 16459,
+ "findings": [
+  {
+   "category": "scope_creep",
+   "risk_level": "high",
+   "quoted_text": "(c) Provide such other services related to the foregoing as EHS may reasonably request from time to time.",
+   "start": 1200,
+   "end": 1305
+  },
+  {
+   "category": "scope_creep",
+   "risk_level": "high",
+   "quoted_text": "(c) Provide such other services related to the foregoing as EHN may reasonably request from time to time.",
+   "start": 1849,
+   "end": 1954
+  },
+  {
+   "category": "ip_transfer_before_payment",
+   "risk_level": "high",
+   "quoted_text": "EHS and EHN shall have the exclusive rights in and to all ingredients, product specifications, goodwill, and all other intellectual property rights associated with any Product(s);",
+   "start": 2618,
+   "end": 2797
+  }
+ ],
+ "email": true,
+ "seconds": 53.8,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 6009,
+   "prompt_tokens": 4648,
+   "output_tokens": 1361,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 33.87,
+   "content": {
+    "findings": [
+     {
+      "category": "scope_creep",
+      "risk_level": "high",
+      "quoted_text": "(c) Provide such other services related to the foregoing as EHS may reasonably request from time to time.",
+      "explanation": "You must provide extra services whenever EHS reasonably requests them, with no change-order process or extra pay for the work.",
+      "suggested_change": "The Contractor shall provide additional services only under a written change order signed by both parties that states the scope of the work and any additional compensation."
+     },
+     {
+      "category": "scope_creep",
+      "risk_level": "high",
+      "quoted_text": "(c) Provide such other services related to the foregoing as EHN may reasonably request from time to time.",
+      "explanation": "You must provide extra services whenever EHN reasonably requests them, with no change-order process or extra pay for the work.",
+      "suggested_change": "The Contractor shall provide additional services only under a written change order signed by both parties that states the scope of the work and any additional compensation."
+     },
+     {
+      "category": "ip_transfer_before_payment",
+      "risk_level": "high",
+      "quoted_text": "EHS and EHN shall have the exclusive rights in and to all ingredients, product specifications, goodwill, and all other intellectual property rights associated with any Product(s);",
+      "explanation": "The clients get exclusive rights to the intellectual property associated with products with no condition that you be paid first, so ownership can pass before payment.",
+      "suggested_change": "Ownership of intellectual property created by the Contractor shall transfer to the Client only upon receipt of full payment for the work product."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "contract_findings",
+   "tokens": 3039,
+   "prompt_tokens": 2823,
+   "output_tokens": 216,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 7.07,
+   "content": {
+    "findings": []
+   }
+  },
+  {
+   "schema": "client_email",
+   "tokens": 1432,
+   "prompt_tokens": 677,
+   "output_tokens": 755,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 12.85,
+   "content": {
+    "subject": "Proposed changes to the agreement",
+    "body": "Hi there,\n\nThanks for sending over the agreement for review. I appreciate the work that's gone into it, and I'd like to suggest a few small changes before signing.\n\n- The relevant clause asks for additional related services whenever they are requested, without a clear process for agreeing the scope or any extra pay for that work. I suggest that additional services be provided only under a written change order signed by both parties that states the scope of the work and any additional compensation.\n\n- The relevant clause also asks for additional related services whenever they are requested, without a clear process for agreeing the scope or any extra pay for that work. I suggest that additional services be provided only under a written change order signed by both parties that states the scope of the work and any additional compensation.\n\n- The relevant clause gives exclusive rights to intellectual property associated with products, with no condition linking transfer of ownership to payment. I suggest that ownership of intellectual property created by the Contractor transfer to the Client only upon receipt of full payment for the work product.\n\nThanks so much, and I look forward to hearing your thoughts."
+   }
+  }
+ ],
+ "dropped": []
+}

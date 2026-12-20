@@ -46,15 +46,15 @@ class Settings:
     groq_reasoning_effort: str = "medium"
     groq_tokens_per_minute: int = 8_000
     groq_requests_per_minute: int = 30
-    # Local OpenAI-compatible server (PolyStrata's strata-qwen4, docs/self-host.md, section 8). It accepts only
+    # Local OpenAI-compatible server (strata-glimmer, docs/self-host.md, section 8). The analyzer sends
     # reasoning effort medium; a model that thinks needs minutes and a large output budget (docs/eval.md).
     local_api_url: str = ""
-    local_model: str = "qwen4-35b-a3b-ud-iq4_xs"
+    local_model: str = "muse-glimmer-1.5-30b"
     local_api_key: str = field(default="", repr=False)
     local_timeout_seconds: float = 900.0
     local_max_output_tokens: int = 16_000
-    # Qwen4 passed the eval gate with the whole contract in one request, not with 12,000-character chunks
-    # (docs/eval.md, "Result, Qwen4 whole contract"); a longer contract is still split at this size.
+    # Glimmer passed the eval gate with the whole contract in one request, not with 12,000-character chunks
+    # (docs/eval.md, "Muse Glimmer 1.5 30B"); a longer contract is still split at this size.
     local_chunk_chars: int = 60_000
     # OTLP endpoint (docs/architecture.md, section 6); empty keeps telemetry export off.
     otel_endpoint: str = ""

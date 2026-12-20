@@ -1,0 +1,140 @@
+{
+ "id": "cuad:XpresspaGroupInc_20190401_10-K_EX-10.28_11599457_EX-10.28_Marketing Agreement",
+ "chars": 52106,
+ "findings": [
+  {
+   "category": "unfavorable_payment_terms",
+   "risk_level": "high",
+   "quoted_text": "Notwithstanding anything in this Agreement to the contrary, Calm shall not be obligated to reimburse XSPA for any such costs described in the previous sentence of this Section 8.03 incurred by XSPA above $500.00 unless Calm has provided prior written approval of such cost (including via email).",
+   "start": 20419,
+   "end": 20714
+  },
+  {
+   "category": "ip_transfer_before_payment",
+   "risk_level": "high",
+   "quoted_text": "If any Product Collateral IP (or any aspect thereof) are not designed and/or created by Calm, such Product Collateral IP (or aspect thereof) shall be deemed \"works made for hire\" for Calm within the meaning of the U.S. Copyright Law and/or other applicable comparable laws or, if they do not so qualify, all ownership rights thereto shall be, and are hereby, assigned to Calm.",
+   "start": 31383,
+   "end": 31759
+  },
+  {
+   "category": "uncapped_liability",
+   "risk_level": "medium",
+   "quoted_text": "10.06. EXCEPT WITH RESPECT TO EACH PARTY'S INDEMNIFICATION OBLIGATIONS UNDER THIS AGREEMENT, (A) UNDER NO CIRCUMSTANCE AND UNDER NO LEGAL THEORY (TORT, CONTRACT, OR OTHERWISE), SHALL EITHER PARTY BE LIABLE TO THE OTHER PARTY FOR ANY LOST PROFITS, LOSS OF OPPORTUNITY OR OTHER SPECIAL, PUNITIVE, INDIRECT, OR CONSEQUENTIAL DAMAGES SUFFERED BY THE OTHER PARTY ARISING IN CONNECTION WITH THIS AGREEMENT; AND (B) THE MAXIMUM LIABILITY OF EACH PARTY IN ANY WAY RELATED TO THIS AGREEMENT SHALL NOT EXCEED $2,000,000.00 (EXCLUDING ANY AMOUNTS DUE AND PAYABLE PURSUANT TO SECTION ​8 HEREUNDER",
+   "start": 37764,
+   "end": 38348
+  }
+ ],
+ "email": true,
+ "seconds": 138.5,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 4147,
+   "prompt_tokens": 3809,
+   "output_tokens": 338,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 12.54,
+   "content": {
+    "findings": []
+   }
+  },
+  {
+   "schema": "contract_findings",
+   "tokens": 4489,
+   "prompt_tokens": 4112,
+   "output_tokens": 377,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 16.0,
+   "content": {
+    "findings": []
+   }
+  },
+  {
+   "schema": "contract_findings",
+   "tokens": 5214,
+   "prompt_tokens": 3769,
+   "output_tokens": 1445,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 41.09,
+   "content": {
+    "findings": [
+     {
+      "category": "unfavorable_payment_terms",
+      "risk_level": "high",
+      "quoted_text": "Notwithstanding anything in this Agreement to the contrary, Calm shall not be obligated to reimburse XSPA for any such costs described in the previous sentence of this Section 8.03 incurred by XSPA above $500.00 unless Calm has provided prior written approval of such cost (including via email).",
+      "explanation": "You will not be reimbursed for costs over $500.00 unless the client approved them beforehand, so you can be left paying for work-related costs the client later refuses to cover.",
+      "suggested_change": "The Client shall reimburse the Contractor for all costs described in this Section 8.03 incurred by the Contractor in good faith in performing its obligations under this Agreement, regardless of amount."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "contract_findings",
+   "tokens": 5817,
+   "prompt_tokens": 4174,
+   "output_tokens": 1643,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 34.26,
+   "content": {
+    "findings": [
+     {
+      "category": "ip_transfer_before_payment",
+      "risk_level": "high",
+      "quoted_text": "If any Product Collateral IP (or any aspect thereof) are not designed and/or created by Calm, such Product Collateral IP (or aspect thereof) shall be deemed \"works made for hire\" for Calm within the meaning of the U.S. Copyright Law and/or other applicable comparable laws or, if they do not so qualify, all ownership rights thereto shall be, and are hereby, assigned to Calm.",
+      "explanation": "You would own the Product Collateral IP you create only as Calm's property from the start, with no payment condition. You could lose ownership before you are paid.",
+      "suggested_change": "All ownership rights in Product Collateral IP created by the Contractor shall transfer to the Client only upon the Client's full payment of all amounts due for the work creating that Product Collateral IP."
+     },
+     {
+      "category": "uncapped_liability",
+      "risk_level": "medium",
+      "quoted_text": "10.06. EXCEPT WITH RESPECT TO EACH PARTY'S INDEMNIFICATION OBLIGATIONS UNDER THIS AGREEMENT, (A) UNDER NO CIRCUMSTANCE AND UNDER NO LEGAL THEORY (TORT, CONTRACT, OR OTHERWISE), SHALL EITHER PARTY BE LIABLE TO THE OTHER PARTY FOR ANY LOST PROFITS, LOSS OF OPPORTUNITY OR OTHER SPECIAL, PUNITIVE, INDIRECT, OR CONSEQUENTIAL DAMAGES SUFFERED BY THE OTHER PARTY ARISING IN CONNECTION WITH THIS AGREEMENT; AND (B) THE MAXIMUM LIABILITY OF EACH PARTY IN ANY WAY RELATED TO THIS AGREEMENT SHALL NOT EXCEED $2,000,000.00 (EXCLUDING ANY AMOUNTS DUE AND PAYABLE PURSUANT TO SECTION 8 HEREUNDER).",
+      "explanation": "The $2,000,000 cap does not apply to your indemnification obligations, and those obligations have no separate limit. Your exposure for indemnification claims could therefore exceed the cap without limit.",
+      "suggested_change": "The maximum liability of each party in any way related to this Agreement shall not exceed $2,000,000.00, including any indemnification obligations under this Agreement, and neither party shall be liable for lost profits, loss of opportunity, or other special, punitive, indirect, or consequential damages."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "contract_findings",
+   "tokens": 4633,
+   "prompt_tokens": 4343,
+   "output_tokens": 290,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 12.76,
+   "content": {
+    "findings": []
+   }
+  },
+  {
+   "schema": "contract_findings",
+   "tokens": 2639,
+   "prompt_tokens": 2429,
+   "output_tokens": 210,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 7.34,
+   "content": {
+    "findings": []
+   }
+  },
+  {
+   "schema": "client_email",
+   "tokens": 1731,
+   "prompt_tokens": 1006,
+   "output_tokens": 725,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 14.41,
+   "content": {
+    "subject": "Proposed changes to the agreement",
+    "body": "Hi there,\n\nThank you for sharing the agreement. I appreciate you sending it over, and I would like to discuss a few proposed changes to the relevant clauses before signing.\n\n- The relevant clause means costs over $500.00 would not be reimbursed unless they were approved in writing beforehand, which could leave me paying for work-related costs that are later not covered. I would propose that the agreement provide for reimbursement of all good-faith costs incurred in performing my obligations, regardless of amount.\n\n- The relevant clause would transfer ownership of work I create to you from the start, even if payment has not yet been made. I would propose that ownership transfer only upon your full payment of all amounts due for the work creating that material.\n\n- The relevant clause places a $2,000,000.00 limit on liability generally, but does not apply that limit to indemnification obligations, leaving that exposure without a separate limit. I would propose that the $2,000,000.00 limit apply to all liability under the agreement, including indemnification obligations, and that neither party be liable for lost profits, loss of opportunity, or other special, punitive, indirect, or consequential damages.\n\nPlease let me know what you think, and I am happy to discuss these points further.\n\nThank you again for your consideration."
+   }
+  }
+ ],
+ "dropped": []
+}
