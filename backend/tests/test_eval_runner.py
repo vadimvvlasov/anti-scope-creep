@@ -137,8 +137,8 @@ def test_local_client_needs_no_key_and_waits_long():
     from evaluation.__main__ import llm_client
 
     client = llm_client("local", 16_000, env={}, reasoning_effort="medium")
-    assert client._api_url == "http://127.0.0.1:8080/v1/chat/completions"
-    assert client._model == "bonsai-2-27b" and client._max_completion_tokens == 16_000
+    assert client._api_url == "http://127.0.0.1:8081/v1/chat/completions"
+    assert client._model == "muse-glimmer-1.5-30b" and client._max_completion_tokens == 16_000
     assert client._headers == {"Authorization": "Bearer none"} and client._reasoning_effort == "medium"
     assert client._http.timeout.read == 900.0
 

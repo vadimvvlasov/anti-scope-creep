@@ -44,7 +44,7 @@ PROVIDERS = {
                "gemini-3.5-flash-lite", 10, 250_000),
     # the model server on the home server (docs/self-host.md, section 8), through an SSH tunnel to the server.
     # One GPU, one request at a time: the server queues, so the limits are only a ceiling.
-    "local": ("LOCAL", "http://127.0.0.1:8080/v1/chat/completions", "bonsai-2-27b", 600, 10_000_000),
+    "local": ("LOCAL", "http://127.0.0.1:8081/v1/chat/completions", "muse-glimmer-1.5-30b", 600, 10_000_000),
 }
 # Seconds per request. A local model that thinks for thousands of tokens needs minutes, not the 60 s of a cloud API.
 REQUEST_TIMEOUT = {"local": 900.0}

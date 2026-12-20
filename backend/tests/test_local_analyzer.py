@@ -70,7 +70,7 @@ def test_local_settings_defaults_and_overrides():
     assert settings.analyzer == "local"
     assert settings.local_api_url == "http://llm:8080/v1/chat/completions"
     assert (settings.local_model, settings.local_timeout_seconds, settings.local_max_output_tokens) == (
-        "qwen4-35b-a3b-ud-iq4_xs", 900.0, 16_000)
+        "muse-glimmer-1.5-30b", 900.0, 16_000)
     assert settings.local_chunk_chars == 60_000
     custom = Settings.from_env({**env, "LOCAL_MODEL": "other", "LOCAL_TIMEOUT": "120", "LOCAL_MAX_OUTPUT_TOKENS": "8000",
                                 "LOCAL_CHUNK_CHARS": "30000"})
@@ -144,7 +144,7 @@ def test_local_analyzer_runs_a_full_analysis_on_the_fake_server(fake_server):
     assert first["path"] == "/v1/chat/completions"
     assert first["auth"] == "Bearer none"
     assert (first["body"]["model"], first["body"]["reasoning_effort"], first["body"]["max_completion_tokens"]) == (
-        "qwen4-35b-a3b-ud-iq4_xs", "medium", 16_000)
+        "muse-glimmer-1.5-30b", "medium", 16_000)
 
 
 def test_local_api_key_is_sent_when_set(fake_server):
