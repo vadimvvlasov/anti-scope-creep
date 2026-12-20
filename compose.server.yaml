@@ -28,7 +28,7 @@ services:
       GROQ_API_KEY: ${GROQ_API_KEY:-}
       GROQ_MODEL: ${GROQ_MODEL:-}
       # ANALYZER=local: the model server (another project on the host) over this environment's internal
-      # network, e.g. LOCAL_API_URL=http://strata:8080/v1/chat/completions (docs/self-host.md, section 8).
+      # network, e.g. LOCAL_API_URL=http://strata-glimmer:8081/v1/chat/completions (docs/self-host.md, section 8).
       LOCAL_API_URL: ${LOCAL_API_URL:-}
       LOCAL_MODEL: ${LOCAL_MODEL:-}
       LOCAL_API_KEY: ${LOCAL_API_KEY:-}

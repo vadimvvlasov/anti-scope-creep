@@ -494,30 +494,33 @@ previous version, so the older image runs on the newer schema
 ## 8. A local LLM on the GPU
 
 The model server is not part of this repository. It is an OpenAI-compatible server run by its own project on
-the same host: today PolyStrata's `strata-qwen4` container (Qwen4, `IQ4_XS`), started from
-`/home/ubuntu/PolyStrata`. The backend uses it with `ANALYZER=local` (see
+the same host: today the standalone `strata-glimmer` container (`llama-server`, Muse Glimmer 1.5 30B
+`UD-Q4_K_XL`, `q8_0` KV cache, 524,288-token context, DFlash2 draft model, vision projector on the CPU), started
+from `/home/ubuntu/glimmer-docker`. The backend uses it with `ANALYZER=local` (see
 [Use it from the backend](#use-it-from-the-backend)). Until 2026-12-17 this repository shipped its own
 `compose.llm.yaml` with `llama-server` and Bonsai 2 27B; it passed the eval gate on 2026-11-17
-(`docs/eval.md`, Local model gate) and was removed once PolyStrata served the model.
+(`docs/eval.md`, Local model gate) and was removed once PolyStrata served the model. Qwen4 served after that
+and was replaced by Glimmer on 2026-12-20 (`docs/eval.md`, "Muse Glimmer 1.5 30B").
 
 ### What the model server must provide
 
 - **One network per environment.** It is attached to the internal networks `llm-asc-prod` and `llm-asc-dev`
-  with the alias `strata`. Each network holds one backend and the model server, so prod and dev cannot reach
+  with the alias `strata-glimmer`. Each network holds one backend and the model server, so prod and dev cannot reach
   each other's port 8000, and a backend sees only the model. `scripts/server-pull.sh` creates both networks
   before it starts any environment, because `compose.server.yaml` attaches the backend to its own whatever
   the analyzer is. Do not attach it to the old shared network `llm-api`.
-- **An API key.** `/v1/*` requires it (PolyStrata: `"api_key"` in its config; `Bearer` or `x-api-key`).
+- **An API key.** `/v1/*` requires it (Glimmer: `--api-key-file`; `Bearer` or `x-api-key`).
   Every backend that uses the model sets `LOCAL_API_KEY` to the same value. The network split keeps the
   backends apart; the key keeps out anything else that reaches the server's port on the host.
-- **Its host port on loopback or behind the key.** The port is for checks and an SSH tunnel only.
+- **Its host port on loopback, behind the key, or restricted by a LAN firewall.** The port is for checks, an SSH
+  tunnel and LAN clients only.
 
 `docker network connect` lasts until the container is recreated. Put the networks in the model server's own
 start command (or compose file), for example:
 
 ```bash
-sudo -u asc docker network connect --alias strata llm-asc-prod strata-qwen4
-sudo -u asc docker network connect --alias strata llm-asc-dev strata-qwen4
+sudo -u asc docker network connect --alias strata-glimmer llm-asc-prod strata-glimmer
+sudo -u asc docker network connect --alias strata-glimmer llm-asc-dev strata-glimmer
 ```
 
 ### Sharing the GPU with other projects
@@ -567,7 +570,7 @@ From inside each backend container: the server answers, and refuses a request wi
 
 ```bash
 asc dev exec backend python -c "import urllib.request,urllib.error
-try: urllib.request.urlopen('http://strata:8080/v1/models', timeout=5)
+try: urllib.request.urlopen('http://strata-glimmer:8081/v1/models', timeout=5)
 except urllib.error.HTTPError as e: print(e.code)"
 ```
 
@@ -575,10 +578,11 @@ Then the smoke test with a real analysis: `python3 scripts/smoke.py https://asc-
 
 ### The eval from a laptop
 
-The API listens on the server's loopback only. From the laptop, an SSH tunnel makes it `127.0.0.1:8080` there:
+The server's host port is reachable from the LAN only (firewall chain `GLIMMER-LAN`). From the laptop, an SSH
+tunnel makes it `127.0.0.1:8081` there:
 
 ```bash
-ssh -N -L 8080:127.0.0.1:8080 <you>@<server>     # keep it open in its own terminal
+ssh -N -L 8081:127.0.0.1:8081 <you>@<server>     # keep it open in its own terminal
 ```
 
 Then, in `backend/` on the laptop (set `LOCAL_API_KEY` for the run, as in the Security boundaries of `AGENTS.md`):
@@ -598,15 +602,15 @@ Dev first; prod after a day on dev without failed analyses. In the environment's
 
 ```bash
 ANALYZER=local
-LOCAL_API_URL=http://strata:8080/v1/chat/completions
+LOCAL_API_URL=http://strata-glimmer:8081/v1/chat/completions
 # One slot, minutes per contract, and the model may be asleep: a queued analysis must not be marked stale.
 # It must exceed LOCAL_TIMEOUT + 60 s (default 900 + 60): the backend refuses to start otherwise, because
 # no LLM call may outlive the stale limit (it stops starting new attempts LOCAL_TIMEOUT + 60 s before it).
 ANALYSIS_STALE_AFTER_SECONDS=1800
-# Qwen4 35B-A3B on strata-qwen4 (its /health names it). This is also the default.
-LOCAL_MODEL=qwen4-35b-a3b-ud-iq4_xs
-# A contract up to this many characters goes in one request; a longer one in chunks of this size. Qwen4 passed
-# the eval gate only with the whole contract (docs/eval.md, "Result, Qwen4 whole contract"). Also the default.
+# Muse Glimmer 1.5 30B on strata-glimmer. This is also the default.
+LOCAL_MODEL=muse-glimmer-1.5-30b
+# A contract up to this many characters goes in one request; a longer one in chunks of this size. Glimmer passed
+# the eval gate only with the whole contract (docs/eval.md, "Muse Glimmer 1.5 30B"). Also the default.
 LOCAL_CHUNK_CHARS=60000
 # Optional: LOCAL_TIMEOUT (seconds per request, default 900), LOCAL_MAX_OUTPUT_TOKENS (default 16000).
 LOCAL_API_KEY=<the model server's api_key>
@@ -614,17 +618,18 @@ LOCAL_API_KEY=<the model server's api_key>
 
 The server has one slot and answers without streaming, so `LOCAL_TIMEOUT` also counts the time a request waits
 in the server's queue, and a read timeout fails the analysis without a retry. With the whole contract in one
-request, the Nth analysis started at the same moment waits for N-1 whole contracts (24-64 s each for Qwen4 in the
-eval, docs/eval.md): about 14 at once still fit in 900 s. More at once needs a larger `LOCAL_TIMEOUT` (and
+request, the Nth analysis started at the same moment waits for N-1 whole contracts (19-38 s each for Glimmer in
+the eval, docs/eval.md): about 14 at once still fit in 900 s. More at once needs a larger `LOCAL_TIMEOUT` (and
 `ANALYSIS_STALE_AFTER_SECONDS` above it plus 60 s).
 
 The pull timer applies it within 5 minutes, or at once:
 `sudo -u asc /home/asc/anti-scope-creep/scripts/server-pull.sh /home/asc/env/dev.env`. Check from inside the
 backend container that the model answers over its network: see [Checks](#checks).
 
-What to expect: about 7 seconds per 1,000 characters (2-4 minutes for a typical contract, up to 8 for a long
-one), one analysis at a time; the next ones wait in the model server's queue. The frontend stops polling after
-5 minutes and offers `Check again` (`docs/spec.md`); the longer wait and its wording are #119.
+What to expect: about 1-1.3 seconds per 1,000 characters (20-40 seconds for a typical contract, up to about
+1.5 minutes for a 60,000-character one), one analysis at a time; the next ones wait in the model server's queue.
+The frontend stops polling after 5 minutes and offers `Check again` (`docs/spec.md`); the longer wait and its
+wording are #119.
 
 The frontend shows the privacy text of the active analyzer (`docs/spec.md`, "Local model analyzer"). It is
 built with `VITE_ANALYZER` from the GitHub Environment variable `ANALYZER` (`deploy.yml`), so set that variable
@@ -666,5 +671,5 @@ generation time) is not separated: the script reports whole analyses only.
 
 ### Stop
 
-Stop the model server in its own project. Backends with `ANALYZER=local` then fail analyses until it is back;
-switch them to Groq first (above) for a longer stop.
+Stop the model server in its own project (`/home/ubuntu/glimmer-docker`). Backends with `ANALYZER=local` then fail
+analyses until it is back; switch them to Groq first (above) for a longer stop.
