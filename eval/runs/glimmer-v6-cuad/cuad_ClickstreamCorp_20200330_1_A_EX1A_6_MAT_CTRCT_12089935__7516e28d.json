@@ -1,0 +1,132 @@
+{
+ "id": "cuad:ClickstreamCorp_20200330_1-A_EX1A-6 MAT CTRCT_12089935_EX1A-6 MAT CTRCT_Development Agreement",
+ "chars": 34191,
+ "findings": [
+  {
+   "category": "one_sided_termination",
+   "risk_level": "low",
+   "quoted_text": "2. Client has the unilateral right to cancel this agreement at any time within a 7-day notice period. Further, Developer can only cancel due to lack of payment. Client will have a 30 day right to cure before a cancelation can occur.",
+   "start": 2336,
+   "end": 2568
+  },
+  {
+   "category": "ip_transfer_before_payment",
+   "risk_level": "high",
+   "quoted_text": "The Developer expressly acknowledges and agrees that any all proprietary materials prepared by the Developer under this Agreement shall be considered \"works for hire\" and the exclusive property of the Client unless otherwise specified.",
+   "start": 14104,
+   "end": 14339
+  },
+  {
+   "category": "ip_transfer_before_payment",
+   "risk_level": "high",
+   "quoted_text": "It is hereby stated, the Application developed under this agreement is the exclusive worldwide sole property of Client.",
+   "start": 19258,
+   "end": 19377
+  },
+  {
+   "category": "ip_transfer_before_payment",
+   "risk_level": "high",
+   "quoted_text": "The source code belongs to the client and will be delivered as soon as the project is fully finished.",
+   "start": 31026,
+   "end": 31127
+  }
+ ],
+ "email": true,
+ "seconds": 98.7,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 4599,
+   "prompt_tokens": 3797,
+   "output_tokens": 802,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 20.75,
+   "content": {
+    "findings": [
+     {
+      "category": "one_sided_termination",
+      "risk_level": "low",
+      "quoted_text": "2. Client has the unilateral right to cancel this agreement at any time within a 7-day notice period. Further, Developer can only cancel due to lack of payment. Client will have a 30 day right to cure before a cancelation can occur.",
+      "explanation": "Only you can be ended by the client without cause, and you can only end it for non-payment after the client gets 30 days to cure. That leaves you with far less control over ending the job than the client has.",
+      "suggested_change": "Either the Client or the Contractor may terminate this Agreement without cause upon at least seven (7) days' prior written notice, and the Client shall pay the Contractor for all Services performed before the effective date of termination."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "contract_findings",
+   "tokens": 4503,
+   "prompt_tokens": 3646,
+   "output_tokens": 857,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 20.96,
+   "content": {
+    "findings": [
+     {
+      "category": "ip_transfer_before_payment",
+      "risk_level": "high",
+      "quoted_text": "The Developer expressly acknowledges and agrees that any all proprietary materials prepared by the Developer under this Agreement shall be considered \"works for hire\" and the exclusive property of the Client unless otherwise specified.",
+      "explanation": "This makes your work the Client's property as soon as you create it, with no requirement that you be paid first. You could lose ownership of the work even if payment is delayed or never made.",
+      "suggested_change": "All work product created by the Contractor under this Agreement shall remain the Contractor's property until the Client has paid all amounts then due for that work product in full, at which point ownership shall transfer to the Client."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "contract_findings",
+   "tokens": 4578,
+   "prompt_tokens": 4053,
+   "output_tokens": 525,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 16.97,
+   "content": {
+    "findings": [
+     {
+      "category": "ip_transfer_before_payment",
+      "risk_level": "high",
+      "quoted_text": "It is hereby stated, the Application developed under this agreement is the exclusive worldwide sole property of Client.",
+      "explanation": "You give the client ownership of the Application as it is created, with no condition that you be paid first. The client could own and use your work even if payment is delayed or never made.",
+      "suggested_change": "All Intellectual Property in deliverables created under this Agreement shall be assigned to the Client only upon receipt by the Contractor of full payment for such deliverables."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "contract_findings",
+   "tokens": 3934,
+   "prompt_tokens": 3100,
+   "output_tokens": 834,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 25.92,
+   "content": {
+    "findings": [
+     {
+      "category": "ip_transfer_before_payment",
+      "risk_level": "high",
+      "quoted_text": "The source code belongs to the client and will be delivered as soon as the project is fully finished.",
+      "explanation": "You give up ownership of the source code as soon as it is created, even though you are not paid until later. Delivering the files at the end does not protect you if ownership already belongs to the client.",
+      "suggested_change": "Ownership of the source code shall transfer to the Client only upon receipt of full payment for the project, and the Developer shall deliver the source code at that time."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "client_email",
+   "tokens": 1532,
+   "prompt_tokens": 748,
+   "output_tokens": 784,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 14.09,
+   "content": {
+    "subject": "Proposed changes to the agreement",
+    "body": "Hi,\n\nThank you for sending over the agreement. I’m happy with the overall terms, and before signing I’d like to suggest a few small changes to the relevant clauses so the payment and ownership terms are clearer for both of us:\n\n- The relevant clause currently treats work created under the agreement as the client’s property as soon as it is created, without linking that to payment. I’d suggest we change it so that ownership transfers to the client only once all amounts then due for that work have been paid in full.\n- The relevant clause also gives the client ownership of the application as it is created, again without a payment condition. I’d suggest we change it so that ownership of the deliverables is assigned to the client only upon receipt of full payment for those deliverables.\n- The relevant clause currently assigns ownership of the source code as soon as it is created, even though delivery happens later. I’d suggest we change it so that ownership of the source code transfers to the client only upon receipt of full payment for the project, with delivery at that time.\n\nPlease let me know if these changes work for you.\n\nThank you,"
+   }
+  }
+ ],
+ "dropped": []
+}

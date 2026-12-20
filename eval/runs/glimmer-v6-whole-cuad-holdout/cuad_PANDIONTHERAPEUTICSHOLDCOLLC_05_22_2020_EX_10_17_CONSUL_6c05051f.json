@@ -1,0 +1,65 @@
+{
+ "id": "cuad:PANDIONTHERAPEUTICSHOLDCOLLC_05_22_2020-EX-10.17-CONSULTING AGREEMENT",
+ "chars": 22730,
+ "findings": [
+  {
+   "category": "scope_creep",
+   "risk_level": "high",
+   "quoted_text": "The Consultant agrees to perform such consulting, advisory and related services to and for the Company as may be reasonably requested from time to time by the Company, including, but not limited to, the services specified on Schedule A to this Agreement.",
+   "start": 681,
+   "end": 935
+  },
+  {
+   "category": "ip_transfer_before_payment",
+   "risk_level": "high",
+   "quoted_text": "All inventions, ideas, creations, discoveries, computer programs, works of authorship, data, developments, technology, designs, innovations and improvements (whether or not patentable and whether or not copyrightable) which are made, conceived, reduced to practice, created, written, designed or developed by the Consultant, solely or jointly with others or under Consultant's direction and whether during normal business hours or otherwise, (i) during the Consultation Period if related to the business of the Company or (ii) during or after the Consultation Period if resulting or directly derived from Proprietary Information (as defined above) (collectively under clauses (i) and (ii), \"Inventions\"), shall be the sole property of the Company.",
+   "start": 9795,
+   "end": 10542
+  }
+ ],
+ "email": true,
+ "seconds": 43.8,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 7419,
+   "prompt_tokens": 6225,
+   "output_tokens": 1194,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 31.23,
+   "content": {
+    "findings": [
+     {
+      "category": "scope_creep",
+      "risk_level": "high",
+      "quoted_text": "The Consultant agrees to perform such consulting, advisory and related services to and for the Company as may be reasonably requested from time to time by the Company, including, but not limited to, the services specified on Schedule A to this Agreement.",
+      "explanation": "You must do whatever work the client reasonably asks for, with no change-order process or extra pay for work beyond Schedule A. That means the scope can keep expanding at the same compensation.",
+      "suggested_change": "The Contractor shall provide only the services described in Schedule A. Any additional or changed services require a written change order signed by both parties stating the revised scope and additional price before the work begins."
+     },
+     {
+      "category": "ip_transfer_before_payment",
+      "risk_level": "high",
+      "quoted_text": "All inventions, ideas, creations, discoveries, computer programs, works of authorship, data, developments, technology, designs, innovations and improvements (whether or not patentable and whether or not copyrightable) which are made, conceived, reduced to practice, created, written, designed or developed by the Consultant, solely or jointly with others or under Consultant's direction and whether during normal business hours or otherwise, (i) during the Consultation Period if related to the business of the Company or (ii) during or after the Consultation Period if resulting or directly derived from Proprietary Information (as defined above) (collectively under clauses (i) and (ii), \"Inventions\"), shall be the sole property of the Company.",
+      "explanation": "Your work becomes the client's sole property as soon as you create it, with no condition that you be paid first. You lose ownership even if payment is delayed or never made.",
+      "suggested_change": "Ownership of Inventions developed under this Agreement shall transfer to the Client only upon the Client's full payment for the work that produced those Inventions. Until that payment, the Contractor retains all right, title and interest in the Inventions."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "client_email",
+   "tokens": 1457,
+   "prompt_tokens": 772,
+   "output_tokens": 685,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 12.54,
+   "content": {
+    "subject": "Proposed changes to the agreement",
+    "body": "Hi there,\n\nThanks for sharing the draft of the agreement. I appreciate the work that has gone into it, and I would like to suggest a couple of small changes before signing.\n\n- The first relevant clause covers services beyond what is described in Schedule A, with no clear process for agreeing extra work or additional payment. I would suggest limiting the work to the services described in Schedule A, and requiring a written change order signed by both parties, stating the revised scope and additional price, before any additional or changed services begin.\n\n- The second relevant clause makes work I create the client's sole property as soon as it is created, even if payment has not yet been received. I would suggest that ownership transfer only upon full payment for the work that produced it, with me retaining all rights in the work until that payment is made.\n\nThank you very much for considering these points, and I look forward to hearing from you."
+   }
+  }
+ ],
+ "dropped": []
+}

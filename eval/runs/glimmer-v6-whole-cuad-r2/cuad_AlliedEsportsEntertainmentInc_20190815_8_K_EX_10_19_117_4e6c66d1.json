@@ -1,0 +1,22 @@
+{
+ "id": "cuad:AlliedEsportsEntertainmentInc_20190815_8-K_EX-10.19_11788293_EX-10.19_Content License Agreement",
+ "chars": 35504,
+ "findings": [],
+ "email": false,
+ "seconds": 13.9,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 9790,
+   "prompt_tokens": 9442,
+   "output_tokens": 348,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 13.82,
+   "content": {
+    "findings": []
+   }
+  }
+ ],
+ "dropped": []
+}

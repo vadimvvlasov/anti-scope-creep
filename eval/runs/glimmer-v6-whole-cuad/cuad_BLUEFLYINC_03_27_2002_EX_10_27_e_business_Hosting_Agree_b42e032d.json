@@ -1,0 +1,79 @@
+{
+ "id": "cuad:BLUEFLYINC_03_27_2002-EX-10.27-e-business Hosting Agreement",
+ "chars": 37351,
+ "findings": [
+  {
+   "category": "one_sided_termination",
+   "risk_level": "low",
+   "quoted_text": "Customer may terminate this Agreement (including all Service Option Attachments) or any Service Option Attachment (with the exception of any Service Option Attachment that is a prerequisite for the provision of Services under a non-terminated Service Option Attachment) for convenience at the end of any calendar month by:",
+   "start": 7027,
+   "end": 7349
+  },
+  {
+   "category": "ip_transfer_before_payment",
+   "risk_level": "high",
+   "quoted_text": "Type I Materials are those, created during the Service performance period,       in which Customer will have all right, title, and interest (including       ownership of copyright).",
+   "start": 14141,
+   "end": 14322
+  },
+  {
+   "category": "uncapped_liability",
+   "risk_level": "medium",
+   "quoted_text": "a.    indemnification payments as provided in Section 8.1;",
+   "start": 20410,
+   "end": 20468
+  }
+ ],
+ "email": true,
+ "seconds": 67.4,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 10769,
+   "prompt_tokens": 8844,
+   "output_tokens": 1925,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 49.62,
+   "content": {
+    "findings": [
+     {
+      "category": "one_sided_termination",
+      "risk_level": "low",
+      "quoted_text": "Customer may terminate this Agreement (including all Service Option Attachments) or any Service Option Attachment (with the exception of any Service Option Attachment that is a prerequisite for the provision of Services under a non-terminated Service Option Attachment) for convenience at the end of any calendar month by:",
+      "explanation": "Only the client can end the contract for convenience, while you can end it only for material breach. You are still paid for accrued work and early termination charges, so this is a lower risk.",
+      "suggested_change": "Either party may terminate this Agreement (including all Service Option Attachments) or any Service Option Attachment for convenience at the end of any calendar month by providing at least one month's prior written notice to the other party, and the terminating party shall pay any charges accrued through the termination date."
+     },
+     {
+      "category": "ip_transfer_before_payment",
+      "risk_level": "high",
+      "quoted_text": "Type I Materials are those, created during the Service performance period, in which Customer will have all right, title, and interest (including ownership of copyright).",
+      "explanation": "This gives the client ownership of your work as it is created, with no condition that you be paid first. You could lose ownership even if payment is later delayed or withheld.",
+      "suggested_change": "Type I Materials shall be transferred to the Client only upon full payment for the Services and Materials to which they relate, at which time the Client shall have all right, title, and interest (including ownership of copyright) in such Type I Materials."
+     },
+     {
+      "category": "uncapped_liability",
+      "risk_level": "medium",
+      "quoted_text": "a.    indemnification payments as provided in Section 8.1;",
+      "explanation": "Your indemnification payments are taken out of your liability cap and have no separate limit. That means your exposure for those claims can grow beyond the cap stated elsewhere in the contract.",
+      "suggested_change": "The Contractor's total liability arising under this Agreement, including any indemnification obligations, shall not exceed the greater of $100,000 or the charges paid by the Client to the Contractor for the Services in the twelve (12) months immediately preceding the accrual of the first claim related to the Services."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "client_email",
+   "tokens": 1572,
+   "prompt_tokens": 647,
+   "output_tokens": 925,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 17.74,
+   "content": {
+    "subject": "Proposed changes to the agreement",
+    "body": "Hello,\n\nThank you for sharing the agreement for review. I would like to suggest a couple of small adjustments before signing.\n\n- The relevant clause on Type I Materials currently provides that ownership passes as soon as the work is created, even if payment for that work has not yet been received. I would propose that ownership transfer only upon full payment for the related services and materials.\n\n- The relevant clause on indemnification appears to treat those payments separately from the overall liability limit in the agreement, which could allow exposure to go beyond that limit. I would propose that total liability, including indemnification, be subject to the same overall limit — the greater of $100,000 or the fees paid in the twelve months before the claim arose.\n\nThank you for considering these points. I look forward to your reply."
+   }
+  }
+ ],
+ "dropped": []
+}

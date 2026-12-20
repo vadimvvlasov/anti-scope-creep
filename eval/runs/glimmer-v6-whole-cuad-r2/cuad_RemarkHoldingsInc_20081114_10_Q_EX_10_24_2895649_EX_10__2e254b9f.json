@@ -1,0 +1,51 @@
+{
+ "id": "cuad:RemarkHoldingsInc_20081114_10-Q_EX-10.24_2895649_EX-10.24_Content License Agreement",
+ "chars": 59089,
+ "findings": [
+  {
+   "category": "uncapped_liability",
+   "risk_level": "medium",
+   "quoted_text": "EXCEPT FOR EITHER PARTY'S VIOLATION OF THE CONFIDENTIALITY OBLIGATIONS AND FOR EITHER PARTY'S INDEMNIFICATION OBLIGATIONS, NEITHER PARTY SHALL BE LIABLE UNDER ANY CONTRACT, NEGLIGENCE, STRICT LIABILITY, OR OTHER LEGAL OR EQUITABLE THEORY FOR ANY AMOUNTS IN EXCESS IN THE AGGREGATE OF THE AMOUNT OF THE FEES PAID OR PAYABLE UNDER THIS AGREEMENT.",
+   "start": 46928,
+   "end": 47272
+  }
+ ],
+ "email": true,
+ "seconds": 44.7,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 16181,
+   "prompt_tokens": 15224,
+   "output_tokens": 957,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 37.5,
+   "content": {
+    "findings": [
+     {
+      "category": "uncapped_liability",
+      "risk_level": "medium",
+      "quoted_text": "EXCEPT FOR EITHER PARTY'S VIOLATION OF THE CONFIDENTIALITY OBLIGATIONS AND FOR EITHER PARTY'S INDEMNIFICATION OBLIGATIONS, NEITHER PARTY SHALL BE LIABLE UNDER ANY CONTRACT, NEGLIGENCE, STRICT LIABILITY, OR OTHER LEGAL OR EQUITABLE THEORY FOR ANY AMOUNTS IN EXCESS IN THE AGGREGATE OF THE AMOUNT OF THE FEES PAID OR PAYABLE UNDER THIS AGREEMENT.",
+      "explanation": "You have a cap based on fees paid or payable, but indemnification obligations are taken out of that cap with no separate limit. That leaves third-party and IP-infringement indemnity claims you may have to defend and pay uncapped.",
+      "suggested_change": "The Contractor's total liability under this Agreement, including any indemnification obligations, shall not exceed the aggregate amount of fees paid or payable to the Contractor under this Agreement."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "client_email",
+   "tokens": 1282,
+   "prompt_tokens": 580,
+   "output_tokens": 702,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 7.13,
+   "content": {
+    "subject": "Proposed changes to the agreement",
+    "body": "Hello,\n\nThank you for sending the agreement over. I have reviewed it and would like to discuss one change before signing:\n\n- The relevant clause caps liability at the fees paid or payable, but it takes indemnification obligations out of that cap. That would leave indemnity claims, including third-party and intellectual property claims, uncapped and open-ended. Could we update the relevant clause so that total liability, including indemnification, does not exceed the aggregate fees paid or payable under the agreement?\n\nI appreciate your understanding and look forward to hearing your thoughts.\n\nWarm regards,"
+   }
+  }
+ ],
+ "dropped": []
+}

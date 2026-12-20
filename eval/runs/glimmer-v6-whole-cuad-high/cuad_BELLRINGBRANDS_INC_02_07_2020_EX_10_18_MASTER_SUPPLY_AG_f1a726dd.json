@@ -1,0 +1,51 @@
+{
+ "id": "cuad:BELLRINGBRANDS,INC_02_07_2020-EX-10.18-MASTER SUPPLY AGREEMENT",
+ "chars": 37876,
+ "findings": [
+  {
+   "category": "uncapped_liability",
+   "risk_level": "medium",
+   "quoted_text": "9.1.1 The Liability Cap will not apply to any (1) material confidentiality breach under Section 5, and/or (2) indemnification obligations under Section 7.1.",
+   "start": 28030,
+   "end": 28186
+  }
+ ],
+ "email": true,
+ "seconds": 104.2,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 11886,
+   "prompt_tokens": 9277,
+   "output_tokens": 2609,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 74.54,
+   "content": {
+    "findings": [
+     {
+      "category": "uncapped_liability",
+      "risk_level": "medium",
+      "quoted_text": "9.1.1 The Liability Cap will not apply to any (1) material confidentiality breach under Section 5, and/or (2) indemnification obligations under Section 7.1.",
+      "explanation": "Your indemnification obligations are carved out of the liability cap, so there is no limit on how much you could have to pay for third-party claims. That leaves your total exposure open-ended even though other claims are capped.",
+      "suggested_change": "The Liability Cap will apply to the Contractor's indemnification obligations under Section 7.1, except for material confidentiality breaches under Section 5."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "client_email",
+   "tokens": 2117,
+   "prompt_tokens": 511,
+   "output_tokens": 1606,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 29.6,
+   "content": {
+    "subject": "Proposed changes to the agreement",
+    "body": "Hello,\n\nThank you for sending over the agreement. Before I sign, I wanted to flag one point for your consideration:\n\n- The relevant clause in Section 9.1.1 excludes indemnification obligations under Section 7.1 from the Liability Cap, leaving no upper limit on payments that could arise from third-party claims, even though other claims are capped. I would propose that the Liability Cap apply to those indemnification obligations, while keeping material confidentiality breaches under Section 5 outside the cap.\n\nPlease let me know if that wording works for you, or if you would prefer to discuss it.\n\nMany thanks,"
+   }
+  }
+ ],
+ "dropped": []
+}

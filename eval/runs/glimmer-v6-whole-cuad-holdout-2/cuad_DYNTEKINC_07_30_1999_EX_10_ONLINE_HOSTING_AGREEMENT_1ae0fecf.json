@@ -1,0 +1,22 @@
+{
+ "id": "cuad:DYNTEKINC_07_30_1999-EX-10-ONLINE HOSTING AGREEMENT",
+ "chars": 25214,
+ "findings": [],
+ "email": false,
+ "seconds": 24.7,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 7508,
+   "prompt_tokens": 7010,
+   "output_tokens": 498,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 24.68,
+   "content": {
+    "findings": []
+   }
+  }
+ ],
+ "dropped": []
+}

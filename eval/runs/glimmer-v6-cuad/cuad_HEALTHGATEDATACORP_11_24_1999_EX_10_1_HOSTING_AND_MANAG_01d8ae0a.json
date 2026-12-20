@@ -1,0 +1,46 @@
+{
+ "id": "cuad:HEALTHGATEDATACORP_11_24_1999-EX-10.1-HOSTING AND MANAGEMENT AGREEMENT - Escrow Agreement",
+ "chars": 35612,
+ "findings": [],
+ "email": false,
+ "seconds": 47.0,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 4192,
+   "prompt_tokens": 3942,
+   "output_tokens": 250,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 10.52,
+   "content": {
+    "findings": []
+   }
+  },
+  {
+   "schema": "contract_findings",
+   "tokens": 4580,
+   "prompt_tokens": 4168,
+   "output_tokens": 412,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 14.39,
+   "content": {
+    "findings": []
+   }
+  },
+  {
+   "schema": "contract_findings",
+   "tokens": 4706,
+   "prompt_tokens": 3837,
+   "output_tokens": 869,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 22.04,
+   "content": {
+    "findings": []
+   }
+  }
+ ],
+ "dropped": []
+}

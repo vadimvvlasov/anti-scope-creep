@@ -1,0 +1,65 @@
+{
+ "id": "cuad:EmeraldHealthBioceuticalsInc_20200218_1-A_EX1A-6 MAT CTRCT_11987205_EX1A-6 MAT CTRCT_Development Agreement",
+ "chars": 16459,
+ "findings": [
+  {
+   "category": "ip_transfer_before_payment",
+   "risk_level": "high",
+   "quoted_text": "EHS and EHN shall have the exclusive rights in and to all ingredients, product specifications, goodwill, and all other intellectual property rights associated with any Product(s);",
+   "start": 2618,
+   "end": 2797
+  },
+  {
+   "category": "scope_creep",
+   "risk_level": "low",
+   "quoted_text": "(c) Provide such other services related to the foregoing as EHS may reasonably request from time to time.",
+   "start": 1200,
+   "end": 1305
+  }
+ ],
+ "email": true,
+ "seconds": 50.8,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 7029,
+   "prompt_tokens": 5555,
+   "output_tokens": 1474,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 40.57,
+   "content": {
+    "findings": [
+     {
+      "category": "ip_transfer_before_payment",
+      "risk_level": "high",
+      "quoted_text": "EHS and EHN shall have the exclusive rights in and to all ingredients, product specifications, goodwill, and all other intellectual property rights associated with any Product(s);",
+      "explanation": "This gives the client exclusive rights to your product-related intellectual property as the work is created, with no condition that you be paid first. You could lose ownership before receiving compensation.",
+      "suggested_change": "EHS and EHN shall acquire exclusive rights in and to the intellectual property associated with any Products developed by the Contractor only upon full payment of all amounts due for the work giving rise to that intellectual property."
+     },
+     {
+      "category": "scope_creep",
+      "risk_level": "low",
+      "quoted_text": "(c) Provide such other services related to the foregoing as EHS may reasonably request from time to time.",
+      "explanation": "This open-ended request for additional related services has no clear boundary, so the client can ask for extra work beyond the listed services under the existing monthly compensation.",
+      "suggested_change": "The Contractor shall provide additional services beyond those expressly listed only under a written change order signed by both parties that states the scope and the additional compensation for those services."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "client_email",
+   "tokens": 1077,
+   "prompt_tokens": 509,
+   "output_tokens": 568,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 10.2,
+   "content": {
+    "subject": "Proposed changes to the agreement",
+    "body": "Hello,\n\nThank you for sharing the agreement. I have reviewed the relevant clause and would like to suggest one small change before signing, to make sure it is clear and fair for both sides.\n\n- The relevant clause currently gives exclusive rights to all product-related intellectual property as the work is created, with no condition that payment comes first. In plain English, this could mean ownership transfers before compensation is received. I would propose changing it so that exclusive rights are acquired only upon full payment of all amounts due for the work giving rise to that intellectual property.\n\nI hope this is straightforward to agree, and I am happy to discuss it further if helpful.\n\nBest regards"
+   }
+  }
+ ],
+ "dropped": []
+}

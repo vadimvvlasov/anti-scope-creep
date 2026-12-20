@@ -1,0 +1,65 @@
+{
+ "id": "cuad:XinhuaSportsEntertainmentLtd_20070221_F-1_EX-99.4_645553_EX-99.4_Content License Agreement",
+ "chars": 19128,
+ "findings": [
+  {
+   "category": "one_sided_termination",
+   "risk_level": "medium",
+   "quoted_text": "8.1  XFN may terminate this Agreement by giving thirty (30) days written notice      to the CEIS.",
+   "start": 13208,
+   "end": 13305
+  },
+  {
+   "category": "unfavorable_payment_terms",
+   "risk_level": "high",
+   "quoted_text": "The first instalment will be      effect on condition that XFN can raise at least US$1.1 million additional      funding in 2002.",
+   "start": 9574,
+   "end": 9703
+  }
+ ],
+ "email": true,
+ "seconds": 47.5,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 7064,
+   "prompt_tokens": 5740,
+   "output_tokens": 1324,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 34.01,
+   "content": {
+    "findings": [
+     {
+      "category": "one_sided_termination",
+      "risk_level": "medium",
+      "quoted_text": "8.1  [PARTY_C] may terminate this Agreement by giving thirty (30) days written notice      to the CEIS.",
+      "explanation": "Only you, as the supplier, face termination without a reason from the paying party on 30 days' notice, and the clause does not pay you for work already done or costs already committed.",
+      "suggested_change": "Either party may terminate this Agreement without cause by giving thirty (30) days' written notice to the other party, and the Client shall pay the Contractor for all work performed and costs reasonably committed up to the effective date of termination."
+     },
+     {
+      "category": "unfavorable_payment_terms",
+      "risk_level": "high",
+      "quoted_text": "The first instalment will be      effect on condition that [PARTY_C] can raise at least US$1.1 million additional      funding in 2002.",
+      "explanation": "Your first payment depends on the other party raising extra funding, which is outside your control, so payment is conditional and may be delayed indefinitely.",
+      "suggested_change": "The Client shall pay the first instalment of US$220,000 on the date specified in the payment schedule, without condition on the Client raising additional funding or on any other event."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "client_email",
+   "tokens": 1520,
+   "prompt_tokens": 634,
+   "output_tokens": 886,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 13.53,
+   "content": {
+    "subject": "Proposed changes to the agreement",
+    "body": "Hello,\n\nThank you for sharing the draft agreement. Before signing, I would like to suggest a couple of small changes:\n\n- The relevant clause currently allows only one side to end the agreement without giving a reason on thirty days' notice, and it does not cover payment for work already done or costs already committed. I would suggest making termination available to either party on thirty days' written notice, with payment for all work performed and costs reasonably committed up to the date termination takes effect.\n- The relevant clause makes the first instalment depend on raising additional funding, which is outside my control and could delay payment. I would suggest paying the first instalment of US$220,000 on the date in the payment schedule, without making it conditional on raising additional funding.\n\nThank you for considering these points. I look forward to hearing from you."
+   }
+  }
+ ],
+ "dropped": []
+}

@@ -1,0 +1,51 @@
+{
+ "id": "freelance:I2",
+ "chars": 19552,
+ "findings": [
+  {
+   "category": "unfavorable_payment_terms",
+   "risk_level": "high",
+   "quoted_text": "Invoices are payable Net 90.",
+   "start": 3976,
+   "end": 4004
+  }
+ ],
+ "email": true,
+ "seconds": 28.7,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 6167,
+   "prompt_tokens": 5592,
+   "output_tokens": 575,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 17.03,
+   "content": {
+    "findings": [
+     {
+      "category": "unfavorable_payment_terms",
+      "risk_level": "high",
+      "quoted_text": "Invoices are payable Net 90.",
+      "explanation": "You must wait 90 days after invoicing to get paid, which delays cash flow and increases the risk of late or disputed payment.",
+      "suggested_change": "Invoices shall be payable by the Client within 30 days of the invoice date."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "client_email",
+   "tokens": 1186,
+   "prompt_tokens": 449,
+   "output_tokens": 737,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 11.68,
+   "content": {
+    "subject": "Proposed changes to the agreement",
+    "body": "Hi,\n\nThank you for sending over the agreement. I’ve reviewed it and would like to suggest one small adjustment to the relevant clause before signing:\n\n- The relevant clause currently sets payment at 90 days after invoicing, which can delay cash flow. Could we change it so invoices are payable within 30 days of the invoice date?\n\nThanks so much for considering this, and I look forward to hearing your thoughts.\n\nBest regards,"
+   }
+  }
+ ],
+ "dropped": []
+}

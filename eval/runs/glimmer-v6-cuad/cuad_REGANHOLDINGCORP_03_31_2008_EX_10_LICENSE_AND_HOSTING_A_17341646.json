@@ -1,0 +1,113 @@
+{
+ "id": "cuad:REGANHOLDINGCORP_03_31_2008-EX-10-LICENSE AND HOSTING AGREEMENT",
+ "chars": 55889,
+ "findings": [
+  {
+   "category": "scope_creep",
+   "risk_level": "high",
+   "quoted_text": "Except as provided in this  Section 6.5, LMG shall perform or provide the Termination Assistance at no additional cost to TAG; provided that for clarity, the foregoing shall not affect TAG's obligation to reimburse LMG for the applicable costs specifically identified as reimbursable by TAG during the period, and under the terms and conditions, set forth in  Sections 4.1 and  4.2 of this Agreement and Section 4.2 of the Administrative Services and Teaming Agreement.",
+   "start": 35959,
+   "end": 36428
+  },
+  {
+   "category": "ip_transfer_before_payment",
+   "risk_level": "high",
+   "quoted_text": "Customer Data is and shall remain the property of TAG and/or the applicable New Customers.",
+   "start": 42744,
+   "end": 42834
+  }
+ ],
+ "email": true,
+ "seconds": 118.3,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 4535,
+   "prompt_tokens": 4200,
+   "output_tokens": 335,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 13.14,
+   "content": {
+    "findings": []
+   }
+  },
+  {
+   "schema": "contract_findings",
+   "tokens": 5214,
+   "prompt_tokens": 4269,
+   "output_tokens": 945,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 30.11,
+   "content": {
+    "findings": []
+   }
+  },
+  {
+   "schema": "contract_findings",
+   "tokens": 4582,
+   "prompt_tokens": 4231,
+   "output_tokens": 351,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 13.97,
+   "content": {
+    "findings": []
+   }
+  },
+  {
+   "schema": "contract_findings",
+   "tokens": 5540,
+   "prompt_tokens": 4166,
+   "output_tokens": 1374,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 26.79,
+   "content": {
+    "findings": [
+     {
+      "category": "scope_creep",
+      "risk_level": "high",
+      "quoted_text": "Except as provided in this  Section 6.5, LMG shall perform or provide the Termination Assistance at no additional cost to TAG; provided that for clarity, the foregoing shall not affect TAG's obligation to reimburse LMG for the applicable costs specifically identified as reimbursable by TAG during the period, and under the terms and conditions, set forth in  Sections 4.1 and  4.2 of this Agreement and Section 4.2 of the Administrative Services and Teaming Agreement.",
+      "explanation": "You must provide Termination Assistance for free, with no change order or extra price for the work itself. You can only hope to recover separately identified reimbursable costs, so extra work after termination does not guarantee extra pay.",
+      "suggested_change": "The Contractor shall perform Termination Assistance only under a written change order stating the scope, timetable and additional price for the work, and the Client shall pay that additional price in addition to the fees otherwise payable under this Agreement."
+     },
+     {
+      "category": "ip_transfer_before_payment",
+      "risk_level": "high",
+      "quoted_text": "Customer Data is and shall remain the property of TAG and/or the applicable New Customers.",
+      "explanation": "Data you create while performing the services is stated to already belong to the client, with no condition that you be paid first. Ownership therefore passes as the work is created, not after full payment.",
+      "suggested_change": "Ownership of Customer Data created by the Contractor shall pass to the Client only upon the Client's full payment of all amounts due for the work that created that data."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "contract_findings",
+   "tokens": 4194,
+   "prompt_tokens": 3695,
+   "output_tokens": 499,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 19.22,
+   "content": {
+    "findings": []
+   }
+  },
+  {
+   "schema": "client_email",
+   "tokens": 1517,
+   "prompt_tokens": 703,
+   "output_tokens": 814,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 15.03,
+   "content": {
+    "subject": "Proposed changes to the agreement",
+    "body": "Hi there,\n\nThank you for sending over the agreement. Before signing, I would like to suggest a couple of small changes:\n\n- The relevant clause on termination assistance currently states that I would provide this work at no additional cost, apart from separately identified reimbursable expenses. This means extra work after termination would not guarantee extra payment for the work itself. I propose that termination assistance be provided only under a written change order stating the scope, timetable and additional price for the work, with that price paid in addition to the fees otherwise payable under the agreement.\n\n- The relevant clause on Customer Data states that data created while performing the services already belongs to you, with no link to payment. I propose that ownership of Customer Data created by me pass to you only upon full payment of all amounts due for the work that created that data.\n\nThank you for considering these points. I look forward to hearing from you."
+   }
+  }
+ ],
+ "dropped": []
+}

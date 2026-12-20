@@ -1,0 +1,75 @@
+{
+ "id": "cuad:CcRealEstateIncomeFundadv_20181205_POS 8C_EX-99.(H)(3)_11447739_EX-99.(H)(3)_Marketing Agreement",
+ "chars": 30127,
+ "findings": [
+  {
+   "category": "unfavorable_payment_terms",
+   "risk_level": "high",
+   "quoted_text": "No compensation with respect to a Fund shall be due and owing hereunder until the Distributor actually receives payments from such Fund, to the extent applicable.",
+   "start": 9808,
+   "end": 9970
+  }
+ ],
+ "email": true,
+ "seconds": 57.2,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 4962,
+   "prompt_tokens": 4265,
+   "output_tokens": 697,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 16.27,
+   "content": {
+    "findings": [
+     {
+      "category": "unfavorable_payment_terms",
+      "risk_level": "high",
+      "quoted_text": "No compensation with respect to a Fund shall be due and owing hereunder until the Distributor actually receives payments from such Fund, to the extent applicable.",
+      "explanation": "You do not get paid until the Distributor receives money from the Fund, which is outside your control. Your payment can be delayed indefinitely even after you have done the work.",
+      "suggested_change": "The Client shall pay the Contractor all compensation earned under this Agreement within 30 days after the applicable invoice date, regardless of when the Client receives payments from any Fund."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "contract_findings",
+   "tokens": 4207,
+   "prompt_tokens": 3837,
+   "output_tokens": 370,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 11.63,
+   "content": {
+    "findings": []
+   }
+  },
+  {
+   "schema": "contract_findings",
+   "tokens": 4484,
+   "prompt_tokens": 3925,
+   "output_tokens": 559,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 15.93,
+   "content": {
+    "findings": []
+   }
+  },
+  {
+   "schema": "client_email",
+   "tokens": 1233,
+   "prompt_tokens": 497,
+   "output_tokens": 736,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 13.38,
+   "content": {
+    "subject": "Proposed changes to the agreement",
+    "body": "Hello,\n\nThank you for sharing the draft agreement. I’ve reviewed it and would like to suggest one small change before signing.\n\n- The relevant clause links payment to when you receive money from a fund, which is outside my control and could delay payment indefinitely even after the work is complete. I would suggest we change the agreement so that payment is due within 30 days after the invoice date, regardless of when payments are received from any fund.\n\nThank you for considering this, and I look forward to hearing your thoughts."
+   }
+  }
+ ],
+ "dropped": []
+}

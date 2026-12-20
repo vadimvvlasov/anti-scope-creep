@@ -1,0 +1,51 @@
+{
+ "id": "cuad:OASYSMOBILE,INC_07_05_2001-EX-10.17-OUTSOURCING AGREEMENT",
+ "chars": 58860,
+ "findings": [
+  {
+   "category": "unfavorable_payment_terms",
+   "risk_level": "high",
+   "quoted_text": "$ 115,250.00      Net ninety (90) days from the Effective Date                                     of this Agreement.",
+   "start": 43686,
+   "end": 43803
+  }
+ ],
+ "email": true,
+ "seconds": 60.2,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 15018,
+   "prompt_tokens": 13926,
+   "output_tokens": 1092,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 49.22,
+   "content": {
+    "findings": [
+     {
+      "category": "unfavorable_payment_terms",
+      "risk_level": "high",
+      "quoted_text": "$ 115,250.00      Net ninety (90) days from the Effective Date                                     of this Agreement.",
+      "explanation": "You must wait 90 days for this $115,250.00 payment, leaving you carrying the cost and credit risk for three months instead of the usual 30 days.",
+      "suggested_change": "The Client shall pay the second installment of $115,250.00 within thirty (30) days from the Effective Date of this Agreement."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "client_email",
+   "tokens": 1132,
+   "prompt_tokens": 484,
+   "output_tokens": 648,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 10.98,
+   "content": {
+    "subject": "Proposed changes to the agreement",
+    "body": "Hello,\n\nThank you for sharing the draft. I appreciate the work that has gone into preparing it, and I would like to suggest a small change before signing.\n\n- The relevant clause in the agreement sets payment of the second installment of $115,250.00 at ninety (90) days from the Effective Date. In plain terms, that would mean waiting three months for payment, which is longer than the usual thirty days. I would propose changing the relevant clause so that the Client pays the second installment of $115,250.00 within thirty (30) days from the Effective Date of this Agreement.\n\nThank you for considering this, and I look forward to hearing your thoughts."
+   }
+  }
+ ],
+ "dropped": []
+}

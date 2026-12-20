@@ -1,0 +1,74 @@
+{
+ "id": "cuad:FUSIONPHARMACEUTICALSINC_06_05_2020-EX-10.17-Supply Agreement - FUSION",
+ "chars": 40597,
+ "findings": [
+  {
+   "category": "one_sided_termination",
+   "risk_level": "low",
+   "quoted_text": "FUSION may terminate this Agreement by providing written notice to the CPDC where: (a) [***] following the Effective Date of this Supply Agreement, FUSION may terminate this Agreement without cause by providing CPDC with [***] prior written notice.",
+   "start": 24886,
+   "end": 25134
+  }
+ ],
+ "email": false,
+ "seconds": 59.4,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 4405,
+   "prompt_tokens": 4015,
+   "output_tokens": 390,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 14.08,
+   "content": {
+    "findings": []
+   }
+  },
+  {
+   "schema": "contract_findings",
+   "tokens": 4309,
+   "prompt_tokens": 4079,
+   "output_tokens": 230,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 10.64,
+   "content": {
+    "findings": []
+   }
+  },
+  {
+   "schema": "contract_findings",
+   "tokens": 5158,
+   "prompt_tokens": 4095,
+   "output_tokens": 1063,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 23.39,
+   "content": {
+    "findings": [
+     {
+      "category": "one_sided_termination",
+      "risk_level": "low",
+      "quoted_text": "FUSION may terminate this Agreement by providing written notice to the CPDC where: (a) [***] following the Effective Date of this Supply Agreement, FUSION may terminate this Agreement without cause by providing CPDC with [***] prior written notice.",
+      "explanation": "Only FUSION can end the agreement without cause, while CPDC can terminate only for cause. You would still be able to invoice for amounts chargeable at termination, but you have no equivalent right to end the agreement if you need to.",
+      "suggested_change": "Either party may terminate this Agreement without cause by providing the other party with prior written notice, and the Client shall pay the Contractor for all work performed and costs incurred up to the effective date of termination."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "contract_findings",
+   "tokens": 4251,
+   "prompt_tokens": 3950,
+   "output_tokens": 301,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 11.22,
+   "content": {
+    "findings": []
+   }
+  }
+ ],
+ "dropped": []
+}

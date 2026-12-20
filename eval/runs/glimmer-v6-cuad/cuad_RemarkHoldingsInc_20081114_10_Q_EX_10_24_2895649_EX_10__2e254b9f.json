@@ -1,0 +1,111 @@
+{
+ "id": "cuad:RemarkHoldingsInc_20081114_10-Q_EX-10.24_2895649_EX-10.24_Content License Agreement",
+ "chars": 59089,
+ "findings": [
+  {
+   "category": "uncapped_liability",
+   "risk_level": "medium",
+   "quoted_text": "10.1 EXCEPT FOR EITHER PARTY'S VIOLATION OF THE CONFIDENTIALITY OBLIGATIONS AND FOR EITHER PARTY'S INDEMNIFICATION OBLIGATIONS, NEITHER PARTY SHALL BE LIABLE UNDER ANY CONTRACT, NEGLIGENCE, STRICT LIABILITY, OR OTHER LEGAL OR EQUITABLE THEORY FOR ANY AMOUNTS IN EXCESS IN THE AGGREGATE OF THE AMOUNT OF THE FEES PAID OR PAYABLE UNDER THIS AGREEMENT.",
+   "start": 46923,
+   "end": 47272
+  }
+ ],
+ "email": true,
+ "seconds": 86.2,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 4663,
+   "prompt_tokens": 4437,
+   "output_tokens": 226,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 9.44,
+   "content": {
+    "findings": []
+   }
+  },
+  {
+   "schema": "contract_findings",
+   "tokens": 4711,
+   "prompt_tokens": 4321,
+   "output_tokens": 390,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 11.38,
+   "content": {
+    "findings": []
+   }
+  },
+  {
+   "schema": "contract_findings",
+   "tokens": 4967,
+   "prompt_tokens": 4412,
+   "output_tokens": 555,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 15.48,
+   "content": {
+    "findings": []
+   }
+  },
+  {
+   "schema": "contract_findings",
+   "tokens": 4603,
+   "prompt_tokens": 4301,
+   "output_tokens": 302,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 10.42,
+   "content": {
+    "findings": []
+   }
+  },
+  {
+   "schema": "contract_findings",
+   "tokens": 4885,
+   "prompt_tokens": 3750,
+   "output_tokens": 1135,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 18.97,
+   "content": {
+    "findings": [
+     {
+      "category": "uncapped_liability",
+      "risk_level": "medium",
+      "quoted_text": "10.1 EXCEPT FOR EITHER PARTY'S VIOLATION OF THE CONFIDENTIALITY OBLIGATIONS AND FOR EITHER PARTY'S INDEMNIFICATION OBLIGATIONS, NEITHER PARTY SHALL BE LIABLE UNDER ANY CONTRACT, NEGLIGENCE, STRICT LIABILITY, OR OTHER LEGAL OR EQUITABLE THEORY FOR ANY AMOUNTS IN EXCESS IN THE AGGREGATE OF THE AMOUNT OF THE FEES PAID OR PAYABLE UNDER THIS AGREEMENT.",
+      "explanation": "Your liability is capped at the fees paid or payable, but indemnification obligations are expressly taken out of that cap. You could therefore face unlimited costs if you have to defend or pay third-party claims under your indemnity, even though other liability is capped.",
+      "suggested_change": "Each party's aggregate liability under this Agreement, including any indemnification obligations, shall not exceed the amount of fees paid or payable under this Agreement."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "contract_findings",
+   "tokens": 3803,
+   "prompt_tokens": 3555,
+   "output_tokens": 248,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 9.48,
+   "content": {
+    "findings": []
+   }
+  },
+  {
+   "schema": "client_email",
+   "tokens": 1270,
+   "prompt_tokens": 582,
+   "output_tokens": 688,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 11.01,
+   "content": {
+    "subject": "Proposed changes to the agreement",
+    "body": "Hi,\n\nThank you for sending the draft. I’ve had a quick look and wondered if we could discuss one small point before signing:\n\n- The relevant clause in the agreement caps liability at the fees paid or payable, but it excludes indemnification obligations from that cap. This could leave the costs of dealing with third-party claims under the indemnity uncapped, even though other liability is capped. I would propose that the cap apply to aggregate liability overall, including indemnification obligations, so that it does not exceed the fees paid or payable under the agreement.\n\nThanks very much, and I look forward to hearing your thoughts.\n\nBest regards"
+   }
+  }
+ ],
+ "dropped": []
+}

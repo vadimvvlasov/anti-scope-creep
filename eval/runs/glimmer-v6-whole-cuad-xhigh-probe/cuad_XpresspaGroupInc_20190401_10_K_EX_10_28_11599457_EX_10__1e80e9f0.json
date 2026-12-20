@@ -1,0 +1,65 @@
+{
+ "id": "cuad:XpresspaGroupInc_20190401_10-K_EX-10.28_11599457_EX-10.28_Marketing Agreement",
+ "chars": 52106,
+ "findings": [
+  {
+   "category": "ip_transfer_before_payment",
+   "risk_level": "high",
+   "quoted_text": "If any Product Collateral IP (or any aspect thereof) are not designed and/or created by Calm, such Product Collateral IP (or aspect thereof) shall be deemed \"works made for hire\" for Calm within the meaning of the U.S. Copyright Law and/or other applicable comparable laws or, if they do not so qualify, all ownership rights thereto shall be, and are hereby, assigned to Calm.",
+   "start": 31383,
+   "end": 31759
+  },
+  {
+   "category": "uncapped_liability",
+   "risk_level": "medium",
+   "quoted_text": "EXCEPT WITH RESPECT TO EACH PARTY'S INDEMNIFICATION OBLIGATIONS UNDER THIS AGREEMENT, (A) UNDER NO CIRCUMSTANCE AND UNDER NO LEGAL THEORY (TORT, CONTRACT, OR OTHERWISE), SHALL EITHER PARTY BE LIABLE TO THE OTHER PARTY FOR ANY LOST PROFITS, LOSS OF OPPORTUNITY OR OTHER SPECIAL, PUNITIVE, INDIRECT, OR CONSEQUENTIAL DAMAGES SUFFERED BY THE OTHER PARTY ARISING IN CONNECTION WITH THIS AGREEMENT; AND (B) THE MAXIMUM LIABILITY OF EACH PARTY IN ANY WAY RELATED TO THIS AGREEMENT SHALL NOT EXCEED $2,000,000.00 (EXCLUDING ANY AMOUNTS DUE AND PAYABLE PURSUANT TO SECTION ​8 HEREUNDER",
+   "start": 37771,
+   "end": 38348
+  }
+ ],
+ "email": true,
+ "seconds": 253.8,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 21069,
+   "prompt_tokens": 13084,
+   "output_tokens": 7985,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 197.19,
+   "content": {
+    "findings": [
+     {
+      "category": "ip_transfer_before_payment",
+      "risk_level": "high",
+      "quoted_text": "If any Product Collateral IP (or any aspect thereof) are not designed and/or created by Calm, such Product Collateral IP (or aspect thereof) shall be deemed \"works made for hire\" for Calm within the meaning of the U.S. Copyright Law and/or other applicable comparable laws or, if they do not so qualify, all ownership rights thereto shall be, and are hereby, assigned to Calm.",
+      "explanation": "You lose ownership of any Product Collateral IP you create as soon as it is created, without waiting for payment. That means the other party owns your work even if you have not been paid for it.",
+      "suggested_change": "All ownership rights in Product Collateral IP created by the Contractor shall transfer to the Client only upon full payment by the Client for the applicable work."
+     },
+     {
+      "category": "uncapped_liability",
+      "risk_level": "medium",
+      "quoted_text": "EXCEPT WITH RESPECT TO EACH PARTY'S INDEMNIFICATION OBLIGATIONS UNDER THIS AGREEMENT, (A) UNDER NO CIRCUMSTANCE AND UNDER NO LEGAL THEORY (TORT, CONTRACT, OR OTHERWISE), SHALL EITHER PARTY BE LIABLE TO THE OTHER PARTY FOR ANY LOST PROFITS, LOSS OF OPPORTUNITY OR OTHER SPECIAL, PUNITIVE, INDIRECT, OR CONSEQUENTIAL DAMAGES SUFFERED BY THE OTHER PARTY ARISING IN CONNECTION WITH THIS AGREEMENT; AND (B) THE MAXIMUM LIABILITY OF EACH PARTY IN ANY WAY RELATED TO THIS AGREEMENT SHALL NOT EXCEED $2,000,000.00 (EXCLUDING ANY AMOUNTS DUE AND PAYABLE PURSUANT TO SECTION 8 HEREUNDER).",
+      "explanation": "The $2,000,000.00 cap does not apply to your indemnification obligations, so those obligations have no ceiling. That leaves you exposed to unlimited amounts for indemnity claims.",
+      "suggested_change": "The maximum aggregate liability of the Client or the Contractor in any way related to this Agreement, including any indemnification obligations, shall not exceed $2,000,000.00."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "client_email",
+   "tokens": 3598,
+   "prompt_tokens": 811,
+   "output_tokens": 2787,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 56.55,
+   "content": {
+    "subject": "Proposed changes to the agreement",
+    "body": "Hello,\n\nThank you for sharing the agreement. I would like to suggest two small changes before signing.\n\n- The first relevant clause currently transfers ownership of work I create to you as soon as it is created, even if payment has not yet been received. I would propose that ownership transfer only takes place once full payment for the applicable work has been made.\n- The second relevant clause sets a $2,000,000 limit on liability, but excludes indemnification obligations from that limit, which leaves those obligations uncapped. I would propose that the $2,000,000 limit apply to all liability under the agreement, including indemnification obligations.\n\nWould these work for you? I am happy to discuss them further.\n\nThank you very much, and I look forward to your reply."
+   }
+  }
+ ],
+ "dropped": []
+}

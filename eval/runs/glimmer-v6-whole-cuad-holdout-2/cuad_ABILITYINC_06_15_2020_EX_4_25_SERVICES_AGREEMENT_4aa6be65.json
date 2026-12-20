@@ -1,0 +1,65 @@
+{
+ "id": "cuad:ABILITYINC_06_15_2020-EX-4.25-SERVICES AGREEMENT",
+ "chars": 26346,
+ "findings": [
+  {
+   "category": "ip_transfer_before_payment",
+   "risk_level": "high",
+   "quoted_text": "Recipient shall own, and Provider hereby irrevocably assigns to the Recipient, all rights, title, and interest in any invention, technique, process, device, discovery, improvement, or know-how, whether patentable or not and all other proprietary rights, industrial rights and any other similar rights, in each case on a worldwide basis, and all copies and tangible embodiments thereof, or any part thereof, in whatever form or medium hereafter made or conceived solely or jointly by Provider while working for or on behalf of the Recipient, which relate to, is suggested by, or results from the Services.",
+   "start": 5161,
+   "end": 5765
+  },
+  {
+   "category": "ip_transfer_before_payment",
+   "risk_level": "high",
+   "quoted_text": "All writings or works of authorship, including, without limitation, program codes or documentation, produced or authored by Provider in the course of performing services for the Recipient, together with any associated copyrights, are works made for hire and the exclusive property of the Recipient.",
+   "start": 6181,
+   "end": 6479
+  }
+ ],
+ "email": true,
+ "seconds": 40.4,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 8238,
+   "prompt_tokens": 7224,
+   "output_tokens": 1014,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 29.23,
+   "content": {
+    "findings": [
+     {
+      "category": "ip_transfer_before_payment",
+      "risk_level": "high",
+      "quoted_text": "Recipient shall own, and Provider hereby irrevocably assigns to the Recipient, all rights, title, and interest in any invention, technique, process, device, discovery, improvement, or know-how, whether patentable or not and all other proprietary rights, industrial rights and any other similar rights, in each case on a worldwide basis, and all copies and tangible embodiments thereof, or any part thereof, in whatever form or medium hereafter made or conceived solely or jointly by Provider while working for or on behalf of the Recipient, which relate to, is suggested by, or results from the Services.",
+      "explanation": "You assign ownership of your inventions and know-how to the Client as soon as you create them, with no requirement that the Client pay you first. You lose your rights even if payment is delayed or never made.",
+      "suggested_change": "All rights, title, and interest in inventions, techniques, processes, devices, discoveries, improvements, and know-how created by the Contractor while performing the Services shall transfer to the Client only upon the Client's full payment for the Services to which those rights relate."
+     },
+     {
+      "category": "ip_transfer_before_payment",
+      "risk_level": "high",
+      "quoted_text": "All writings or works of authorship, including, without limitation, program codes or documentation, produced or authored by Provider in the course of performing services for the Recipient, together with any associated copyrights, are works made for hire and the exclusive property of the Recipient.",
+      "explanation": "This treats your writings, code, and documentation as the Client's property from the start, with no payment condition. You give up ownership before you are guaranteed to be paid.",
+      "suggested_change": "All writings and works of authorship, including program codes or documentation, produced by the Contractor in performing the Services shall be deemed works made for hire and the exclusive property of the Client only upon the Client's full payment for the Services to which those works relate."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "client_email",
+   "tokens": 1366,
+   "prompt_tokens": 780,
+   "output_tokens": 586,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 11.18,
+   "content": {
+    "subject": "Proposed changes to the agreement",
+    "body": "Hello,\n\nThank you for sending over the draft agreement. I would appreciate a brief discussion of a couple of points in the relevant clauses before I sign.\n\n- The agreement currently assigns ownership of inventions, techniques, processes, and related know-how to you as soon as they are created, without linking that transfer to payment. I would propose that such rights transfer only upon your full payment for the Services to which those rights relate.\n- The agreement currently treats writings, code, and documentation I produce as your exclusive property from the outset, also without a payment condition. I would propose that this status apply only upon your full payment for the Services to which those works relate.\n\nI hope these adjustments are workable and look forward to your thoughts.\n\nThank you very much."
+   }
+  }
+ ],
+ "dropped": []
+}

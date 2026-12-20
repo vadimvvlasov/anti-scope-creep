@@ -1,0 +1,79 @@
+{
+ "id": "cuad:EmeraldHealthBioceuticalsInc_20200218_1-A_EX1A-6 MAT CTRCT_11987205_EX1A-6 MAT CTRCT_Development Agreement",
+ "chars": 16459,
+ "findings": [
+  {
+   "category": "scope_creep",
+   "risk_level": "low",
+   "quoted_text": "Provide such other services related to the foregoing as EHS may reasonably request from time to time.",
+   "start": 1204,
+   "end": 1305
+  },
+  {
+   "category": "scope_creep",
+   "risk_level": "low",
+   "quoted_text": "Provide such other services related to the foregoing as EHN may reasonably request from time to time.",
+   "start": 1853,
+   "end": 1954
+  },
+  {
+   "category": "ip_transfer_before_payment",
+   "risk_level": "high",
+   "quoted_text": "EHS and EHN shall have the exclusive rights in and to all ingredients, product specifications, goodwill, and all other intellectual property rights associated with any Product(s); provided, however, that EHS and EHN shall not have any rights in or to Dr. Murray's name or likeness except as expressly granted in writing herein or via electronic transmission by Dr. Murray.",
+   "start": 2618,
+   "end": 2990
+  }
+ ],
+ "email": true,
+ "seconds": 57.6,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 7331,
+   "prompt_tokens": 5555,
+   "output_tokens": 1776,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 46.66,
+   "content": {
+    "findings": [
+     {
+      "category": "scope_creep",
+      "risk_level": "low",
+      "quoted_text": "Provide such other services related to the foregoing as EHS may reasonably request from time to time.",
+      "explanation": "You must provide extra related services whenever the client reasonably asks, but the clause does not define what those services are or how they will be paid beyond the fixed monthly fee. That leaves the scope open-ended.",
+      "suggested_change": "The Contractor shall provide additional services beyond those described in this Agreement only under a written change order signed by both parties that states the additional services, the additional price, and any change to the schedule."
+     },
+     {
+      "category": "scope_creep",
+      "risk_level": "low",
+      "quoted_text": "Provide such other services related to the foregoing as EHN may reasonably request from time to time.",
+      "explanation": "You must provide extra related services whenever the client reasonably asks, but the clause does not define what those services are or how they will be paid beyond the fixed monthly fee. That leaves the scope open-ended.",
+      "suggested_change": "The Contractor shall provide additional services beyond those described in this Agreement only under a written change order signed by both parties that states the additional services, the additional price, and any change to the schedule."
+     },
+     {
+      "category": "ip_transfer_before_payment",
+      "risk_level": "high",
+      "quoted_text": "EHS and EHN shall have the exclusive rights in and to all ingredients, product specifications, goodwill, and all other intellectual property rights associated with any Product(s); provided, however, that EHS and EHN shall not have any rights in or to Dr. Murray's name or likeness except as expressly granted in writing herein or via electronic transmission by Dr. Murray.",
+      "explanation": "The clause gives the clients exclusive intellectual property rights in products associated with your work without any condition that you be paid in full first. You could lose rights in your work before payment is complete.",
+      "suggested_change": "All intellectual property rights in work created by the Contractor under this Agreement shall transfer to the Client only upon the Client's payment in full of all amounts then due for that work, and no such rights shall transfer before that payment."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "client_email",
+   "tokens": 1174,
+   "prompt_tokens": 557,
+   "output_tokens": 617,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 10.91,
+   "content": {
+    "subject": "Proposed changes to the agreement",
+    "body": "Hello,\n\nThank you for sharing the agreement. I would like to suggest one small change before signing.\n\n- The relevant clause gives the client exclusive intellectual property rights in products associated with my work without first requiring payment in full. In plain English, this could mean the rights transfer before I have been paid for that work. I would propose changing it so that intellectual property rights in work created under the agreement transfer only upon payment in full of all amounts then due for that work, and do not transfer before that payment.\n\nThank you for considering this, and I look forward to your reply."
+   }
+  }
+ ],
+ "dropped": []
+}

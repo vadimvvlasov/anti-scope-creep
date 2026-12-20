@@ -1,0 +1,63 @@
+{
+ "id": "cuad:OPERALTD_04_30_2020-EX-4.14-SERVICE AGREEMENT",
+ "chars": 20983,
+ "findings": [
+  {
+   "category": "unfavorable_payment_terms",
+   "risk_level": "medium",
+   "quoted_text": "After PC Financial confirms that invoice contents are correct, PC Financial shall pay within 45 days after confirming thus.",
+   "start": 12262,
+   "end": 12385
+  }
+ ],
+ "email": true,
+ "seconds": 40.1,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 4325,
+   "prompt_tokens": 3990,
+   "output_tokens": 335,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 11.08,
+   "content": {
+    "findings": []
+   }
+  },
+  {
+   "schema": "contract_findings",
+   "tokens": 4976,
+   "prompt_tokens": 4205,
+   "output_tokens": 771,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 19.29,
+   "content": {
+    "findings": [
+     {
+      "category": "unfavorable_payment_terms",
+      "risk_level": "medium",
+      "quoted_text": "After PC Financial confirms that invoice contents are correct, PC Financial shall pay within 45 days after confirming thus.",
+      "explanation": "You must wait 45 days after the client confirms your invoice before you are paid, which is longer than 30 days and leaves payment timing in the client's hands.",
+      "suggested_change": "The Client shall pay each invoice in full within 30 days after receipt of the invoice from the Contractor."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "client_email",
+   "tokens": 1149,
+   "prompt_tokens": 475,
+   "output_tokens": 674,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 9.68,
+   "content": {
+    "subject": "Proposed changes to the agreement",
+    "body": "Hello,\n\nThank you for sharing the agreement. Before signing, I would like to suggest a small change to one relevant clause:\n\n- The relevant clause currently sets payment at 45 days after the client confirms an invoice, which is longer than 30 days and makes the timing depend on confirmation. I suggest the agreement instead state that payment is made in full within 30 days after receipt of the invoice.\n\nThank you for considering this point. I look forward to hearing from you."
+   }
+  }
+ ],
+ "dropped": []
+}

@@ -1,0 +1,65 @@
+{
+ "id": "cuad:SightLife Surgical, Inc. - STRATEGIC SALES _ MARKETING AGREEMENT",
+ "chars": 23895,
+ "findings": [
+  {
+   "category": "ip_transfer_before_payment",
+   "risk_level": "high",
+   "quoted_text": "Surgical agrees that all Work Product shall be the sole and exclusive property of Imprimis.",
+   "start": 4498,
+   "end": 4589
+  },
+  {
+   "category": "unfavorable_payment_terms",
+   "risk_level": "medium",
+   "quoted_text": "Within sixty (60) days after the end of each calendar quarter during the Term, Imprimis shall deliver to Surgical a report setting forth for such calendar quarter the calculation of the applicable Sales Commission due under this Agreement for the sale of the Product (as defined in the SOW).",
+   "start": 3246,
+   "end": 3537
+  }
+ ],
+ "email": true,
+ "seconds": 38.3,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 7624,
+   "prompt_tokens": 6766,
+   "output_tokens": 858,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 26.27,
+   "content": {
+    "findings": [
+     {
+      "category": "ip_transfer_before_payment",
+      "risk_level": "high",
+      "quoted_text": "Surgical agrees that all Work Product shall be the sole and exclusive property of Imprimis.",
+      "explanation": "You give Imprimis ownership of your work as soon as you create it, with no condition that you be paid first. You could lose the rights even if payment is delayed or never made.",
+      "suggested_change": "All Work Product shall be the sole and exclusive property of Imprimis only upon Imprimis' full payment of all amounts due for the Work Product."
+     },
+     {
+      "category": "unfavorable_payment_terms",
+      "risk_level": "medium",
+      "quoted_text": "Within sixty (60) days after the end of each calendar quarter during the Term, Imprimis shall deliver to Surgical a report setting forth for such calendar quarter the calculation of the applicable Sales Commission due under this Agreement for the sale of the Product (as defined in the SOW).",
+      "explanation": "You may have to wait up to 60 days after a quarter ends just for the payment report, which delays your commission well beyond 30 days. That makes cash flow slower and harder to plan.",
+      "suggested_change": "Within fifteen (15) days after the end of each calendar quarter during the Term, Imprimis shall deliver to Surgical a report setting forth for such calendar quarter the calculation of the applicable Sales Commission due under this Agreement for the sale of the Product, and shall remit such Sales Commission within thirty (30) days after the end of such quarter."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "client_email",
+   "tokens": 1372,
+   "prompt_tokens": 678,
+   "output_tokens": 694,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 11.97,
+   "content": {
+    "subject": "Proposed changes to the agreement",
+    "body": "Hi there,\n\nThanks for sending the draft. I reviewed the agreement and would like to propose a couple of small changes before signing:\n\n- The relevant clause on work product currently transfers ownership as soon as the work is created, even if payment has not yet been made. I would like to propose that ownership transfers only upon full payment of all amounts due for that work.\n- The relevant clause on commission reporting currently allows up to 60 days after a quarter ends just to receive the report, which delays payment further. I would like to propose shortening this to a report within 15 days after the end of the quarter, with payment of the commission within 30 days after the end of the quarter.\n\nHappy to discuss these points at your convenience. Thanks again for considering them!\n\nBest regards"
+   }
+  }
+ ],
+ "dropped": []
+}

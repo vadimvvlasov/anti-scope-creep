@@ -1,0 +1,22 @@
+{
+ "id": "cuad:PFSFUNDS_06_26_2020-EX-99.H OTH MAT CONT-SERVICES AGREEMENT",
+ "chars": 15052,
+ "findings": [],
+ "email": false,
+ "seconds": 79.1,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 7594,
+   "prompt_tokens": 4895,
+   "output_tokens": 2699,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 79.08,
+   "content": {
+    "findings": []
+   }
+  }
+ ],
+ "dropped": []
+}

@@ -1,0 +1,51 @@
+{
+ "id": "cuad:RemarkHoldingsInc_20081114_10-Q_EX-10.24_2895649_EX-10.24_Content License Agreement",
+ "chars": 59089,
+ "findings": [
+  {
+   "category": "uncapped_liability",
+   "risk_level": "medium",
+   "quoted_text": "10.1 EXCEPT FOR EITHER PARTY'S VIOLATION OF THE CONFIDENTIALITY OBLIGATIONS AND FOR EITHER PARTY'S INDEMNIFICATION OBLIGATIONS, NEITHER PARTY SHALL BE LIABLE UNDER ANY CONTRACT, NEGLIGENCE, STRICT LIABILITY, OR OTHER LEGAL OR EQUITABLE THEORY FOR ANY AMOUNTS IN EXCESS IN THE AGGREGATE OF THE AMOUNT OF THE FEES PAID OR PAYABLE UNDER THIS AGREEMENT.",
+   "start": 46923,
+   "end": 47272
+  }
+ ],
+ "email": true,
+ "seconds": 50.7,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 16174,
+   "prompt_tokens": 15224,
+   "output_tokens": 950,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 41.31,
+   "content": {
+    "findings": [
+     {
+      "category": "uncapped_liability",
+      "risk_level": "medium",
+      "quoted_text": "10.1 EXCEPT FOR EITHER PARTY'S VIOLATION OF THE CONFIDENTIALITY OBLIGATIONS AND FOR EITHER PARTY'S INDEMNIFICATION OBLIGATIONS, NEITHER PARTY SHALL BE LIABLE UNDER ANY CONTRACT, NEGLIGENCE, STRICT LIABILITY, OR OTHER LEGAL OR EQUITABLE THEORY FOR ANY AMOUNTS IN EXCESS IN THE AGGREGATE OF THE AMOUNT OF THE FEES PAID OR PAYABLE UNDER THIS AGREEMENT.",
+      "explanation": "You have a liability cap based on fees paid or payable, but your indemnification duties are expressly taken out of that cap with no separate limit. That leaves you exposed to unlimited costs for indemnification claims, including IP claims.",
+      "suggested_change": "Each party's aggregate liability under this Agreement shall not exceed the amount of fees paid or payable under this Agreement, including liability arising from indemnification obligations, except for liability for violation of confidentiality obligations."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "client_email",
+   "tokens": 1114,
+   "prompt_tokens": 586,
+   "output_tokens": 528,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 9.4,
+   "content": {
+    "subject": "Proposed changes to the agreement",
+    "body": "Hello,\n\nThank you for sending over the agreement. I appreciate the chance to review it, and I would like to suggest one change before signing:\n\n- The relevant clause in the agreement limits liability generally to the fees paid or payable, but it takes indemnification obligations out of that limit, so indemnification costs would have no cap. I propose that the agreement cap each party's total liability at the fees paid or payable, including liability arising from indemnification obligations, while keeping confidentiality obligations outside the cap as currently written.\n\nThank you for considering this, and I look forward to hearing from you."
+   }
+  }
+ ],
+ "dropped": []
+}

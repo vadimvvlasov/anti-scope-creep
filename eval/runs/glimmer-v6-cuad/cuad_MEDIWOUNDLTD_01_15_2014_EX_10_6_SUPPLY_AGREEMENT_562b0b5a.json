@@ -1,0 +1,99 @@
+{
+ "id": "cuad:MEDIWOUNDLTD_01_15_2014-EX-10.6-SUPPLY AGREEMENT",
+ "chars": 49915,
+ "findings": [
+  {
+   "category": "unfavorable_payment_terms",
+   "risk_level": "high",
+   "quoted_text": "For avoidance of doubt, payments will be made only after receiving exemption from tax deduction approval from the tax authority in Israel. Delay in payment as a result of not receiving such exemption will not constitute late payment or breach hereunder.",
+   "start": 13986,
+   "end": 14239
+  }
+ ],
+ "email": true,
+ "seconds": 81.6,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 4613,
+   "prompt_tokens": 4273,
+   "output_tokens": 340,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 12.34,
+   "content": {
+    "findings": []
+   }
+  },
+  {
+   "schema": "contract_findings",
+   "tokens": 5373,
+   "prompt_tokens": 4215,
+   "output_tokens": 1158,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 30.0,
+   "content": {
+    "findings": [
+     {
+      "category": "unfavorable_payment_terms",
+      "risk_level": "high",
+      "quoted_text": "For avoidance of doubt, payments will be made only after receiving exemption from tax deduction approval from the tax authority in Israel. Delay in payment as a result of not receiving such exemption will not constitute late payment or breach hereunder.",
+      "explanation": "You would not get paid until a tax exemption approval is received, which could take an indefinite time, and the delay would not count as late payment. You bear the risk of waiting with no deadline for the Client to pay.",
+      "suggested_change": "The Client shall pay all amounts due to the Contractor within thirty days of receipt of a proper invoice, regardless of any tax exemption approval, and any required withholding shall not delay payment of the net amount due."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "contract_findings",
+   "tokens": 4655,
+   "prompt_tokens": 4334,
+   "output_tokens": 321,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 12.87,
+   "content": {
+    "findings": []
+   }
+  },
+  {
+   "schema": "contract_findings",
+   "tokens": 4402,
+   "prompt_tokens": 4106,
+   "output_tokens": 296,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 10.37,
+   "content": {
+    "findings": []
+   }
+  },
+  {
+   "schema": "contract_findings",
+   "tokens": 3190,
+   "prompt_tokens": 2997,
+   "output_tokens": 193,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 6.53,
+   "content": {
+    "findings": []
+   }
+  },
+  {
+   "schema": "client_email",
+   "tokens": 1209,
+   "prompt_tokens": 530,
+   "output_tokens": 679,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 9.41,
+   "content": {
+    "subject": "Proposed changes to the agreement",
+    "body": "Hello,\n\nThank you for sharing the agreement. I have had a quick look through it and wanted to suggest one clarification before we sign.\n\n- The relevant clause links payment to receiving a tax exemption approval, which could take an indefinite amount of time and would mean a delay would not be treated as late payment. To keep things straightforward, I would suggest changing it so that all amounts due are paid within thirty days of receipt of a proper invoice, regardless of any tax exemption approval, and any required withholding does not delay payment of the net amount due.\n\nThanks very much for considering this — please let me know what you think."
+   }
+  }
+ ],
+ "dropped": []
+}

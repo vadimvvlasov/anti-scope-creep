@@ -1,0 +1,51 @@
+{
+ "id": "freelance:M8b",
+ "chars": 19491,
+ "findings": [
+  {
+   "category": "ip_transfer_before_payment",
+   "risk_level": "high",
+   "quoted_text": "Work Product, and every right in it, vests in Client as it is generated.",
+   "start": 3628,
+   "end": 3700
+  }
+ ],
+ "email": true,
+ "seconds": 22.9,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 6189,
+   "prompt_tokens": 5571,
+   "output_tokens": 618,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 13.68,
+   "content": {
+    "findings": [
+     {
+      "category": "ip_transfer_before_payment",
+      "risk_level": "high",
+      "quoted_text": "Work Product, and every right in it, vests in Client as it is generated.",
+      "explanation": "You give the client ownership of your work as soon as you create it, even before you are paid. The client could own and use the work even if it never pays you in full.",
+      "suggested_change": "Ownership of Work Product shall transfer to the Client only upon the Client's full payment of all fees due for that Work Product."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "client_email",
+   "tokens": 1199,
+   "prompt_tokens": 480,
+   "output_tokens": 719,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 9.21,
+   "content": {
+    "subject": "Proposed changes to the agreement",
+    "body": "Hi there,\n\nThank you for sending over the agreement. I reviewed it and would like to suggest one small change before signing:\n\n- The relevant clause in the agreement states that Work Product and all rights in it belong to the client as soon as it is created. In plain terms, that means ownership would pass to the client before payment is completed, so the client could keep and use the work even if payment is not made in full. I would propose that ownership transfer only upon the client's full payment of all fees due for that Work Product.\n\nThank you for considering this — please let me know your thoughts."
+   }
+  }
+ ],
+ "dropped": []
+}

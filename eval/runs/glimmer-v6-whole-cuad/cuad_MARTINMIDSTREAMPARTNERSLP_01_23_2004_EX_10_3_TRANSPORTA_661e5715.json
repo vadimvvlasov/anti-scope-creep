@@ -1,0 +1,22 @@
+{
+ "id": "cuad:MARTINMIDSTREAMPARTNERSLP_01_23_2004-EX-10.3-TRANSPORTATION SERVICES AGREEMENT",
+ "chars": 13995,
+ "findings": [],
+ "email": false,
+ "seconds": 14.0,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 5051,
+   "prompt_tokens": 4734,
+   "output_tokens": 317,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 13.98,
+   "content": {
+    "findings": []
+   }
+  }
+ ],
+ "dropped": []
+}

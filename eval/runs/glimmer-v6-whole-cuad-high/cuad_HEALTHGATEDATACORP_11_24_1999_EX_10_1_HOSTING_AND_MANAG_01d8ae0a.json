@@ -1,0 +1,38 @@
+{
+ "id": "cuad:HEALTHGATEDATACORP_11_24_1999-EX-10.1-HOSTING AND MANAGEMENT AGREEMENT - Escrow Agreement",
+ "chars": 35612,
+ "findings": [
+  {
+   "category": "one_sided_termination",
+   "risk_level": "low",
+   "quoted_text": "11.6  The Owner may only terminate this Agreement with the written consent             of the Licensee.",
+   "start": 26585,
+   "end": 26688
+  }
+ ],
+ "email": false,
+ "seconds": 110.2,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 12097,
+   "prompt_tokens": 8122,
+   "output_tokens": 3975,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 110.16,
+   "content": {
+    "findings": [
+     {
+      "category": "one_sided_termination",
+      "risk_level": "low",
+      "quoted_text": "11.6  The Owner may only terminate this Agreement with the written consent of the Licensee.",
+      "explanation": "You cannot end this agreement on your own and need the Licensee's written consent, while the Licensee can terminate at any time. That leaves you locked in unless the other party agrees.",
+      "suggested_change": "Either the Contractor or the Client may terminate this Agreement by giving written notice to the other party."
+     }
+    ]
+   }
+  }
+ ],
+ "dropped": []
+}

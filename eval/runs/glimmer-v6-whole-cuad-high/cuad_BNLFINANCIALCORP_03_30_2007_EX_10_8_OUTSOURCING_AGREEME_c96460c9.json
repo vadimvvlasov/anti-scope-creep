@@ -1,0 +1,51 @@
+{
+ "id": "cuad:BNLFINANCIALCORP_03_30_2007-EX-10.8-OUTSOURCING AGREEMENT",
+ "chars": 39863,
+ "findings": [
+  {
+   "category": "uncapped_liability",
+   "risk_level": "medium",
+   "quoted_text": "VIP shall have no liability with respect to its obligations under this agreement or otherwise for consequential, exemplary, special, indirect, incidental or punitive damages even if it has been advised of the possibility of such damages in any event, other than claims covered by paragraph 8(b) or paragraph 6(a) of this agreement (which claims are excluded from this paragraph 9(f) limitation), the liability of VIP to BNL for any reason and upon any cause of action or claim in contract, tort or otherwise shall be limited to the amount paid by BNL to VIP in the twelve (12) month period prior to the accrual of the action or claim for the specific service which is the subject of the action or claim (or, if such accrual occurs during the first twelve (12) months of the initial term, then the liability shall be limited to the minimum fees payable by BNL to VIP during the first twelve (12) months of the initial term).",
+   "start": 18713,
+   "end": 19636
+  }
+ ],
+ "email": true,
+ "seconds": 121.0,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 13905,
+   "prompt_tokens": 10247,
+   "output_tokens": 3658,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 88.28,
+   "content": {
+    "findings": [
+     {
+      "category": "uncapped_liability",
+      "risk_level": "medium",
+      "quoted_text": "VIP shall have no liability with respect to its obligations under this agreement or otherwise for consequential, exemplary, special, indirect, incidental or punitive damages even if it has been advised of the possibility of such damages in any event, other than claims covered by paragraph 8(b) or paragraph 6(a) of this agreement (which claims are excluded from this paragraph 9(f) limitation), the liability of VIP to BNL for any reason and upon any cause of action or claim in contract, tort or otherwise shall be limited to the amount paid by BNL to VIP in the twelve (12) month period prior to the accrual of the action or claim for the specific service which is the subject of the action or claim (or, if such accrual occurs during the first twelve (12) months of the initial term, then the liability shall be limited to the minimum fees payable by BNL to VIP during the first twelve (12) months of the initial term).",
+      "explanation": "You have a cap based on fees paid in the prior 12 months, but IP infringement claims under paragraph 8(b) are taken out of that cap with no separate limit. That leaves you exposed to unlimited liability for those claims.",
+      "suggested_change": "The Contractor's total liability under this Agreement, including for IP infringement claims and indemnification obligations, shall be limited in the aggregate to the amount paid by the Client to the Contractor in the twelve (12) month period prior to the accrual of the claim."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "client_email",
+   "tokens": 2295,
+   "prompt_tokens": 691,
+   "output_tokens": 1604,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 32.73,
+   "content": {
+    "subject": "Proposed changes to the agreement",
+    "body": "Hi,\n\nThank you for sharing the draft agreement. I’ve reviewed it and would like to suggest a small change before signing:\n\n- The relevant clause in the agreement limits liability generally to fees paid in the prior twelve months, but takes IP infringement claims out of that limit, which could leave me with unlimited exposure for those claims. I would propose that the agreement cap my total liability, including for IP infringement and related indemnity matters, at the fees paid in the twelve months before a claim arises, so the limit applies consistently.\n\nThanks very much for considering this — I’m happy to talk it through."
+   }
+  }
+ ],
+ "dropped": []
+}

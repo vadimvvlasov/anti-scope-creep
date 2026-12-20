@@ -1,0 +1,51 @@
+{
+ "id": "cuad:ADUROBIOTECH,INC_06_02_2020-EX-10.7-CONSULTING AGREEMENT(1)",
+ "chars": 12020,
+ "findings": [
+  {
+   "category": "ip_transfer_before_payment",
+   "risk_level": "high",
+   "quoted_text": "Aduro shall be the sole and exclusive owner of, and Consultant hereby assigns to Aduro, any and all writings, documents, work product, inventions, developments, improvements, discoveries, know-how, processes, chemical entities, compounds, plans, memoranda, tests, research, designs, specifications, models and data that Consultant makes, conceives, discovers or develops, either solely or jointly with any other person in performance of the Services (collectively, \"Work Product\").",
+   "start": 5984,
+   "end": 6465
+  }
+ ],
+ "email": true,
+ "seconds": 31.5,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 5002,
+   "prompt_tokens": 4229,
+   "output_tokens": 773,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 18.88,
+   "content": {
+    "findings": [
+     {
+      "category": "ip_transfer_before_payment",
+      "risk_level": "high",
+      "quoted_text": "Aduro shall be the sole and exclusive owner of, and Consultant hereby assigns to Aduro, any and all writings, documents, work product, inventions, developments, improvements, discoveries, know-how, processes, chemical entities, compounds, plans, memoranda, tests, research, designs, specifications, models and data that Consultant makes, conceives, discovers or develops, either solely or jointly with any other person in performance of the Services (collectively, \"Work Product\").",
+      "explanation": "You assign ownership to the Client as soon as you create the work, with no condition that you are paid first. You could lose your rights in the work even if the Client never pays you.",
+      "suggested_change": "Ownership of Work Product shall transfer to the Client only upon full payment by the Client of all amounts due for the Work Product."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "client_email",
+   "tokens": 1244,
+   "prompt_tokens": 561,
+   "output_tokens": 683,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 12.63,
+   "content": {
+    "subject": "Proposed changes to the agreement",
+    "body": "Hello,\n\nThank you for sending the agreement ahead of signing. I have reviewed it and would like to suggest one small change before we proceed.\n\n- The relevant clause in the agreement currently makes ownership of the work transfer to the client as soon as it is created, even if payment has not yet been received. I would suggest changing it so that ownership transfers only after full payment for that work has been made.\n\nThanks very much, and I look forward to hearing your thoughts."
+   }
+  }
+ ],
+ "dropped": []
+}

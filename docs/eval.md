@@ -494,6 +494,55 @@ Held-out, whole, against the gate:
 - Switching needs a separate issue that sets the local provider to send the
   contract whole (production uses 12,000-character chunks for `ANALYZER=local`).
 
+**Muse Glimmer 1.5 30B (`UD-Q4_K_XL`), whole contract, 2026-12-20: passes gate points 1-6, with a dev-rule
+exception approved by the owner** (`eval/runs/glimmer-v6-whole-*`, `eval/runs/glimmer-v6-cuad` for the chunked
+dev baseline). Served by the standalone `strata-glimmer` container (`llama-server` build 13499 from the pinned
+`server-cuda` image, `-c 524288 -fa on -ctk q8_0 -ctv q8_0`, DFlash2 drafter `Q4_K_M`, vision projector on the
+CPU, `--sleep-idle-seconds 300`, port 8081), started from `/home/ubuntu/glimmer-docker`. Same settings as the
+Qwen4 whole run: prompt v6, `reasoning_effort: medium`, output cap 16,000, whole contract up to 60,000
+characters.
+
+Dev, chunked against whole:
+
+| | 12,000-character chunks | Whole | Rule |
+|---|---|---|---|
+| `cuad` (28): false alarms | 6 | **4** | whole not above chunked: pass |
+| `cuad`: recall / severity | 1.0 / 0.929 | **0.929** / 0.923 | recall not below: **fail** |
+| `cuad`: seconds per contract, mean | 57.9 | 37.3 | |
+| `freelance` (19): recall / severity / false alarms | not run | 1.0 / 1.0 / 0 | 1.0 / 1.0 / at most 1: pass |
+| `freelance`: seconds per contract, mean | not run | 19.5 | |
+
+The rule was written for the Qwen4 whole-contract comparison and required `cuad` whole recall not below chunked.
+Glimmer whole missed one risk in Xpresspa (`ip_transfer_before_payment`); the repeat
+(`eval/runs/glimmer-v6-whole-cuad-r2`) scored the same 13 / 4 / 1 and missed `uncapped_liability` there instead,
+while the chunked run found both. The owner approved running held-out once anyway: on dev, whole still had fewer
+false alarms than Qwen4 whole (4 against 8) and was faster (37.3 against 56.2 s per contract) at the same recall
+(0.929); Qwen4 whole missed the same Xpresspa risk in its dev run. The dev-only diagnostics did not improve the
+trade-off: `reasoning_effort: high` scored 13 / 6 / 1 at 115.7 s per contract (`-high`), an `xhigh` run on
+Xpresspa only found both risks at 253.8 s (`eval/runs/glimmer-v6-whole-cuad-xhigh-probe`), and `temperature=0`
+on Xpresspa only found one of the two at 50.8 s (`eval/runs/glimmer-v6-whole-cuad-t0-probe`). Held-out was not
+touched by these runs, and the prompt and gold were not changed.
+
+Held-out, whole, against the gate:
+
+| Gate point | Qwen4 whole | Glimmer whole | Threshold | |
+|---|---|---|---|---|
+| 1. Failed / invalid JSON / `quote_not_found` | 0 / 0 / 0% | 0 / 0 / 0% | 1 / 0 / 10% | pass |
+| 2. `cuad-holdout`: recall / false alarms | 1.0 / 2 | 1.0 / 3 | 0.8 / 5 | pass |
+| 3. `cuad-holdout-2` (11): recall / false alarms / severity | 0.8 / 1 / 0.75 | 0.8 / 1 / 0.75 | 0.8 / 5 / 0.6 | pass |
+| 4. `freelance`: recall / severity / false alarms | 1.0 / 1.0 / 1 | 1.0 / 1.0 / 0 | 1.0 / 1.0 / 5 | pass |
+| 5. Seconds per contract: `freelance` / `cuad-holdout` / `cuad-holdout-2` | 24.4 / 63.8 / 45.3 | **19.5 / 38.1 / 29.6** | 62 / 110 / 58 | pass |
+| 6. License | Apache 2.0 | Apache 2.0 | no revenue threshold | pass |
+
+- `cuad-holdout` precision 0.625 and severity 1.0; `cuad-holdout-2` precision 0.8. The `cuad-holdout-2` miss is
+  the `low` one-sided termination in SightLife, the same risk Gemini v6 and Qwen4 whole miss; the severity miss
+  is Xinhua, `low` predicted `medium`.
+- One run per held-out set, 5 gold risks per set: direction, not a precise comparison.
+- License, checked 2026-12-20: `unsloth/Muse-Glimmer-1.5-30B-GGUF` is Apache 2.0 (Hugging Face API metadata),
+  not gated, no revenue threshold; the base model is `meta-models/Muse-Glimmer-1.5-30B`.
+- Glimmer is now the default local model in the backend and the eval runner; Qwen4 stays only as a fallback
+  until the environment switch is done.
+
 ## Run health
 
 | Run | Failed | Invalid JSON | `quote_not_found` | Tokens per contract, mean / max |

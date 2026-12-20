@@ -1,0 +1,51 @@
+{
+ "id": "cuad:MERITLIFEINSURANCECO_06_19_2020-EX-10.(XIV)-MASTER SERVICES AGREEMENT",
+ "chars": 22090,
+ "findings": [
+  {
+   "category": "ip_transfer_before_payment",
+   "risk_level": "high",
+   "quoted_text": "Contractor shall provide to Company, and hereby assigns to Company, all right, title and interest to any Works in progress.",
+   "start": 14200,
+   "end": 14323
+  }
+ ],
+ "email": true,
+ "seconds": 21.9,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 7207,
+   "prompt_tokens": 6071,
+   "output_tokens": 1136,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 16.89,
+   "content": {
+    "findings": [
+     {
+      "category": "ip_transfer_before_payment",
+      "risk_level": "high",
+      "quoted_text": "Contractor shall provide to Company, and hereby assigns to Company, all right, title and interest to any Works in progress.",
+      "explanation": "This clause gives the client ownership of your work in progress immediately upon termination, before you have been paid in full for it. You could lose the rights to work you created without receiving payment for it.",
+      "suggested_change": "Upon receipt of final payment for all fees and expenses earned through the effective date of termination, Contractor shall assign to the Client all right, title and interest in Works in progress."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "client_email",
+   "tokens": 1092,
+   "prompt_tokens": 499,
+   "output_tokens": 593,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 4.97,
+   "content": {
+    "subject": "Proposed changes to the agreement",
+    "body": "Hello,\n\nThank you for sharing the draft. I would like to discuss a small change before signing.\n\n- The relevant clause in the agreement currently assigns ownership of work in progress to the client upon termination, even before final payment has been received. I suggest revising the clause so that assignment of work in progress occurs upon receipt of final payment for all fees and expenses earned through the effective date of termination.\n\nPlease let me know your thoughts.\n\nMany thanks,"
+   }
+  }
+ ],
+ "dropped": []
+}

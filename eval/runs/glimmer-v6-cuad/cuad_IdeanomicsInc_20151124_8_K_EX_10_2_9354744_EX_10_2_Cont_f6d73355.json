@@ -1,0 +1,58 @@
+{
+ "id": "cuad:IdeanomicsInc_20151124_8-K_EX-10.2_9354744_EX-10.2_Content License Agreement",
+ "chars": 35189,
+ "findings": [],
+ "email": false,
+ "seconds": 42.2,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 4676,
+   "prompt_tokens": 4265,
+   "output_tokens": 411,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 15.01,
+   "content": {
+    "findings": []
+   }
+  },
+  {
+   "schema": "contract_findings",
+   "tokens": 4628,
+   "prompt_tokens": 4312,
+   "output_tokens": 316,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 12.33,
+   "content": {
+    "findings": []
+   }
+  },
+  {
+   "schema": "contract_findings",
+   "tokens": 4589,
+   "prompt_tokens": 4341,
+   "output_tokens": 248,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 10.25,
+   "content": {
+    "findings": []
+   }
+  },
+  {
+   "schema": "contract_findings",
+   "tokens": 2409,
+   "prompt_tokens": 2264,
+   "output_tokens": 145,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 4.52,
+   "content": {
+    "findings": []
+   }
+  }
+ ],
+ "dropped": []
+}

@@ -1,0 +1,79 @@
+{
+ "id": "cuad:MEDALISTDIVERSIFIEDREIT,INC_05_18_2020-EX-10.1-CONSULTING AGREEMENT",
+ "chars": 24315,
+ "findings": [
+  {
+   "category": "scope_creep",
+   "risk_level": "high",
+   "quoted_text": "CONSULTANT shall have the duties, authorities and responsibilities as are required by CONSULTANT's position commensurate with the duties, authorities and responsibilities of persons in similar capacities in similarly sized companies, and such other duties, authorities and responsibilities as may reasonably be assigned to CONSULTANT as the Chief Executive Officer or the Board of Directors of the REIT (the \"Board of Directors\" or the \"Board\") shall designate from time to time that are not inconsistent with CONSULTANT's position and that are consistent with the bylaws of the REIT and/or the limited partnership agreement of the REIT's operating partnership, Medalist Diversified Holdings, L.P., each as may be amended from time to time, including, but not limited to, managing the affairs of the Company.",
+   "start": 22452,
+   "end": 23260
+  },
+  {
+   "category": "unlimited_revisions",
+   "risk_level": "high",
+   "quoted_text": "Completeness of work product shall be determined by REIT in its sole discretion, and CONSULTANT agrees to make all revisions, additions, deletions or alterations as requested by the Company.",
+   "start": 2448,
+   "end": 2638
+  },
+  {
+   "category": "ip_transfer_before_payment",
+   "risk_level": "high",
+   "quoted_text": "To the extent that any such copyrightable work is not a \"work made for hire,\" CONSULTANT hereby assigns and agrees to assign to the Company all right, title and interest, including a copyright, in and to such copyrightable work.",
+   "start": 7336,
+   "end": 7564
+  }
+ ],
+ "email": true,
+ "seconds": 171.0,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 13072,
+   "prompt_tokens": 6667,
+   "output_tokens": 6405,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 138.57,
+   "content": {
+    "findings": [
+     {
+      "category": "scope_creep",
+      "risk_level": "high",
+      "quoted_text": "CONSULTANT shall have the duties, authorities and responsibilities as are required by CONSULTANT's position commensurate with the duties, authorities and responsibilities of persons in similar capacities in similarly sized companies, and such other duties, authorities and responsibilities as may reasonably be assigned to CONSULTANT as the Chief Executive Officer or the Board of Directors of the REIT (the \"Board of Directors\" or the \"Board\") shall designate from time to time that are not inconsistent with CONSULTANT's position and that are consistent with the bylaws of the REIT and/or the limited partnership agreement of the REIT's operating partnership, Medalist Diversified Holdings, L.P., each as may be amended from time to time, including, but not limited to, managing the affairs of the Company.",
+      "explanation": "The client can assign you new duties at any time beyond your initial position, with no requirement to agree on extra pay. You could be expected to do more work for the same fixed fee.",
+      "suggested_change": "The Contractor shall provide only the services described in the Statement of Work, and any additional services or changes to scope shall be documented in a written change order signed by both parties before work begins, stating the additional price and revised schedule."
+     },
+     {
+      "category": "unlimited_revisions",
+      "risk_level": "high",
+      "quoted_text": "Completeness of work product shall be determined by REIT in its sole discretion, and CONSULTANT agrees to make all revisions, additions, deletions or alterations as requested by the Company.",
+      "explanation": "You must make all requested revisions, additions, deletions and alterations, with no limit on how many rounds the client can ask for. The client can keep sending changes without paying extra.",
+      "suggested_change": "The Client may request up to three (3) rounds of revisions to each deliverable, and any additional revision rounds shall be documented in a written change order stating the additional price before work begins."
+     },
+     {
+      "category": "ip_transfer_before_payment",
+      "risk_level": "high",
+      "quoted_text": "To the extent that any such copyrightable work is not a \"work made for hire,\" CONSULTANT hereby assigns and agrees to assign to the Company all right, title and interest, including a copyright, in and to such copyrightable work.",
+      "explanation": "You assign your copyright rights to the client as soon as you create the work, with no condition that you be paid first. You lose ownership of your work before receiving payment.",
+      "suggested_change": "Ownership of all work product created by the Contractor shall transfer to the Client only upon the Client's full payment for that work product."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "client_email",
+   "tokens": 2685,
+   "prompt_tokens": 904,
+   "output_tokens": 1781,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 32.41,
+   "content": {
+    "subject": "Proposed changes to the agreement",
+    "body": "Hello,\n\nThank you for sending over the agreement. I would be happy to move forward once we clarify a few points:\n\n- The relevant clause allows new duties to be assigned at any time beyond the initial scope, without agreeing extra pay, which could mean more work for the same fee. I propose limiting work to the services described in the Statement of Work, with any additional services documented in a written change order signed by both parties before work begins, stating the additional price and revised schedule.\n- The relevant clause allows unlimited revisions with acceptance determined at your discretion, which could lead to extra work without extra payment. I propose allowing up to three rounds of revisions per deliverable, with any additional rounds documented in a written change order stating the additional price before work begins.\n- The relevant clause assigns copyright ownership as soon as work is created, regardless of payment. I propose that ownership transfers to the client only upon full payment for that work product.\n\nThank you for considering these suggestions. I look forward to hearing from you."
+   }
+  }
+ ],
+ "dropped": []
+}

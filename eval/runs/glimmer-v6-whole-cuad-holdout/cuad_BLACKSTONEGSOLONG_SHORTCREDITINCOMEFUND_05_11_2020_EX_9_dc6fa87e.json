@@ -1,0 +1,22 @@
+{
+ "id": "cuad:BLACKSTONEGSOLONG-SHORTCREDITINCOMEFUND_05_11_2020-EX-99.(K)(1)-SERVICE AGREEMENT",
+ "chars": 52334,
+ "findings": [],
+ "email": false,
+ "seconds": 35.3,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 12591,
+   "prompt_tokens": 12066,
+   "output_tokens": 525,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 35.29,
+   "content": {
+    "findings": []
+   }
+  }
+ ],
+ "dropped": []
+}

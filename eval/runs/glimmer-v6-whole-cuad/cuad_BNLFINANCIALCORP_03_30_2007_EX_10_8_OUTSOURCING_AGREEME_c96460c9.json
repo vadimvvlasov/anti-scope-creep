@@ -1,0 +1,51 @@
+{
+ "id": "cuad:BNLFINANCIALCORP_03_30_2007-EX-10.8-OUTSOURCING AGREEMENT",
+ "chars": 39863,
+ "findings": [
+  {
+   "category": "uncapped_liability",
+   "risk_level": "medium",
+   "quoted_text": "other than claims covered by paragraph 8(b) or paragraph 6(a) of this agreement (which claims are excluded from this paragraph 9(f) limitation), the liability of VIP to BNL for any reason and upon any cause of action or claim in contract, tort or otherwise shall be limited to the amount paid by BNL to VIP in the twelve (12) month period prior to the accrual of the action or claim for the specific service which is the subject of the action or claim (or, if such accrual occurs during the first twelve (12) months of the initial term, then the liability shall be limited to the minimum fees payable by BNL to VIP during the first twelve (12) months of the initial term).",
+   "start": 18964,
+   "end": 19636
+  }
+ ],
+ "email": true,
+ "seconds": 51.6,
+ "calls": [
+  {
+   "schema": "contract_findings",
+   "tokens": 11412,
+   "prompt_tokens": 10247,
+   "output_tokens": 1165,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 35.43,
+   "content": {
+    "findings": [
+     {
+      "category": "uncapped_liability",
+      "risk_level": "medium",
+      "quoted_text": "other than claims covered by paragraph 8(b) or paragraph 6(a) of this agreement (which claims are excluded from this paragraph 9(f) limitation), the liability of VIP to BNL for any reason and upon any cause of action or claim in contract, tort or otherwise shall be limited to the amount paid by BNL to VIP in the twelve (12) month period prior to the accrual of the action or claim for the specific service which is the subject of the action or claim (or, if such accrual occurs during the first twelve (12) months of the initial term, then the liability shall be limited to the minimum fees payable by BNL to VIP during the first twelve (12) months of the initial term).",
+      "explanation": "Your overall liability is capped, but claims under paragraph 8(b) for intellectual property infringement are taken out of that cap with no separate limit. You could therefore face unlimited costs for those claims even though other claims are capped.",
+      "suggested_change": "The Contractor's liability to the Client for any reason and upon any cause of action or claim in contract, tort or otherwise, including claims arising under the indemnification provisions and claims alleging intellectual property infringement, shall be limited in the aggregate to the amount paid by the Client to the Contractor in the twelve (12) month period prior to the accrual of the action or claim."
+     }
+    ]
+   }
+  },
+  {
+   "schema": "client_email",
+   "tokens": 1502,
+   "prompt_tokens": 668,
+   "output_tokens": 834,
+   "output_budget": 16000,
+   "finish_reason": "stop",
+   "seconds": 16.08,
+   "content": {
+    "subject": "Proposed changes to the agreement",
+    "body": "Hi there,\n\nThanks for sending over the draft. I wanted to check one point before signing, just to make sure we're aligned:\n\n- The relevant clause sets a cap on overall liability, but takes intellectual property infringement claims out of that cap with no separate limit, which would leave me with potentially unlimited exposure for those claims. Could we update the agreement so that intellectual property infringement claims are also covered by the same cap, limited in total to the amount paid in the twelve months before a claim arises?\n\nThanks again for considering this — I'm happy to talk it through if that's helpful.\n\nBest wishes,"
+   }
+  }
+ ],
+ "dropped": []
+}
