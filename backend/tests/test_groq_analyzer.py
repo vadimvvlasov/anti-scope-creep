@@ -121,6 +121,61 @@ def test_findings_from_several_chunks_are_merged_without_duplicate_quotes():
     assert len(result.findings) == 2
 
 
+PAYMENT_CONTRACT = (
+    "4.2 Invoices are payable Net 90. An invoice that remains unpaid after the due date may "
+    "accrue interest at 2.0% per month.\n\n"
+    "Payment period: Net 90\n"
+    "Late-payment interest: 2.0%\n"
+)
+NET_90_CLAUSE = (
+    "4.2 Invoices are payable Net 90. An invoice that remains unpaid after the due date may "
+    "accrue interest at 2.0% per month."
+)
+
+
+def test_findings_on_the_same_contract_term_are_merged():
+    client = FakeClient(lambda text: [
+        finding(NET_90_CLAUSE, category="unfavorable_payment_terms",
+                explanation="Payment is due after 90 days.", suggested_change="Invoices are payable Net 30."),
+        finding("Payment period: Net 90", category="unfavorable_payment_terms",
+                explanation="The schedule repeats the 90-day term.", suggested_change="Payment period: Net 30"),
+    ])
+    result = GroqAnalyzer(client).analyze(PAYMENT_CONTRACT)
+
+    assert len(result.findings) == 1
+    assert result.findings[0].quoted_text == NET_90_CLAUSE
+    email_request = json.loads(client.calls[-1][1][-1]["content"])
+    assert len(email_request) == 1
+
+
+@pytest.mark.parametrize("interest_quote", [
+    "Late-payment interest: 2.0%",
+    "An invoice that remains unpaid after the due date may accrue interest at 2.0% per month.",
+])
+def test_findings_for_different_risks_of_the_same_category_are_not_merged(interest_quote):
+    client = FakeClient(lambda text: [
+        finding(NET_90_CLAUSE, category="unfavorable_payment_terms",
+                explanation="Payment is due after 90 days.", suggested_change="Invoices are payable Net 30."),
+        finding(interest_quote, category="unfavorable_payment_terms",
+                explanation="Interest accrues on overdue invoices.", suggested_change="Late-payment interest: 0%"),
+    ])
+    result = GroqAnalyzer(client).analyze(PAYMENT_CONTRACT)
+
+    assert [f.quoted_text for f in result.findings] == [NET_90_CLAUSE, interest_quote]
+    assert len(json.loads(client.calls[-1][1][-1]["content"])) == 2
+
+
+def test_different_values_of_the_same_term_are_not_merged():
+    contract = "Invoices are payable Net 90.\n\nInvoices are payable Net 60.\n"
+    client = FakeClient(lambda text: [
+        finding("Invoices are payable Net 90.", category="unfavorable_payment_terms"),
+        finding("Invoices are payable Net 60.", category="unfavorable_payment_terms"),
+    ])
+    result = GroqAnalyzer(client).analyze(contract)
+
+    assert len(result.findings) == 2
+
+
 def test_only_verified_high_and_medium_findings_go_into_the_email():
     client = FakeClient(lambda text: [
         finding("Invoices are payable within 90 days of receipt.", category="unfavorable_payment_terms"),

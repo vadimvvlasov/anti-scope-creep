@@ -1,11 +1,15 @@
+import json
 from io import BytesIO
+from pathlib import Path
 from uuid import uuid4
 
 import pytest
 from docx import Document
 from pypdf import PdfReader
 
-from tests.conftest import assert_error
+from app.groq_analyzer import GroqAnalyzer
+from app.groq_client import GroqResult
+from tests.conftest import Harness, assert_error
 from tests.samples import ENGLISH_CONTRACT
 
 
@@ -120,3 +124,47 @@ def test_control_characters_in_text_and_title_do_not_break_the_docx_export(harne
     response = export(harness, auth_headers, contract_id, "docx")
     assert response.status_code == 200
     assert "\x01" not in docx_text(response.content)
+
+
+class DuplicateNet90Client:
+    """Returns the Net 90 clause and its schedule line as two findings of the same category."""
+
+    def complete_json(self, messages, schema_name, schema):
+        if schema_name == "client_email":
+            issues = json.loads(messages[-1]["content"])
+            bullets = "\n".join(f"- {issue['clause']} -> {issue['proposed_change']}" for issue in issues)
+            return GroqResult({"subject": "Proposed changes", "body": f"Hello,\n\n{bullets}\n\nThanks"}, 100)
+        findings = [
+            {
+                "category": "unfavorable_payment_terms", "risk_level": "high",
+                "quoted_text": "Invoices are payable Net 90.",
+                "explanation": "Payment is due after 90 days.", "suggested_change": "Invoices are payable Net 30.",
+            },
+            {
+                "category": "unfavorable_payment_terms", "risk_level": "high",
+                "quoted_text": "Payment period: Net 90",
+                "explanation": "The schedule repeats the 90-day term.", "suggested_change": "Payment period: Net 30",
+            },
+        ]
+        return GroqResult({"findings": findings}, 100)
+
+
+def test_the_net_90_term_is_one_finding_and_one_cover_letter_change_in_the_export():
+    contract = (Path(__file__).resolve().parents[2] / "data" / "24.txt").read_text(encoding="utf-8")
+    harness = Harness(analyzer=GroqAnalyzer(DuplicateNet90Client()))
+    headers = harness.register()
+    contract_id = harness.create_contract(headers, text=contract)["id"]
+
+    detail = harness.client.get(f"/contracts/{contract_id}", headers=headers).json()
+    assert detail["status"] == "done"
+    assert len(detail["findings"]) == 1
+    assert detail["risk_summary"] == {"overall_risk_level": "high", "high_count": 1, "medium_count": 0, "low_count": 0}
+    for fmt in ("pdf", "docx"):
+        response = export(harness, headers, contract_id, fmt)
+        assert response.status_code == 200
+        if fmt == "pdf":
+            letter = " ".join(pdf_text(response.content).split()).split("Client Cover Letter", 1)[1]
+        else:
+            paragraphs = [paragraph.text for paragraph in Document(BytesIO(response.content)).paragraphs]
+            letter = "\n".join(paragraphs[paragraphs.index("Client Cover Letter") + 1 :])
+        assert " ".join(letter.split()).count("Net 30") == 1

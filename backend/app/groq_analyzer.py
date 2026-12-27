@@ -201,11 +201,103 @@ def _verify(drafts: Iterable[FindingDraft], mapping: PlaceholderMap, source_text
 
 
 def _deduplicate(findings: list[VerifiedFinding]) -> list[VerifiedFinding]:
-    """Drop exact duplicate quotes (the first finding wins)."""
+    """Drop exact duplicate quotes and findings about the same contract term (the first wins)."""
     seen: set[str] = set()
     unique = []
     for item in findings:
-        if item.finding.quoted_text not in seen:
-            seen.add(item.finding.quoted_text)
-            unique.append(item)
+        quote = item.finding.quoted_text
+        if quote in seen:
+            continue
+        seen.add(quote)
+        if any(_same_term(item.finding, kept.finding) for kept in unique):
+            continue
+        unique.append(item)
     return unique
+
+
+_TERM_STOPWORDS = frozenset(
+    """
+    a an the and or of to in on for by with from at as is are be been being was were shall will would
+    should can could may might must do does did has have had that this these those it its their they them
+    he she his her we our you your i me my who whom which what where when how than then there here into
+    over under after before during within upon such also further hereby herein thereof thereto hereinunder
+    whereas whereof hereinabove notwithstanding pursuant including include includes included
+    agreement contract party parties client contractor customer service services deliverable deliverables
+    invoice invoices payable payment payments period periods term terms work
+    """.split()
+)
+_TERM_SENTENCE_END = re.compile(r"(?<=[.!?])\s+")
+_TERM_CLAUSE_NUMBER = re.compile(r"^\s*(?:\d+(?:\.\d+)+[.)]?|\d+[.)]|[a-z][.)])\s+", re.IGNORECASE)
+_TERM_TOKEN = re.compile(r"[a-z0-9]+(?:[.,][0-9]+)*%?")
+_TERM_DASHES = re.compile(r"[-–—]")
+_TERM_VALUES = (
+    (re.compile(r"\bnet\s*(\d+)\b"), "net{}"),
+    (re.compile(r"\b(\d+)\s*(?:calendar\s+|business\s+)?days?\b"), "{}d"),
+    (re.compile(r"\b(\d+)\s*rounds?\b"), "{}round"),
+    (re.compile(r"\b(\d+)\s*months?\b"), "{}month"),
+    (re.compile(r"\b(\d+)\s*years?\b"), "{}year"),
+    (re.compile(r"(?:\busd|\$)\s*([\d,]+(?:\.\d+)?)"), "usd{}"),
+    (re.compile(r"([\d,]+(?:\.\d+)?)\s*(?:usd|dollars?)"), "usd{}"),
+    (re.compile(r"(\d+(?:\.\d+)?)\s*%"), "{}pct"),
+)
+_TERM_WORDS = re.compile(r"\b(?:unlimited|none|never|perpetual|worldwide|exclusive)\b")
+_MIN_SHARED_TERM_TOKENS = 2
+_MIN_TERM_CONTAINMENT = 0.6
+_MIN_VALUE_FREE_CONTAINMENT = 0.75
+
+
+def _same_term(first: FindingDraft, second: FindingDraft) -> bool:
+    """Whether two findings of the same category describe the same contract term.
+
+    The quotes need not match verbatim: a clause and a key-terms line can state the
+    same term with different wording (Net 90 in the clause, `Payment period: Net 90`).
+    Only the first sentence of a quote is compared, so a clause that also mentions a
+    separate issue (late-payment interest) does not absorb that issue's finding.
+    A concrete value (period, amount, rate or word such as unlimited) must match; two
+    value-free quotes must overlap almost completely, such as OCR variants of a sentence.
+    """
+    if first.category != second.category:
+        return False
+    first_tokens, first_values = _term_signature(first.quoted_text)
+    second_tokens, second_values = _term_signature(second.quoted_text)
+    if not first_tokens or not second_tokens:
+        return False
+    shared = first_tokens & second_tokens
+    if len(shared) < _MIN_SHARED_TERM_TOKENS:
+        return False
+    containment = len(shared) / min(len(first_tokens), len(second_tokens))
+    if first_values or second_values:
+        return containment >= _MIN_TERM_CONTAINMENT and bool(first_values & second_values)
+    return containment >= _MIN_VALUE_FREE_CONTAINMENT
+
+
+def _term_signature(quote: str) -> tuple[set[str], set[str]]:
+    """Significant tokens and concrete values (periods, amounts, rates) of a quote's first sentence."""
+    text = _term_text(quote)
+    values = _term_values(text)
+    tokens = set(values)
+    for word in _TERM_TOKEN.findall(text):
+        if word.endswith("%"):
+            word = word[:-1] + "pct"
+        if any(char.isdigit() for char in word):
+            word = word.replace(",", "")
+        if len(word) > 3 and word.endswith("s") and not word.endswith("ss"):
+            word = word[:-1]
+        if len(word) > 1 and word not in _TERM_STOPWORDS:
+            tokens.add(word)
+    return tokens, values
+
+
+def _term_text(quote: str) -> str:
+    """The quote's first sentence, lowercased and stripped of leading clause numbering."""
+    first = _TERM_SENTENCE_END.split(quote.strip(), maxsplit=1)[0]
+    first = _TERM_CLAUSE_NUMBER.sub("", first, count=1).lower()
+    return _TERM_DASHES.sub(" ", first)
+
+
+def _term_values(text: str) -> set[str]:
+    values = set()
+    for pattern, template in _TERM_VALUES:
+        values.update(template.format(match.replace(",", "")) for match in pattern.findall(text))
+    values.update(_TERM_WORDS.findall(text))
+    return values
