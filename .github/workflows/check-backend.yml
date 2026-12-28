@@ -1,0 +1,34 @@
+name: Check backend
+
+# By hand, after a change of the server's env files or during an incident: does each backend answer
+# GET /health/ready, i.e. can it reach its database? The container health check calls /health, which
+# does not (compose.server.yaml). Not scheduled: each run wakes the Neon compute.
+# The prod job waits for the approval its environment requires. Outside SERVICE_HOURS the server is
+# off and the check fails.
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  ready:
+    strategy:
+      fail-fast: false
+      matrix:
+        environment: [dev, prod]
+    runs-on: ubuntu-latest
+    environment: ${{ matrix.environment }}
+    steps:
+      - name: GET /health/ready
+        env:
+          BACKEND_URL: ${{ vars.BACKEND_URL }}
+        run: |
+          if [[ ! "$BACKEND_URL" =~ ^https://[^/]+$ ]]; then
+            echo "Set the BACKEND_URL variable of this environment to https://<host>, without a trailing slash (now: '$BACKEND_URL')" >&2
+            exit 1
+          fi
+          # Retries cover a waking database and a slow Funnel handshake.
+          curl --fail-with-body --silent --show-error --max-time 30 \
+            --retry 3 --retry-delay 5 --retry-all-errors \
+            --write-out '\nHTTP %{http_code} in %{time_total} s\n' \
+            "$BACKEND_URL/health/ready"

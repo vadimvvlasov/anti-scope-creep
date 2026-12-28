@@ -32,6 +32,9 @@ Until November 2026 the backend ran on AWS Lightsail; the diagnosis logs from th
    curl -s $B/version        # {"version":"sha-<7 hex>"}: the image that runs
    ```
 
+   To check `/health/ready` of dev and prod from GitHub: `gh workflow run check-backend.yml`
+   (the prod job waits for approval).
+
    If nothing answers, the server or its connection may be down: on the server, try
    `curl -s http://127.0.0.1:8000/health` (8001 for dev), and see
    [Backend down or not ready](#backend-down-or-not-ready).
