@@ -62,7 +62,7 @@ asc prod logs --since 1h tailscale                         # the sidecar: Funnel
 journalctl -u asc-pull.service --since -2h --no-pager      # pulls and restarts
 ```
 
-The container's own health check calls `/health/ready` every 10 seconds, hence the
+The container's own health check calls `/health` every 10 seconds, hence the
 `grep -v`. Docker keeps up to 30 MB of log per container (3 files of 10 MB), so older
 lines are gone; the same logs are in Loki when telemetry export is on.
 

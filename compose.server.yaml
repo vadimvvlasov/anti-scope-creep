@@ -63,8 +63,9 @@ services:
     cpus: 1.0
     pids_limit: 256
     healthcheck:
-      # The image has no curl.
-      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health/ready', timeout=2)"]
+      # The image has no curl. /health, not /health/ready: a database query every 10 s would keep
+      # the Neon compute from ever scaling to zero. Readiness is checked by the deploy smoke test.
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=2)"]
       interval: 10s
       timeout: 3s
       retries: 6

@@ -72,7 +72,7 @@ FastAPI `BackgroundTasks` run in the same process after the response is sent. Th
 
 **Cost.** None beyond the server's own power and internet: Tailscale Funnel is on every plan, including the free one, and both environments run all the time. The price is availability: one machine on a home connection, no second host, so a power or internet outage takes the backend down (the frontend on Cloudflare stays up). Funnel traffic also has bandwidth limits that cannot be configured, which is fine at this scale.
 
-Server settings: one compose project per environment (`asc-prod`, `asc-dev`), the backend read-only with all capabilities dropped, 512 MB and 1 CPU (the image was tuned for 512 MB on Lightsail Nano, see `HASH_CONCURRENCY` in `app/auth.py`), a health check on `GET /health/ready`, the port bound to `127.0.0.1` only. Public HTTPS comes from the environment's own Tailscale node (`https://asc-<env>.<tailnet>.ts.net`), which terminates TLS and proxies to the backend over the compose network. Containers cannot reach the home LAN. Details and the steps: [`self-host.md`](self-host.md).
+Server settings: one compose project per environment (`asc-prod`, `asc-dev`), the backend read-only with all capabilities dropped, 512 MB and 1 CPU (the image was tuned for 512 MB on Lightsail Nano, see `HASH_CONCURRENCY` in `app/auth.py`), a health check on `GET /health` (no database query, so Neon can scale to zero), the port bound to `127.0.0.1` only. Public HTTPS comes from the environment's own Tailscale node (`https://asc-<env>.<tailnet>.ts.net`), which terminates TLS and proxies to the backend over the compose network. Containers cannot reach the home LAN. Details and the steps: [`self-host.md`](self-host.md).
 
 ---
 
